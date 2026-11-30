@@ -7,6 +7,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.25.0-beta] - 2026-11-30
+
+### Added / Adicionado
+- **Livro Canônico de Regras SWADE (Edição Revisada):** Inclusão de [
+eferences/SWADE_LIVRO_DE_REGRAS_REVISADO.md](references/SWADE_LIVRO_DE_REGRAS_REVISADO.md) como guia de referência técnica integral (250 páginas em Markdown GFM), com todas as tabelas de equipamentos, regras de ambientação, poderes, bestiário e mecânicas de combate/perseguição canônicas.
+- **Base de Conhecimento de Savage Worlds:** Atualização do catálogo [systems/07-generic-and-rules-light.md](systems/07-generic-and-rules-light.md) com prioridade máxima de pesquisa no livro de regras oficial.
+
+---
+
 ## [0.24.0-beta] - 2026-11-18
 
 ### Added / Adicionado

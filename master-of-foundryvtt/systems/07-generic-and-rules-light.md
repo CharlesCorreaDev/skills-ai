@@ -28,6 +28,10 @@
 
 Sempre que o usuário ou mestre de RPG discutir, planejar ou criar campanhas, aventuras, regras da casa ou materiais para **Savage Worlds (SWADE)**, o Agente **DEVE CONSULTAR E UTILIZAR** este acervo de referências para capturar a intenção exata:
 
+#### 0. Livro de Regras Canônico de Referência (SWADE Edição Revisada):
+- **Livro Base Oficial:** [
+eferences/SWADE_LIVRO_DE_REGRAS_REVISADO.md](../references/SWADE_LIVRO_DE_REGRAS_REVISADO.md) — Livro de regras completo e revisado (250 páginas) em Markdown GFM, contendo todas as regras oficiais de criação de personagens, perícias, vantagens/complicações, regras de combate e perseguição, regras de ambientação, poderes arcanos, bestiário, equipamentos e tabelas canônicas.
+
 #### 1. Artigos & Guias do Mestre Charles Corrêa (`rpg.charlescorrea.com.br`):
 - **Barganha Profana (Pacto com o Diabo no SWADE):** [Barganha Profana: Como Usar a Regra de Pacto com o Diabo em Savage Worlds](https://rpg.charlescorrea.com.br/dicas/dicas-para-mestres-de-rpg/barganha-profana-como-usar-a-regra-de-pacto-com-o-diabo-em-sua-mesa-de-savage-worlds-swade/)
 - **Assistente de IA para Savage Worlds:** [Crie seu Próprio Assistente de IA para RPG — Prepare Campanhas de Savage Worlds em Minutos](https://rpg.charlescorrea.com.br/inteligencia-artificial-ia/crie-seu-proprio-assistente-de-ia-para-rpg-prepare-campanhas-de-savage-worlds-em-minutos/)

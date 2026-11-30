@@ -93,6 +93,7 @@ npx skills@latest add NVIDIA/auto-ontology
 - [UI Bootstrap Prefixado](guides/bootstrap-prefixed-ui.md) • [Fullstack Dev](guides/fullstack-foundry-dev.md) • [Troubleshooting](guides/troubleshooting.md)
 
 ### 🎲 Sistemas de RPG & Regras (systems/)
+- [Livro Canônico de Regras SWADE (Edição Revisada)](references/SWADE_LIVRO_DE_REGRAS_REVISADO.md): Texto integral e diagramado do livro base oficial (250 páginas) para consulta e automação de regras, vantagens, poderes, equipamentos e bestiário.
 - [01. D20 & Fantasia (D&D 5e, PF2e, Daggerheart, Tormenta20)](systems/01-d20-and-fantasy.md)
 - [02. Storyteller & WoD (Vampiro V5/V20, Lobisomem, KULT)](systems/02-storyteller-and-world-of-darkness.md)
 - [03. Investigação & Horror Cósmico (Call of Cthulhu 7e, Delta Green)](systems/03-investigative-and-horror.md)
