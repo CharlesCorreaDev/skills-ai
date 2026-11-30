@@ -23,6 +23,8 @@ It incorporates three complementary engines:
 - **Internal Link Rewriting:** Converts internal `<a href="language.types.php#anchor">` links into local `[...](language.types.md#anchor)` references so agents can navigate across files offline.
 - **DOM Noise Elimination:** Isolates main documentation containers (`#layout-content`, `main`, `article`, `.markdown-body`) and strips navigation menus, sidebars, footers, and user comment sections.
 - **Resume Cache & Master Index:** Skips already-downloaded `.md` files on interrupted runs and generates `_INDEX.md` + `crawl_manifest.json`.
+- **Sanitization & Anti-Artifact Post-Processing:** Strips residual web font icons, non-printable ANSI/C1 glyphs (`IND`/`BS`), duplicated shadow text, and repairs hyphenated words across broken HTML tags (`<br>`/`<span>`).
+- **Markdown Table Integrity Guard:** Detects multi-column tabular data in HTML `<table>` or CSS flex/grid layouts and formats clean GitHub Flavored Markdown (GFM) tables, preventing collapsed vertical lists.
 
 ### 🛠️ CLI Usage
 ```bash
