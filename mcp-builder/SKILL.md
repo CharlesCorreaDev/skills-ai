@@ -4,7 +4,7 @@ description: Gerador, blindador de segurança e configurador universal de servid
 ---
 
 # MCP Builder 🔌🛠️
-> *by GM Charles Corrêa — Ecossistema Skills AI* • **Suíte Federada de 10 Subagentes para MCP (0.6.0-beta)**
+> *by Charles Corrêa — Ecossistema Skills AI* • **Suíte Federada de 10 Subagentes para MCP (0.6.0-beta)**
 
 ---
 
@@ -32,12 +32,12 @@ flowchart TD
 
 ## ⚡ Regras Canônicas & Portões Obrigatórios (Fast Gates)
 
-1. **Blindagem de Segurança Obrigatória:** Sanitização absoluta contra Prompt Injection e vazamento de .env.
-2. **Schema JSON Estrito:** Ferramentas devem declarar tipos, descrições claras e campos obrigatórios (
-equired).
-3. **Conectividade Multi-IDE:** Forneça configurações validadas para Claude Desktop, Antigravity e Cursor.
-4. **SemVer 2.0.0 (PT-BR) & Padrão Bilíngue:** Nomenclatura e documentação estritamente em EN e PT-BR.
-5. **Portão SAST & Latência:** Nenhum servidor é entregue sem passar por análise estática e teste de latência.
+1. **Blindagem de Segurança Obrigatória:** Sanitização absoluta contra Prompt Injection e vazamento de `.env`.
+2. **Schema JSON Estrito:** Ferramentas devem declarar tipos, descrições claras e campos obrigatórios (`required`).
+3. **Higienização de Conteúdo Retornado:** Ferramentas MCP que leem arquivos ou fontes web devem sanitizar respostas removendo bytes de controle ANSI C1 (`0x80-0x9F`, `IND`, `BS`), desduplicar camadas e formatar dados tabulares em Markdown ou JSON limpo antes de entregar ao modelo.
+4. **Conectividade Multi-IDE:** Forneça configurações validadas para Claude Desktop, Antigravity e Cursor.
+5. **SemVer 2.0.0 & Padrão Bilíngue:** Nomenclatura e documentação estritamente em EN e PT-BR sob autoria de **Charles Corrêa**.
+6. **Portão SAST & Latência:** Nenhum servidor é entregue sem passar por análise estática e teste de latência.
 
 ---
 
