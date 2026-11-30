@@ -1,7 +1,7 @@
 # Python Developer Expert 🐍⚡
 
 > **Senior Software Engineering, Modern Typing, Django 6.1 MVT, Data Science, PDF Oxide & SOTA AI Agent Standards for Python (v3.0 to v3.16+)**  
-> *Engenharia de Software Sênior, Tipagem Avançada, Django 6.1, Ciência de Dados, PDF Oxide e Padrões de Agentes de IA para Python por GM Charles Corrêa*  
+> *Engenharia de Software Sênior, Tipagem Avançada, Django 6.1, Ciência de Dados, PDF Oxide e Padrões de Agentes de IA para Python por Charles Corrêa*  
 > **Status: Beta (v0.2.0-beta)**
 
 ---
@@ -67,7 +67,7 @@ python-dev-expert/
 ---
 
 ## 👨‍💻 Autor / Author
-**GM Charles Corrêa**  
+**Charles Corrêa**  
 - 🌐 Website: [charlescorrea.com.br](https://rpg.charlescorrea.com.br)  
 - 🐙 GitHub: [CharlesCorreaDev](https://github.com/CharlesCorreaDev)  
 - ⚡ Skills AI: [github.com/CharlesCorreaDev/skills-ai](https://github.com/CharlesCorreaDev/skills-ai)

@@ -4,7 +4,7 @@ description: Especialista no ecossistema Python moderno (Python 3.12 a 3.16+, As
 ---
 
 # Python Dev Expert 🐍⚡
-> *by GM Charles Corrêa — Ecossistema Skills AI* • **Suíte Federada de 11 Subagentes para Python (0.6.0-beta)**
+> *by Charles Corrêa — Ecossistema Skills AI* • **Suíte Federada de 11 Subagentes para Python (0.6.0-beta)**
 
 ---
 
