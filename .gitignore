@@ -18,3 +18,5 @@ second-brain-plus/.sync_state.json
 
 .agent/
 second-brain-plus/.agent/
+
+.playwright-mcp/
