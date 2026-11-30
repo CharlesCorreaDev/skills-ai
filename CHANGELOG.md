@@ -643,7 +643,7 @@ eurodiversity/adhd-editorial-layout-guide.md).
 - **Skill `image-to-prompt`:**
   - Skill de engenharia reversa visual de imagens para prompts detalhados bilíngues (EN / PT-BR) otimizados para geradores de imagem como Sora, Midjourney, Nano Banana, DALL-E 3 e Stable Diffusion.
 - **Estrutura Inicial de `master-of-foundryvtt`:**
-  - Criação da pasta da skill com os cinco mandatos iniciais para agentes de IA por GM Charles Corrêa.
+  - Criação da pasta da skill com os cinco mandatos iniciais para agentes de IA por Charles Corrêa.
 
 ---
 
