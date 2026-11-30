@@ -39,11 +39,20 @@ Its core mission is to solve edge cases that break downstream AI reasoning: mult
 
 ### 🔍 Edge Case Resolution & Sanitization Rules
 
-1. **Multi-column PDFs:** Bounding-box spatial sorting prevents horizontal sentence interleaving across columns.
-2. **False Tables:** Prevents non-tabular paragraph layout from being corrupted into broken pipe (`|`) tables.
-3. **Hyphenation Reassembly:** Reconnects words split by line-ending hyphens (`re.sub(r'(\b\w+)-\s*\n\s*(\w+\b)', r'\1\2', text)`).
-4. **Header/Footer Stripping:** Removes repetitive page numbers and running chapter titles.
-5. **Spreadsheets:** Iterates across all sheets and resolves merged cell references.
+1. **Multi-column PDFs:** Bounding-box spatial sorting (`mid_x = p_width / 2.0`, binning into `col1`, `col2`, and spanning banner blocks) prevents horizontal sentence interleaving across columns.
+2. **Double Text Layer / Drop-Shadow De-duplication:** PDFs with shadow layers or duplicate text objects render doubled words (`"“EEnnffrreennttee..."`). Must deduplicate characters or words by spatial key: `(clean_word, round(x0, 1), round(y0, 1))`.
+3. **Ghost Control Glyphs & ANSI C1 Stripping (`IND` / `BS` Artifacts):** Strips non-printable C1 control characters (`0x80-0x9F`, `0x83`, `0x84`, `0x90`), non-standard bullets (`„`), byte order marks (`\ufeff`), and replacement glyphs (`\ufffd`) that render as ugly `IND` or `BS` dark pills in Markdown viewers.
+4. **Font Kerning & Glyph Split Healing (e.g. RockSalt / Handwritten Fonts):** Repaired broken intra-word spaces caused by disparate glyph bounding boxes in display fonts:
+   - Names: `' R ed'` ➔ `'Red'`, `'G abe'` ➔ `'Gabe'`
+   - Common broken stems: `sempr e` ➔ `sempre`, `livr o` ➔ `livro`, `mestr a/o` ➔ `mestra/o`, `par a` ➔ `para`, `escr evi` ➔ `escrevi`, `interpr eta` ➔ `interpreta`, `conduz ir` ➔ `conduzir`, `pr óprio` ➔ `próprio`, `personag em` ➔ `personagem`, `car acterística` ➔ `característica`, `enr ascadas` ➔ `enrascadas`.
+5. **Table Rebuilding vs. Vertical Flattening:** Multi-column equipment, stat blocks, and rules grids must never be flattened into vertical lists or pseudo-headers (`### 8`, `### 2/1`). Column x-coordinate boundaries must be binned into native GFM tables (`| Item | Dano | For. Mín. | Peso | Custo |`).
+6. **Bilateral Ancestry / Ability Score Tables:** Tables with numeric values on the far-left and descriptions on the right must be bound as pairs (`| Valor | Habilidade |`) instead of splitting values into isolated lines.
+7. **Hyphenation Reassembly:** Reconnects words split by line-ending hyphens (`re.sub(r'(\b\w+)-\s*\n\s*(\w+\b)', r'\1\2', text)`), such as `dese-jar` ➔ `desejar`, `pers-picazes` ➔ `perspicazes`, `penalida-des` ➔ `penalidades`.
+8. **Running Margin Artifact Stripping:** Drops vertical running margin text printed along outer page borders (e.g., vertical `SAVAGE WORLDS` extracted as `S D L R O W E G A V A S`) by discarding glyphs where `x0 < 30` or `x1 > p_width - 30`.
+9. **Table of Contents (TOC) Dot-Leader Normalization:** Strips unicode dotted filler glyphs (`\ufffd\ufffd\ufffd`) and replaces them with clean dot-leaders (`... 12`).
+10. **False Tables:** Prevents non-tabular paragraph layout from being corrupted into broken pipe (`|`) tables.
+11. **Header/Footer Stripping:** Removes repetitive page numbers and running chapter titles.
+12. **Spreadsheets:** Iterates across all sheets and resolves merged cell references.
 
 ### 🛠️ CLI Usage
 ```bash
