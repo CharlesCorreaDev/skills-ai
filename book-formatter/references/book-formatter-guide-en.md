@@ -5,7 +5,7 @@ description: "Book formatting and RPG book diagramming suite for AI agents. Inst
 
 # Book Formatter / Diagramador de Livros 📕➡️📄
 
-> *by GM Charles Corrêa*
+> *by Charles Corrêa*
 > **Current Status:** Beta (v0.8.0-beta)
 
 ---

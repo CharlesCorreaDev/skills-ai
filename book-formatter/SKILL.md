@@ -4,7 +4,7 @@ description: Book formatting and RPG book diagramming suite for AI agents. Insta
 ---
 
 # Book Formatter / Diagramador de Livros 📕➡️📄
-> *by GM Charles Corrêa* • **Suíte Federada de 10 Subagentes de Diagramação Editorial (0.9.0-beta)**
+> *by Charles Corrêa* • **Suíte Federada de 10 Subagentes de Diagramação Editorial (0.9.0-beta)**
 
 ---
 
@@ -32,12 +32,17 @@ flowchart TD
 
 ## ⚡ Regras Canônicas & Portões Obrigatórios (Fast Gates)
 
-1. **PDF Oxide em 1º Lugar:** Para qualquer extração/leitura de PDF, use pdf_oxide (Rust/Python/Node). Demais ferramentas são fallback.
-2. **Tradução em Lotes de 5 Páginas:** Nunca traduza o livro inteiro de uma vez; opere em micro-lotes para evitar alucinações e perda de termos.
-3. **Glossário & Consistência:** Mantenha glossário bilíngue estrito (ver glossarys/) para mecânicas e termos de RPG.
-4. **Preservação Visual de Página:** Mesma quantidade de páginas, fluxo de colunas e fidelidade às fontes originais do livro.
-5. **SemVer 2.0.0 (PT-BR) & Padrão Bilíngue:** Releases e documentações estritamente em EN e PT-BR.
-6. **Portão de Auditoria Visual:** O Auditor compara página a página antes da homologação final.
+1. **PDF Oxide & PyMuPDF em 1º Lugar:** Para qualquer extração/leitura de PDF, use `pdf_oxide` (Rust/Python) ou `PyMuPDF (fitz)` com extração estruturada de blocos e spans.
+2. **Desduplicação de Camada Drop-Shadow (Anti-Ghosting):** Detectar e expurgar camadas duplicadas de fontes com sombra que duplicam letras e palavras (`““EEnnffrreennttee...”`) usando chave vetorial `(palavra, round(x0, 1), round(y0, 1))`.
+3. **Expurgo de Glifos Espúrios C1/ANSI (`IND` e `BS`):** Filtrar imediatamente bytes `\x80-\x9F`, `0x83`, `0x84` (`„`), `0x90`, BOM `\ufeff` e `\ufffd` que degradam leitores Markdown modernos com caixas de controle pretas `IND`.
+4. **Cura de Kerning em Fontes Manuscritas (RockSalt/Handwritten):** Corrigir rupturas léxicas intra-palavra causadas por fontes artísticas (`' R ed'` ➔ `'Red'`, `sempr e` ➔ `sempre`, `livr o` ➔ `livro`, `mestr a/o` ➔ `mestra/o`, `personag em` ➔ `personagem`, `enr ascadas` ➔ `enrascadas`) e renderizar notas de personagens como blockquotes (`> 📝 **Nota:** ...`).
+5. **Reconstrução Tabular GFM (Anti-Achatamento Vertical):** Tabelas de armas, blindagens, perícias e custos jamais podem ser colapsadas em linhas verticais ou falsos títulos (`### 8`, `### 2/1`). Devem ser reconstruídas em Markdown tabular canônico (`| Item | Dano | PA | ... |`).
+6. **Mapeamento Bilateral de Habilidades (Ancestralidades/Poderes):** Linhas com valor numérico à esquerda e corpo à direita devem ser unificadas em tabelas de duas colunas (`| Valor | Habilidade |`).
+7. **Tradução em Lotes de 5 Páginas:** Nunca processe ou traduza o livro inteiro de uma só vez; opere em micro-lotes para evitar amnésia e perda de termos técnicos.
+8. **Glossário & Consistência:** Mantenha glossário bilíngue estrito (ver `glossarys/`) para mecânicas e termos de RPG.
+9. **Preservação Visual de Página:** Manter contagem de páginas, marcadores `<!-- PÁGINA X -->`, separação bicolunar limpa e remoção de artefatos de margens verticais (`SAVAGE WORLDS` na borda externa).
+10. **SemVer 2.0.0 & Padrão Bilíngue:** Releases e documentações estritamente em EN e PT-BR sob autoria de **Charles Corrêa**.
+11. **Portão de Auditoria Visual:** O Auditor compara página a página antes da homologação final.
 
 ---
 
