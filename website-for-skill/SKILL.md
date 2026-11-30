@@ -4,7 +4,7 @@ description: End-to-end orchestration pipeline that crawls live websites, API do
 ---
 
 # Website for Skill 🌐➡️🧠
-> *by GM Charles Corrêa — Ecossistema Skills AI* • **Suíte Multiagente de Compilação Web para Skills (0.5.0-beta)**
+> *by Charles Corrêa — Ecossistema Skills AI* • **Suíte Multiagente de Compilação Web para Skills (0.5.0-beta)**
 
 ---
 
