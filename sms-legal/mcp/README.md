@@ -1,5 +1,5 @@
 # Guia de Instalação e Configuração do MCP Nativo SMS Legal 📱⚡
-> *Parte da suite SMS-Legal por GM Charles Corrêa*
+> *Parte da suite SMS-Legal por Charles Corrêa*
 
 O **Servidor MCP SMS Legal** permite que agentes de Inteligência Artificial (Antigravity IDE, Claude Desktop, Cursor, Copilot CLI, Hermes Agent, Ollama) executem envio de SMS, agendamentos, verificação de status e consulta de saldo de créditos diretamente no chat.
 
