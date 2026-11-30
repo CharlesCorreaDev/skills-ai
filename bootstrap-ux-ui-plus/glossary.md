@@ -1,6 +1,6 @@
 # Technical Glossary: The 18 UX Laws & Bootstrap / Glossário Técnico de UX e Bootstrap 📖
 
-> *Bootstrap UX/UI Plus by GM Charles Corrêa*
+> *Bootstrap UX/UI Plus by Charles Corrêa*
 
 ---
 

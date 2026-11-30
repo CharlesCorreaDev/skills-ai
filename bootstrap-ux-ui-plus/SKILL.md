@@ -4,7 +4,7 @@ description: Master UX/UI design, usability engineering, responsive interface ar
 ---
 
 # Bootstrap UX/UI Plus 🎨⚡
-> *by GM Charles Corrêa — Ecossistema Skills AI* • **Suíte Federada de 11 Subagentes de UX/UI & Ergonomia (0.8.0-beta)**
+> *by Charles Corrêa — Ecossistema Skills AI* • **Suíte Federada de 11 Subagentes de UX/UI & Ergonomia (0.8.0-beta)**
 
 ---
 

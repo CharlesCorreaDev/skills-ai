@@ -1,7 +1,7 @@
 # Accessibility (a11y) & WCAG 2.2 AA in Bootstrap ♿
 # Acessibilidade (a11y) & WCAG 2.2 AA no Bootstrap ♿
 
-> *Bootstrap UX/UI Plus by GM Charles Corrêa*  
+> *Bootstrap UX/UI Plus by Charles Corrêa*  
 > **Standards / Normas:** WCAG 2.2 AA, AccessLint, Brazilian Inclusion Law (LBI Lei 13.146/2015 Art. 63), eMAG, ABNT NBR 17225.
 
 ---

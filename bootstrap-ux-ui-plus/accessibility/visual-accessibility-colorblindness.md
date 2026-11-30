@@ -1,6 +1,6 @@
 # Visual Accessibility & Colorblindness Guide for Bootstrap
 # Manual de Acessibilidade Visual e Daltonismo no Bootstrap 🎨👁️
-> *Bootstrap UX/UI Plus by GM Charles Corrêa*  
+> *Bootstrap UX/UI Plus by Charles Corrêa*  
 > **Normas Técnicas:** WCAG 2.2 AA, LBI (Lei 13.146/2015 Art. 63), Decreto 5.296/2004, eMAG e ABNT NBR 17225.
 
 ---

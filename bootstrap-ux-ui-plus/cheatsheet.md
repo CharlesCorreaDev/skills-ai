@@ -1,7 +1,7 @@
 # Cheatsheet: The 18 UX Laws & Bootstrap 5.3 & 6.0 ⚡📐
 # Cheatsheet: As 18 Leis do UX no Bootstrap 5.3 & 6.0 ⚡📐
 
-> *Bootstrap UX/UI Plus by GM Charles Corrêa*
+> *Bootstrap UX/UI Plus by Charles Corrêa*
 
 ---
 

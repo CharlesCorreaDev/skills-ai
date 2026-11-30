@@ -1,7 +1,7 @@
 # Bootstrap UX/UI Plus 🎨⚡
 
 > **Cognitive UX Laws, Nielsen Usability Heuristics, WCAG 2.2 AA & Neurodiversity for Bootstrap (v5.3 & v6.0)**  
-> *Engenharia Cognitiva de Usabilidade, Leis de UX, Acessibilidade e Neurodiversidade para Bootstrap por GM Charles Corrêa*  
+> *Engenharia Cognitiva de Usabilidade, Leis de UX, Acessibilidade e Neurodiversidade para Bootstrap por Charles Corrêa*  
 > **Status: Beta (v0.7.0-beta)**
 
 ---
@@ -115,7 +115,7 @@ bootstrap-ux-ui-plus/
 ---
 
 ## 👨‍💻 Autor / Author
-**GM Charles Corrêa**  
+**Charles Corrêa**  
 - 🌐 Website: [charlescorrea.com.br](https://rpg.charlescorrea.com.br)  
 - 🐙 GitHub: [CharlesCorreaDev](https://github.com/CharlesCorreaDev)  
 - ⚡ Skills AI: [github.com/CharlesCorreaDev/skills-ai](https://github.com/CharlesCorreaDev/skills-ai)
