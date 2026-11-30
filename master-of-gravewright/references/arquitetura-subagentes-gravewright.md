@@ -1,5 +1,5 @@
-# Arquitetura dos 12 Subagentes Especializados — Master of Gravewright ⚔️🎲
-## 12 Specialized Subagents Architecture — Master of Gravewright ⚔️🎲
+# Arquitetura dos 14 Subagentes Especializados — Master of Gravewright ⚔️🎲
+## 14 Specialized Subagents Architecture — Master of Gravewright ⚔️🎲
 
 A suíte **Master of Gravewright** opera sob o padrão de Engenharia Federada em Linha de Montagem com Quality Gates para o motor do Gravewright VTT (Python/Django, ECS nativo, WebGPU/WebGL Canvas, SQLite/PostgreSQL e WebSockets em tempo real).
 
@@ -18,14 +18,16 @@ flowchart TD
     CanvasGpuDev & SocketsSyncDev --> CrossVttBridge[9. Portabilidade & Bridge Cross-VTT]
     CrossVttBridge --> QAEvaluator[10. QA & Testes de Integração]
     QAEvaluator --> SupremeAuditor[11. Auditor SAST & Portão de Qualidade]
-    SupremeAuditor --> TechnicalWriter[12. Documentador Bilíngue EN/PT-BR]
+    SupremeAuditor --> CloudDevOps[12. Engenheiro Cloud & Deploy Free Tier]
+    CloudDevOps --> SecOpsKernel[13. Guardião de Segurança, Kernel & Runtimes]
+    SecOpsKernel --> TechnicalWriter[14. Documentador Bilíngue EN/PT-BR]
     TechnicalWriter --> SpecHandoff
-    SpecHandoff --> OutputFinal([Pacote Gravewright Validado, Testado e Homologado])
+    SpecHandoff --> OutputFinal([Pacote Gravewright Validado, Blindado, Testado e Homologado])
 `
 
 ---
 
-## 🇧🇷 Português (Brasil) — Papéis e Responsabilidades dos 12 Subagentes
+## 🇧🇷 Português (Brasil) — Papéis e Responsabilidades dos 14 Subagentes
 
 1. **Showrunner & Orquestrador Gravewright:** Entrevista o desenvolvedor via grill-me, delimita o escopo, gerencia neurodiversidade (
 ot-today-adhd), orquestra handoffs e impede desvio de foco.
@@ -39,7 +41,9 @@ ot-today-adhd), orquestra handoffs e impede desvio de foco.
 9. **Engenheiro de Portabilidade & Bridge Cross-VTT:** Converte atores, itens, cenas e aventuras de outros VTTs (Foundry VTT e Roll20) para o Gravewright.
 10. **Engenheiro de QA & Testes de Integração:** Constrói suítes de testes unitários (pytest) e simulações de estresse de carga com múltiplos clientes.
 11. **Auditor Geral de Código, SAST & Performance:** Portão obrigatório de qualidade: análise estática SAST (Bandit/ESLint), auditoria de segurança e governança anti-freeze.
-12. **Redator Técnico & Documentador Bilíngue:** Produz wikis, manuais do usuário, JSDoc/Docstrings e arquivos de localização (i18n) rigorosamente em Português e Inglês.
+12. **Engenheiro Cloud & Deploy Free Tier:** Orienta e realiza instalações remotas em instâncias de nuvem gratuita (Oracle Cloud Always Free, AWS Free Tier, Azure Free, GCP Free) com scripts interativos via SSH, alocação de Swap, setup de daemons e integração com 13 serviços de DDNS/subdomínios gratuitos.
+13. **Guardião de Segurança, Kernel & Runtimes:** Audita e aplica hardening contínuo do Kernel Linux (NoisyTCP CVE-2026-99288, Vghost CVE-2026-74580, Fragnesia CVE-2026-46300, Copyfail CVE-2026-31431, DirtyClone/COW) e previne brechas em runtimes (Python, Node.js, PHP, Redis).
+14. **Redator Técnico & Documentador Bilíngue:** Produz wikis, manuais do usuário, JSDoc/Docstrings e arquivos de localização (i18n) rigorosamente em Português e Inglês.
 
 ---
 

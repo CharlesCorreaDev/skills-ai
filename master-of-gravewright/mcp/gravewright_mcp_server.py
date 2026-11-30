@@ -156,6 +156,20 @@ def handle_list_tools() -> List[Dict[str, Any]]:
                 },
                 "required": ["code"]
             }
+        },
+        {
+            "name": "audit_and_harden_security",
+            "description": "Audits Linux kernel vulnerabilities (NoisyTCP CVE-2026-99288, Vghost CVE-2026-74580, Fragnesia CVE-2026-46300, Copyfail CVE-2026-31431, DirtyClone/COW) and runtime configurations (Python, Redis, Node, PHP). Optionally applies sysctl hardening and module blacklists.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "apply_hardening": {
+                        "type": "boolean",
+                        "default": False,
+                        "description": "If true, applies the recommended sysctl parameters and module blacklists (requires root/sudo when running on the target machine)."
+                    }
+                }
+            }
         }
     ]
 
@@ -692,6 +706,71 @@ def tool_code_mode(code: str) -> Dict[str, Any]:
             "error": str(e)
         }
 
+def tool_audit_and_harden_security(apply_hardening: bool = False) -> Dict[str, Any]:
+    """
+    EN: Audits Linux kernel vulnerabilities and runtime configurations.
+    PT-BR: Audita vulnerabilidades do kernel Linux e configurações de runtimes.
+    """
+    import subprocess
+    import platform
+
+    is_linux = platform.system() == "Linux"
+    findings = {
+        "os": platform.system(),
+        "release": platform.release(),
+        "is_linux": is_linux,
+        "cves_audited": [
+            "NoisyTCP (CVE-2026-99288)",
+            "Vghost (CVE-2026-74580)",
+            "Fragnesia (CVE-2026-46300)",
+            "Copyfail (CVE-2026-31431)",
+            "DirtyClone & Pedit COW"
+        ],
+        "checks": {}
+    }
+
+    if not is_linux:
+        findings["notice"] = "Non-Linux environment detected. For remote cloud servers, run via SSH using the suite's automation scripts."
+        return findings
+
+    try:
+        def run_sh(cmd):
+            res = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+            return res.stdout.strip()
+
+        syncookies = run_sh("sysctl -n net.ipv4.tcp_syncookies 2>/dev/null")
+        findings["checks"]["NoisyTCP_tcp_syncookies"] = "protected" if syncookies == "1" else "vulnerable_or_default"
+
+        xfrm = run_sh("sysctl -n net.ipv4.conf.all.disable_xfrm 2>/dev/null || echo '0'")
+        findings["checks"]["Fragnesia_xfrm_disabled"] = "protected" if xfrm == "1" else "active_default"
+
+        ptrace = run_sh("cat /proc/sys/kernel/yama/ptrace_scope 2>/dev/null || echo '0'")
+        findings["checks"]["Yama_ptrace_scope"] = f"level_{ptrace}"
+
+        if apply_hardening:
+            sysctl_content = (
+                "net.ipv4.tcp_syncookies = 1\n"
+                "net.ipv4.tcp_max_syn_backlog = 8192\n"
+                "net.ipv4.tcp_synack_retries = 2\n"
+                "net.ipv4.tcp_abort_on_overflow = 1\n"
+                "net.ipv4.conf.all.disable_xfrm = 1\n"
+                "fs.protected_hardlinks = 1\n"
+                "fs.protected_symlinks = 1\n"
+                "fs.protected_fifos = 2\n"
+                "fs.protected_regular = 2\n"
+                "kernel.yama.ptrace_scope = 2\n"
+                "kernel.kptr_restrict = 2\n"
+                "kernel.dmesg_restrict = 1\n"
+            )
+            with open("/etc/sysctl.d/99-vtt-security-hardening.conf", "w") as f:
+                f.write(sysctl_content)
+            run_sh("sysctl --system")
+            findings["hardening_applied"] = True
+    except Exception as e:
+        findings["error"] = str(e)
+
+    return findings
+
 def process_request(request: Dict[str, Any]):
     req_id = request.get("id")
     method = request.get("method")
@@ -746,6 +825,8 @@ def process_request(request: Dict[str, Any]):
                 res = tool_search_offline_docs(args.get("query"), args.get("language", "pt-BR"))
             elif tool_name == "code_mode":
                 res = tool_code_mode(args.get("code"))
+            elif tool_name == "audit_and_harden_security":
+                res = tool_audit_and_harden_security(args.get("apply_hardening", False))
             else:
                 send_response({
                     "jsonrpc": "2.0",

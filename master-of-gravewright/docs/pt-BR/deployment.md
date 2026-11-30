@@ -1,8 +1,8 @@
 # Implantação e backups
 
-[Documentação](../README.pt-BR.md) · [English](../en/deployment.md)
+[Documentação](../README.pt-BR.md) · [English](../en/deployment.md) · **Nuvem Gratuita (Free Tier):** [Oracle Cloud](oracle-cloud-free-tier.md) · [AWS](aws-free-tier.md) · [Azure](azure-free-tier.md) · [Google Cloud](gcp-free-tier.md)
 
-Este guia cobre a implantação em servidores. Para uso local, use o Gravewright Runner para [Windows](windows-runner.md), [Linux](linux-runner.md) ou [macOS](macos-runner.md), que administra o armazenamento dentro da instalação e um perfil local com um único processo. Antes de atualizar para a **0.3.2**, siga o [guia de atualização e recuperação](upgrading.md).
+Este guia cobre a implantação em servidores. Para guias passo a passo de hospedagem em nuvem gratuita, consulte os tutoriais dedicados para [Oracle Cloud Free Tier](oracle-cloud-free-tier.md), [AWS Free Tier](aws-free-tier.md), [Azure Free Services](azure-free-tier.md) e [Google Cloud Free Program](gcp-free-tier.md). Para uso local, use o Gravewright Runner para [Windows](windows-runner.md), [Linux](linux-runner.md) ou [macOS](macos-runner.md), que administra o armazenamento dentro da instalação e um perfil local com um único processo. Antes de atualizar para a **0.3.2**, siga o [guia de atualização e recuperação](upgrading.md).
 
 ## HTTPS e WebSockets
 

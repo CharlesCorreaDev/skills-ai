@@ -1,8 +1,8 @@
 # Deployment and backups
 
-[Documentation](../README.md) · [Português](../pt-BR/deployment.md)
+[Documentation](../README.md) · [Português](../pt-BR/deployment.md) · **Free Cloud Tiers:** [Oracle Cloud](oracle-cloud-free-tier.md) · [AWS](aws-free-tier.md) · [Azure](azure-free-tier.md) · [Google Cloud](gcp-free-tier.md)
 
-This guide covers server deployments. For local play, use the separate Gravewright Runner for [Windows](windows-runner.md), [Linux](linux-runner.md) or [macOS](macos-runner.md), which manages installation-local storage and a single-process local profile. Before upgrading to **0.3.2**, follow the [upgrade and recovery guide](upgrading.md).
+This guide covers server deployments. For step-by-step guides on 100% free cloud deployment, refer to our dedicated guides for [Oracle Cloud Free Tier](oracle-cloud-free-tier.md), [AWS Free Tier](aws-free-tier.md), [Azure Free Services](azure-free-tier.md), and [Google Cloud Free Program](gcp-free-tier.md). For local play, use the separate Gravewright Runner for [Windows](windows-runner.md), [Linux](linux-runner.md) or [macOS](macos-runner.md), which manages installation-local storage and a single-process local profile. Before upgrading to **0.3.2**, follow the [upgrade and recovery guide](upgrading.md).
 
 ## HTTPS and WebSockets
 

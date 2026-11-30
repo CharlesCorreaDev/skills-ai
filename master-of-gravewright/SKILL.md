@@ -8,7 +8,7 @@ description: Suíte de Engenharia Reversa, Desenvolvimento de Sistemas, Módulos
 
 ---
 
-## 🏛️ Topologia dos 12 Subagentes Especializados
+## 🏛️ Topologia dos 14 Subagentes Especializados
 
 Para erradicar alucinações de engine, falhas de sincronização e perda de performance no canvas, a suíte opera em pipeline federado:
 
@@ -25,9 +25,11 @@ flowchart TD
     CanvasGpuDev & SocketsSyncDev --> CrossVttBridge[9. Portabilidade & Bridge Cross-VTT]
     CrossVttBridge --> QAEvaluator[10. QA & Testes de Integração]
     QAEvaluator --> SupremeAuditor[11. Auditor SAST & Portão de Qualidade]
-    SupremeAuditor --> TechnicalWriter[12. Documentador Bilíngue EN/PT-BR]
+    SupremeAuditor --> CloudDevOps[12. Engenheiro Cloud & Deploy Free Tier]
+    CloudDevOps --> SecOpsKernel[13. Guardião de Segurança, Kernel & Runtimes]
+    SecOpsKernel --> TechnicalWriter[14. Documentador Bilíngue EN/PT-BR]
     TechnicalWriter --> SpecHandoff
-    SpecHandoff --> OutputFinal([Pacote Validado, Testado e Homologado])
+    SpecHandoff --> OutputFinal([Pacote Validado, Blindado, Testado e Homologado])
 `
 
 ---
@@ -66,6 +68,14 @@ npx skills@latest add NVIDIA/auto-ontology
 
 ## 📚 Índice Modular de Referências (Carregamento Sob Demanda)
 
+- [Livro Canônico de Regras SWADE (Edição Revisada)](references/SWADE_LIVRO_DE_REGRAS_REVISADO.md): Guia de referência canônica integral (250 páginas) em Markdown GFM para consultas ao livro base oficial de Savage Worlds Adventure Edition (regras, combate, perseguições, poderes, perícias, vantagens, complicação, equipamentos e bestiário) para adaptação e engines no Gravewright VTT.
+- [Diretriz de Segurança do Kernel Linux & Runtimes](docs/pt-BR/security-kernel-runtimes.md) · [English](docs/en/security-kernel-runtimes.md): Mitigação de NoisyTCP, Vghost, Fragnesia, Copyfail, DirtyClone/COW e hardening de Python/Redis/PHP.
+- [Guia de Subdomínios & DDNS Gratuitos](docs/pt-BR/free-subdomains-ddns.md) · [English](docs/en/free-subdomains-ddns.md): 13 provedores gratuitos (DuckDNS, Dynu, FreeDNS, dynv6, DDNS Grátis, YDNS, ClouDNS, deSEC, EU.org, etc.) e redes Mesh (Tailscale/ZeroTier).
+- [Automação de Instalação e Administração Remota SSH](scripts/install_remote_vtt.py): Scripts interativos `install_remote_vtt.py` e `manage_remote_vtt.py` para deploy e monitoramento via agente de IA.
+- [Implantação Gratuita na Oracle Cloud Free Tier (OCI)](docs/pt-BR/oracle-cloud-free-tier.md) · [English](docs/en/oracle-cloud-free-tier.md): Deploy gratuito em VM Ampere ARM64 (até 4 OCPUs, 24GB RAM, 200GB Disco).
+- [Implantação Gratuita na AWS Free Tier (EC2)](docs/pt-BR/aws-free-tier.md) · [English](docs/en/aws-free-tier.md): 750 horas mensais em instâncias Graviton ARM/t3.micro, 30GB EBS e SSL Let's Encrypt.
+- [Implantação Gratuita na Azure Free Services](docs/pt-BR/azure-free-tier.md) · [English](docs/en/azure-free-tier.md): 750 horas mensais de VM B1s Linux, 64GB SSD gerenciado e proxy reverso Daphne.
+- [Implantação Gratuita no Google Cloud Platform (GCP Free Tier)](docs/pt-BR/gcp-free-tier.md) · [English](docs/en/gcp-free-tier.md): Instância Always Free e2-micro vitalícia, 30GB de disco permanente e WSS.
 - [Metodologias SDD, Handoff, Grill-Me & TDD](references/sdd-handoff-grillme-tdd.md): Especificação rigorosa, alinhamento, TDD e handoff.
 - [Arquitetura dos 12 Subagentes](references/arquitetura-subagentes-gravewright.md): Perfis, entregáveis e fluxos detalhados.
 - [Contratos de API & Schemas](contracts/): Especificações de eventos e serialização de dados.
