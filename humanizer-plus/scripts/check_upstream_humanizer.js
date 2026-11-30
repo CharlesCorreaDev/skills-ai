@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Humanizer Plus & Master of Foundry VTT - Upstream Humanizer Monitor
- * Author: GM Charles Corrêa
+ * Author: Charles Corrêa
  * 
  * Checks GitHub for new releases of https://github.com/blader/humanizer.
  * Alerts developer when a new version is detected, requests authorization,
