@@ -4,7 +4,7 @@ description: Especialista no ecossistema PHP abrangendo das versões 7.4 ao 8.5.
 ---
 
 # PHP Dev Expert 🐘⚡
-> *by GM Charles Corrêa — Ecossistema Skills AI* • **Suíte Federada de 11 Subagentes para PHP (0.11.0-beta)**
+> *by Charles Corrêa — Ecossistema Skills AI* • **Suíte Federada de 11 Subagentes para PHP (0.11.0-beta)**
 
 ---
 

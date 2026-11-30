@@ -1,7 +1,7 @@
 # PHP Developer Expert 🐘⚡
 
 > **Senior Software Engineering, Modern Architecture, Framework Ecosystem, Critical Security (PHP2Shell), PDF Oxide & Web Servers for PHP (v7.4 to v8.5)**  
-> *Engenharia de Software Sênior, Arquitetura Moderna, Ecossistema de Frameworks, Segurança Crítica, PDF Oxide e Servidores Web para PHP por GM Charles Corrêa*  
+> *Engenharia de Software Sênior, Arquitetura Moderna, Ecossistema de Frameworks, Segurança Crítica, PDF Oxide e Servidores Web para PHP por Charles Corrêa*  
 > **Status: Beta (v0.10.0-beta)**
 
 ---
@@ -77,7 +77,7 @@ php-dev-expert/
 ---
 
 ## 👨‍💻 Autor / Author
-**GM Charles Corrêa**  
+**Charles Corrêa**  
 - 🌐 Website: [charlescorrea.com.br](https://rpg.charlescorrea.com.br)  
 - 🐙 GitHub: [CharlesCorreaDev](https://github.com/CharlesCorreaDev)  
 - ⚡ Skills AI: [github.com/CharlesCorreaDev/skills-ai](https://github.com/CharlesCorreaDev/skills-ai)
