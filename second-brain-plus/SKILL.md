@@ -4,7 +4,7 @@ description: Persistent memory, context management, and second brain orchestrati
 ---
 
 # Second Brain Plus 🧠⚡💾
-> *by GM Charles Corrêa — Ecossistema Skills AI* • **Suíte Federada de 7 Subagentes de Memória Persistente (v0.2.0-beta)**
+> *by Charles Corrêa — Ecossistema Skills AI* • **Suíte Federada de 7 Subagentes de Memória Persistente (v0.2.0-beta)**
 
 ---
 

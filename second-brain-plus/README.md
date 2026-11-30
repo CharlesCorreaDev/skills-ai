@@ -1,7 +1,7 @@
 # Second Brain Plus 🧠⚡💾
 
 > **Comprehensive Persistent Memory, Context Optimization & AI Second Brain Suite**  
-> *Suíte Completa de Memória Persistente, Otimização de Contexto e Segundo Cérebro para Agentes de IA por GM Charles Corrêa*  
+> *Suíte Completa de Memória Persistente, Otimização de Contexto e Segundo Cérebro para Agentes de IA por Charles Corrêa*  
 > **Status:** Beta (`v0.1.0-beta`) | **Layout Padrão:** [Second Brain All-in-One Productivity System 2026](https://www.notion.com/pt/templates/second-brain-all-in-one-productivity-system-2026) (P.A.R.A. 2.0)
 
 ---
@@ -353,4 +353,4 @@ O Second Brain Plus inclui o **Blueprint Oficial de Engenharia de Software & Age
 ---
 
 ## 📄 Licença / License
-Desenvolvido por **GM Charles Corrêa** no âmbito do **Ecossistema Skills AI**. Distribuído sob a licença MIT.
+Desenvolvido por **Charles Corrêa** no âmbito do **Ecossistema Skills AI**. Distribuído sob a licença MIT.

@@ -4,7 +4,7 @@ description: Persistent memory, context management, and second brain orchestrati
 ---
 
 # Second Brain Plus 🧠⚡💾
-> *by GM Charles Corrêa — Ecossistema Skills AI*  
+> *by Charles Corrêa — Ecossistema Skills AI*  
 > **Status:** Beta (`v0.1.0-beta`)  
 > **Core Concept / Conceito Central:** Single Source of Truth (SSOT), 5-Layer Persistent Memory, Multi-Platform Git Sync (GitHub/GitLab), Slash Commands & Automatic Synchronization
 
