@@ -31,13 +31,21 @@ my-generated-skill/
 ### 🔄 Ingestion & Extraction Pipeline
 
 1. **Ingest & Extract:** Employs `docs-for-markdown` for layout-aware conversion (OCR, column ordering, table handling).
-2. **Text Sanitization:** Strips recurring headers/footers, repairs hyphenation, and fixes character encodings (UTF-8).
-3. **Semantic Modularization:** Detects natural sections and headings (`#`, `##`), balancing chapters into optimal token chunks.
-4. **Synthesis of Fast-Path References:**
+2. **Text Sanitization & Anti-Artifact Shield:**
+   - Strips recurring headers/footers and vertical page-margin artifacts.
+   - De-duplicates double-layer drop shadows (`““EEnnffrreennttee...”`).
+   - Purges non-printable C1/ANSI control codepoints (`\x80-\x9F`, `0x83`, `0x84`, `0x90`, `\ufffd`) that produce black `IND`/`BS` boxes.
+   - Repairs intra-word spacing in stylistic fonts (e.g., RockSalt font kerning splits).
+   - Reconnects hyphenated word breaks across lines (`re.sub(r'(\b\w+)-\s*\n\s*(\w+\b)', r'\1\2', text)`).
+3. **Table & Stat-Block Reconstruction:**
+   - Normalizes multi-column grids (weapons, vehicles, armors) into native GFM Markdown tables.
+   - Reconstructs split bilateral tables (e.g., Ancestry abilities with isolated numeric values) into aligned 2-column tables (`| Valor | Habilidade |`).
+4. **Semantic Modularization:** Detects natural sections and headings (`#`, `##`), balancing chapters into optimal token chunks without mistaking sentence fragments or isolated numbers for headers.
+5. **Synthesis of Fast-Path References:**
    - `cheatsheet.md`: Synthesizes syntax, calculations, and cheat sheets for rapid recall.
    - `glossary.md`: Catalogs core terminology, classes, and lore definitions.
    - `patterns.md`: Formulates architecture rules and anti-patterns.
-5. **Master Index (`SKILL.md`):** Generates domain mental model and on-demand navigation map.
+6. **Master Index (`SKILL.md`):** Generates domain mental model and on-demand navigation map.
 
 ### 🛠️ CLI Usage
 ```bash
