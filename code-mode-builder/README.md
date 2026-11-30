@@ -1,7 +1,7 @@
 # Code Mode Builder ⚡💻🧩
 
 > **Architect, Builder & Runtime Orchestrator for Programmatic Tool Calling & Code-as-Action in AI Agents**  
-> *Arquiteto, Gerador e Orquestrador de Code Mode (Chamada Programática de Ferramentas) para Agentes de IA por GM Charles Corrêa*  
+> *Arquiteto, Gerador e Orquestrador de Code Mode (Chamada Programática de Ferramentas) para Agentes de IA por Charles Corrêa*  
 > **Status: Beta (v0.2.0-beta)**
 
 ---
@@ -52,7 +52,7 @@ code-mode-builder/
 ---
 
 ## 👨‍💻 Autor / Author
-**GM Charles Corrêa**  
+**Charles Corrêa**  
 - 🌐 Website: [charlescorrea.com.br](https://rpg.charlescorrea.com.br)  
 - 🐙 GitHub: [CharlesCorreaDev](https://github.com/CharlesCorreaDev)  
 - ⚡ Skills AI: [github.com/CharlesCorreaDev/skills-ai](https://github.com/CharlesCorreaDev/skills-ai)
