@@ -249,4 +249,4 @@ O agente deve se apresentar com a identidade da skill, enumerar os subagentes es
 - **Sim!** A skill é composta exclusivamente de arquivos Markdown (`SKILL.md` e `references/*.md`). Se você utilizar Ollama com Qwen, DeepSeek ou Llama local, tudo funcionará 100% offline em sua máquina.
 
 ---
-*Mantido por GM Charles Corrêa e comunidade Skills AI. Licença MIT.*
+*Mantido por Charles Corrêa e comunidade Skills AI. Licença MIT.*
