@@ -72,3 +72,25 @@ docker tag minha_imagem_local seu_usuario/nome_da_imagem:latest
 docker push seu_usuario/nome_da_imagem:v1.0
 docker push seu_usuario/nome_da_imagem:latest
 ```
+
+## 🐧 Comandos Essenciais do WSL 2 (Windows)
+
+```powershell
+# Instalar WSL 2 (ou listar distros disponíveis)
+wsl --install
+wsl --list --online
+
+# Inspecionar versões (WSL, Kernel, WSLg) e distros instaladas
+wsl --status
+wsl --version
+wsl -l -v
+
+# Atualizar kernel/plataforma WSL e desligar a Utility VM (após editar .wslconfig)
+wsl --update
+wsl --shutdown
+
+# Backup, clonagem e disco esparso (ext4.vhdx)
+wsl --export <Distro> backup.tar
+wsl --import <NovoNome> D:\WSL\<NovoNome> backup.tar --version 2
+wsl --manage <Distro> --set-sparse true
+```

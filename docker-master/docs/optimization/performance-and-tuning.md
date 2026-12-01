@@ -10,17 +10,23 @@ O maior motivo de lentidão em contêineres no Windows e macOS é a tradução d
 
 ### 🪟 No Windows (WSL2):
 1. **Regra Absoluta do Filesystem Nativo:**
-   - ❌ **Lento:** Montar volumes a partir de drives do Windows (`/mnt/c/Projetos/...`).
-   - ✅ **Rápido (até 10x mais veloz):** Manter o projeto dentro da partição nativa do WSL2 (ex: `\\wsl$\Ubuntu\home\<user>\projetos\...` ou `/home/<user>/...`).
+   - ❌ **Lento:** Montar volumes a partir de drives do Windows (`/mnt/c/Projetos/...` — penalidade do protocolo `9P`).
+   - ✅ **Rápido (até 10x mais veloz):** Manter o projeto dentro da partição nativa do WSL2 (ex: `\\wsl.localhost\Ubuntu\home\<user>\projetos\...` ou `/home/<user>/...`).
 2. **Ajuste Fino do `.wslconfig` (`%USERPROFILE%\.wslconfig`):**
    ```ini
    [wsl2]
-   memory=4GB                 # Impede que o WSL2 devore toda a RAM
+   memory=6GB                 # Impede que o WSL2 devore toda a RAM
    processors=4               # Limita núcleos de CPU
    swap=2GB                   # Define paginação controlada
-   pageReporting=true         # Devolve memória liberada de volta para o Windows
+   networkingMode=mirrored    # Windows 11 22H2+: corrige VPNs, IPv6 e 127.0.0.1
+   dnsTunneling=true          # Encapsula DNS pelo Windows
    nestedVirtualization=false # Desliga virtualização aninhada se não usar KVM
+
+   [experimental]
+   autoMemoryReclaim=gradual  # Devolve memória em cache liberada para o Windows
+   sparseVhd=true             # Permite recuperar espaço livre do ext4.vhdx após fstrim
    ```
+   👉 Consulte o manual completo em [`../wsl/README.md`](../wsl/README.md) e o template pronto em [`../../templates/wsl/.wslconfig.example`](../../templates/wsl/.wslconfig.example).
 
 ### 🍏 No macOS:
 1. **VirtioFS Obrigatório:**

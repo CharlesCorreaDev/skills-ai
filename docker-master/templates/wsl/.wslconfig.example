@@ -1,0 +1,52 @@
+# ==============================================================================
+# .wslconfig - Configuracao Global da Utility VM do WSL 2 (Windows Host)
+# Caminho / Path: %USERPROFILE%\.wslconfig (ex: C:\Users\SeuUsuario\.wslconfig)
+#
+# Apos editar, execute no PowerShell e aguarde 8 segundos: wsl --shutdown
+# After editing, run in PowerShell and wait 8 seconds: wsl --shutdown
+# ==============================================================================
+
+[wsl2]
+# Limite maximo de RAM alocada para o WSL 2 (evita sobrecarga do vmmemWSL)
+# Maximum RAM allocated to WSL 2 (prevents excessive vmmemWSL memory usage)
+memory=6GB
+
+# Numero maximo de nucleos de CPU / Maximum virtual processors
+processors=4
+
+# Arquivo de paginacao / Swap size
+swap=2GB
+
+# Encaminhamento automatico de portas localhost do Linux para o Windows
+# Automatic localhost port forwarding from Linux to Windows
+localhostForwarding=true
+
+# Modo de rede espelhado (Windows 11 22H2+): melhora VPN corporativa, IPv6 e 127.0.0.1
+# Mirrored networking mode (Windows 11 22H2+): improves corporate VPN, IPv6, and loopback
+networkingMode=mirrored
+
+# Encapsulamento DNS pelo host Windows (evita quedas de DNS em VPNs)
+# DNS tunneling through Windows host (prevents DNS failures on VPNs)
+dnsTunneling=true
+
+# Integracao com o Windows Firewall e proxy automatico
+# Windows Firewall integration and automatic HTTP proxy detection
+firewall=true
+autoProxy=true
+
+# Suporte a aplicativos graficos Linux via WSLg
+# Enable Linux GUI apps via WSLg
+guiApplications=true
+
+[experimental]
+# Recuperacao automatica de memoria cache para o Windows: gradual | dropCache | disabled
+# Automatic cached memory reclamation back to Windows: gradual | dropCache | disabled
+autoMemoryReclaim=gradual
+
+# Discos virtuais esparsos (devolvem espaco livre automaticamente ao Windows apos fstrim)
+# Sparse VHDX disks (automatically reclaim freed space back to Windows after fstrim)
+sparseVhd=true
+
+# Permite comunicacao entre host e conteiner usando o IP local atribuido ao host (com mirrored)
+# Allows host-to-container loopback via host-assigned IP (requires networkingMode=mirrored)
+hostAddressLoopback=true

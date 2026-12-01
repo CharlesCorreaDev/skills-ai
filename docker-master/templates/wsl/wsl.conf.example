@@ -1,0 +1,34 @@
+# ==============================================================================
+# /etc/wsl.conf - Configuracao Local por Distribuicao Linux no WSL 2
+# Caminho / Path: /etc/wsl.conf (dentro da distro Linux / inside Linux distro)
+#
+# Apos editar, execute no PowerShell e aguarde 8 segundos: wsl --shutdown
+# After editing, run in PowerShell and wait 8 seconds: wsl --shutdown
+# ==============================================================================
+
+[boot]
+# Habilita systemd como PID 1 (obrigatorio para Docker Engine nativo e servicos)
+# Enable systemd as PID 1 (required for native Docker Engine and services)
+systemd=true
+
+[automount]
+# Montagem automatica dos discos Windows em /mnt/ com suporte a permissoes POSIX
+# Auto-mount Windows drives at /mnt/ with POSIX metadata support
+enabled=true
+root=/mnt/
+options="metadata,umask=22,fmask=11"
+
+[interop]
+# Permite executar binarios Windows (.exe) a partir do Linux
+# Allow invoking Windows binaries (.exe) from Linux
+enabled=true
+
+# Inclui o PATH do Windows no Linux (defina false se o autocomplete do shell ficar lento)
+# Append Windows PATH to Linux PATH (set to false if shell tab-completion feels slow)
+appendWindowsPath=true
+
+[network]
+# Gera /etc/hosts e /etc/resolv.conf automaticamente
+# Automatically generate /etc/hosts and /etc/resolv.conf
+generateHosts=true
+generateResolvConf=true

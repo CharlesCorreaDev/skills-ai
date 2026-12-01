@@ -1,8 +1,8 @@
 # Docker Master 🐳⚡
 
-> **Especialista em Engenharia de Infraestrutura, Runtimes de Contêineres de Alto Desempenho, Alternativas Leves ao Docker Desktop (com preferência para Kiri e Podman), Otimização com Dive e Orquestração Multiplataforma.**
+> **Especialista em Engenharia de Infraestrutura, Runtimes de Contêineres de Alto Desempenho, Alternativas Leves ao Docker Desktop (com preferência para Kiri e Podman), Otimização com Dive, Orquestração Multiplataforma e Domínio Completo de WSL / WSL 2.**
 
-[![Versão](https://img.shields.io/badge/version-0.4.0--beta-brightgreen.svg)](VERSION)
+[![Versão](https://img.shields.io/badge/version-0.5.0--beta-brightgreen.svg)](VERSION)
 [![Licença](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/status-Beta-orange.svg)]()
 
@@ -34,6 +34,10 @@ docker-master/
 ├── docs/
 │   ├── optimization/
 │   │   └── performance-and-tuning.md # Ajustes finos de I/O, WSL2, VirtioFS e memória
+│   ├── wsl/
+│   │   ├── README.md                 # Guia mestre de WSL / WSL2, CLI, rede mirrored e VHDX
+│   │   ├── distros-tools-and-advanced.md # Ubuntu cloud-init/Pro, Debian, Kali Win-KeX, wslu, mount e rede
+│   │   └── references-and-links.md   # Documentação oficial Microsoft Learn, distros, GitHub e vídeos
 │   ├── kubernetes/
 │   │   └── kubernetes-local-and-cloud-guide.md # Local (Kind, K3s) e Nuvem (Azure, GCP, AWS, OCI, DO, Hostinger, Cloudflare)
 │   ├── docker/README.md              # Documentação oficial do Docker Desktop & Engine
@@ -42,7 +46,8 @@ docker-master/
 │   ├── kiri/README.md                # Manual e documentação completa do Kiri
 │   └── podman/README.md              # Manual e documentação completa do Podman
 ├── templates/
-│   └── compose/docker-compose-stacks.yml # Stacks completas prontas (PHP 8.4, Node 22, Postgres 17)
+│   ├── compose/docker-compose-stacks.yml # Stacks completas prontas (PHP 8.4, Node 22, Postgres 17)
+│   └── wsl/                          # Modelos prontos: .wslconfig.example e wsl.conf.example
 ├── scripts/
 │   └── check_env.py                  # Inspeciona SO, hardware e runtime ativo localmente
 ├── cheatsheet.md                     # Comandos rápidos de limpeza, compose, scout e debug
@@ -93,6 +98,8 @@ podman run -d -p 8080:80 nginx:alpine
 
 ## 📚 Documentação Complementar
 
+- [Guia Mestre de WSL & WSL 2](docs/wsl/README.md): Arquitetura Open Source, `wsl.exe`, `.wslconfig`, `wsl.conf`, WSLg, Docker/Kiri/Podman no WSL 2 e compactação de VHDX.
+- [Distros, Ferramentas & Avançado WSL](docs/wsl/distros-tools-and-advanced.md): Ubuntu `cloud-init`/Pro, Debian, Kali Win-KeX, `wslu`, `wsl --mount`, `usbipd-win`, Firewall/`portproxy` e dicas pós-import.
 - [Runtimes & Alternativas](runtimes-and-alternatives.md): Análise detalhada de benchmarks, memória, configuração e migração.
 - [Cheatsheet](cheatsheet.md): Tabela de comandos essenciais para o dia a dia.
 - [Patterns & Arquitetura](patterns.md): Práticas de multi-stage builds e segurança.

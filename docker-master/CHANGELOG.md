@@ -7,6 +7,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.5.0-beta] - 2026-12-01
+
+### Added / Adicionado
+- **Domínio Completo de WSL / WSL 2 no Windows (`docs/wsl/README.md`):**
+  - Documentação da arquitetura interna (`wslservice.exe`, Utility VM HCS, Kernel Linux real, `init`/`systemd`, ponte `9P`/`drvfs`, WSLg, `wslc.exe`) e do marco open source sob licença MIT (19/05/2025).
+  - Comparativo técnico completo WSL 1 vs WSL 2, instalação moderna (`--install`, `--web-download`), manual (`dism.exe`) e Windows Server (2019/2022/2025).
+  - Referência completa da CLI `wsl.exe` (`--export`, `--import`, `--import-in-place`, `--manage --set-sparse/--move`, `--shutdown`, alerta destrutivo em `--unregister`).
+  - Guia avançado de `%USERPROFILE%\.wslconfig` (`networkingMode=mirrored`, `dnsTunneling`, `autoMemoryReclaim`, `sparseVhd`) e `/etc/wsl.conf` (`systemd=true`, `automount`, `interop`).
+  - Runtimes sobre WSL 2 (Kiri, Docker Engine nativo com `systemd`, Podman rootless, Docker Desktop), GPU/CUDA sem drivers Linux dentro da distro, VS Code Remote, WSLg, `WSLENV`, compactação de `ext4.vhdx` e troubleshooting.
+- **Guia Avançado de Distros, Utilitários e Rede WSL (`docs/wsl/distros-tools-and-advanced.md`):**
+  - Ubuntu on WSL (`cloud-init`, Snap, Ubuntu Pro), Debian no WSL, Kali Linux & Win-KeX (Window/Seamless/Enhanced Session), utilitários `wslu`, Windows Terminal, montagem de discos físicos (`wsl --mount`) e USB (`usbipd-win`), Firewall Hyper-V/`netsh portproxy` e fixes pós-restauração (`--set-default-user`, `.bashrc`).
+- **Catálogo de Referências Oficiais WSL (`docs/wsl/references-and-links.md`):**
+  - Links oficiais Microsoft Learn (PT-BR, `aka.ms/wsldocs` e PDF completo offline), guias por distribuição (Ubuntu, Kali, Debian Brasil), comunidade (`wsl.dev`, itexto, Devdata, Gists), anúncio Open Source, trackers no GitHub e vídeos de referência.
+- **Templates Prontos de Configuração (`templates/wsl/`):**
+  - Adicionados `.wslconfig.example` e `wsl.conf.example`.
+- **Evolução do Script `scripts/check_env.py`:**
+  - Detecção real de WSL no host Windows (`wsl --version` e `wsl -l -v` com `WSL_UTF8=1` em PT-BR e EN), leitura de `.wslconfig`, detecção de execução dentro do WSL (`WSL_DISTRO_NAME`, `/proc/version`, alerta de I/O em `/mnt/*`, verificação de `systemd`) e flag `--json`.
+- **Atualização de Guias e Metadados:**
+  - Atualizados `SKILL.md` (atribuição `Charles Corrêa`, topologia de subagentes e regra proativa de WSL2), `performance-and-tuning.md`, `cheatsheet.md`, `glossary.md`, `README.md` e `VERSION` (`0.5.0-beta`).
+
+---
+
 ## [0.4.0-beta] - 2026-11-12
 
 ### Added / Adicionado
