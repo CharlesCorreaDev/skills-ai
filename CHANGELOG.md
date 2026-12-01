@@ -7,6 +7,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.38.0] - 2026-12-01
+
+### Added
+- **New Beta Skill (`web-navigator-pro` v0.1.0-beta):** Resilient multi-layer fallback browser automation, form filling, scraping, and authenticated session orchestration suite authored by **Charles Corrêa**, featuring:
+  - Cross-platform automatic installer (**Windows, macOS, and Linux**) via `scripts/install.py`, `install.ps1`, `install.cmd`, `install.sh`, `install.command`, and `install.md` to provision browser CLIs/programs (`agent-browser`, `@playwright/cli`, `firecrawl-cli`, `crawl4ai`, `playwright` + Chromium), local/global/upstream skills, and safe backup-merged MCP server configurations (`@playwright/mcp`, `chrome-devtools-mcp`, `browsermcp`, optional `stagehand`).
+  - Pre-task `grill-me` interview gate (`https://www.aihero.dev/skills-grill-me`) and strict Human-in-the-Loop Pause & Resume checkpoint (`BLOCKED_HUMAN_REQUIRED`, exit code `42`) with zero automated anti-bot/CAPTCHA bypass.
+  - Deterministic Python CLI scripts (`scripts/check_engines.py`, `scripts/cascade_runner.py`), production templates (`templates/mcp-browsers-config.json`, `templates/docker-compose.browsers.yml`), and 7 modular reference guides.
+  - Bidirectional ecosystem integration with `website-for-markdown`, `website-for-skill`, `docs-for-markdown`, `docs-for-skill`, `humanizer-plus`, `mcp-builder`, and `code-mode-builder`.
+
+---
+
 ## [1.37.0] - 2026-12-01
 
 ### Added / Adicionado
