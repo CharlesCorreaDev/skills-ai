@@ -7,6 +7,37 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.37.0] - 2026-12-01
+
+### Added / Adicionado
+- **Atualização da Skill `pagamentos-br-pro` (`v0.2.0-beta`):**
+  - Expansão para **10 Subagentes Funcionais** cobrindo Intermediadores, Adquirentes, Gateways, Carteiras Digitais, Infoprodutos e Cross-Border (41 provedores catalogados em `references/catalogo-intermediadores-gateways-e-infoprodutos.md`).
+  - Guias arquiteturais de credenciais, Checkout Transparente (PCI-DSS SAQ-A), WhiteLabel (KYC/KYB), Carrinho/Frete/Faturas, Antifraude/3DS 2.0, Split de Pagamento em centavos inteiros/basis points e Pipeline de Retorno Automático por Webhooks + Polling (`references/intermediadores-credenciais-e-modelos.md`, `references/antifraude-split-e-retorno-automatico.md`).
+  - Schemas DDL (`schemas/gateway-webhooks-e-split.sql`), catálogo JSON `1.1.0` com eventos canônicos de gateways e exemplos poliglotas de HMAC-SHA256, Split em centavos e tradutor de webhooks em Python, PHP, Node.js, Rust e Go (`references/exemplos-webhooks-e-split-poliglota.md`).
+
+---
+
+## [1.36.0] - 2026-12-01
+
+### Added / Adicionado
+- **Lançamento Oficial da Skill `pagamentos-br-pro` (`v0.1.0-beta`):**
+  - Topologia de 8 subagentes funcionais para o ecossistema bancário brasileiro estritamente conforme normas vigentes em 2025/2026.
+  - Auditoria completa de vigência dos 34 repositórios e portais oficiais BACEN/FEBRABAN (`references/auditoria-repositorios-e-fontes.md`), descartando falsos-positivos, arquivados e legados pré-2025.
+  - Cobertura normativa de **CNAB 240** (FEBRABAN v11.0 de 11/09/2026 e v10.11 — Cobrança `P/Q/R/S/T/U/Y` e Pagamentos `A/B/J/J-52/O/N` com fim do DOC), **CNAB 400** e matriz de 14+ bancos brasileiros, **Boletos / ITF-25 / Linha Digitável** (Fator de Vencimento pós-22/02/2025 ciclo `1000..9999` e **CNPJ Alfanumérico IN RFB 2.229/2024**), **Pix BACEN v2.10/v2.11** (com Pix Automático, Split Tributário, BR Code EMV/CRC16-CCITT e API DICT) e **Extratos FEBRABAN (Segmento E)**.
+  - Camada declarativa de conciliação e tradução de ocorrências/rejeições (`schemas/cnab-ocorrencias-motivos.sql`, `schemas/catalogo-canonico-eventos.json`) e exemplos idiomáticos em **Python, PHP, Node.js, Rust e Go** (`references/exemplos-poliglotas.md`).
+
+---
+
+## [1.35.0] - 2026-12-01
+
+### Added / Adicionado
+- **Atualização da Skill `docker-master` (`v0.5.0-beta`):**
+  - Adicionado módulo técnico completo de **WSL / WSL 2 no Windows** ([`docker-master/docs/wsl/README.md`](docker-master/docs/wsl/README.md) e [`docker-master/docs/wsl/distros-tools-and-advanced.md`](docker-master/docs/wsl/distros-tools-and-advanced.md)) cobrindo arquitetura open source (19/05/2025), comparativo WSL 1 vs WSL 2, instalação (Windows 10/11, manual e Windows Server), referência da CLI `wsl.exe`, `.wslconfig` (`networkingMode=mirrored`, `dnsTunneling`, `autoMemoryReclaim`, `sparseVhd`), `/etc/wsl.conf` (`systemd=true`), runtimes (Kiri, Docker Engine nativo, Podman, GPU/CUDA), distros (Ubuntu `cloud-init`/Pro, Debian, Kali Win-KeX), `wslu`, `wsl --mount`/`usbipd-win`, Firewall/`portproxy`, compactação de `ext4.vhdx` e fixes pós-import.
+  - Catálogo oficial de links Microsoft Learn (`aka.ms/wsldocs` + PDF offline PT-BR), distros, comunidade (`wsl.dev`, Gists, artigos técnicos), GitHub e vídeos em [`docker-master/docs/wsl/references-and-links.md`](docker-master/docs/wsl/references-and-links.md).
+  - Templates prontos em [`docker-master/templates/wsl/`](docker-master/templates/wsl/.wslconfig.example) e evolução de `docker-master/scripts/check_env.py` com inspeção real de WSL (`--json`, `WSL_UTF8=1`, parsing PT-BR/EN e verificação de `.wslconfig`).
+
+---
+
 ## [1.34.0] - 2026-12-01
 
 ### Added / Adicionado
