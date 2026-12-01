@@ -1,0 +1,7 @@
+{
+  "repo": "https://github.com/CharlesCorreaDev/skills-ai.git",
+  "path": "git-master",
+  "tag_prefix": "git-master-v",
+  "forge": "github",
+  "issues": true
+}
