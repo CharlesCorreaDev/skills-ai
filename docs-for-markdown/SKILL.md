@@ -201,3 +201,7 @@ npx skills@latest add NVIDIA/auto-ontology
 
 ## 📚 Referências de Engenharia
 - [Metodologias SDD, Handoff, Grill-Me & TDD](references/sdd-handoff-grillme-tdd.md): Especificação rigorosa, alinhamento, TDD e handoff.
+
+## 🌐 Integração com Web Navigator Pro
+
+- Quando os documentos (PDF, DOCX, XLSX, PPTX, relatórios) estiverem atrás de portais web com filtros interativos ou login em sessão real, utilize [`web-navigator-pro`](../web-navigator-pro/SKILL.md) para navegar, baixar os anexos com segurança e encaminhá-los ao conversor desta skill.

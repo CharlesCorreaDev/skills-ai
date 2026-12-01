@@ -110,3 +110,7 @@ npx skills@latest add NVIDIA/auto-ontology
 `
 
 - [Metodologias SDD, Handoff, Grill-Me & TDD](references/sdd-handoff-grillme-tdd.md)
+
+## 🌐 Integração com Web Navigator Pro
+
+- Quando o portal alvo exigir renderização JS pesada, navegação multi-etapa em UI, formulários ou sessão autenticada real além do alcance do crawler HTTP simples, delegue a etapa de aquisição e navegação para [`web-navigator-pro`](../web-navigator-pro/SKILL.md) (cascata de 4 camadas + protocolo `grill-me` + checkpoint Human-in-the-Loop) e processe o resultado capturado com o pipeline Markdown desta skill.

@@ -62,3 +62,7 @@ npx skills@latest add NVIDIA/auto-ontology
 - [Arquitetura dos 6 Subagentes](references/arquitetura-subagentes-website-for-skill.md): Perfis e responsabilidades de cada especialista.
 - [Scripts de Compilação](Scripts/): Automação de crawling e compilação estruturada.
 - [Changelog de Versões](CHANGELOG.md): Histórico de melhorias da suíte.
+
+## 🌐 Integração com Web Navigator Pro
+
+- Para compilar skills a partir de portais SPAs complexos ou portais autenticados que exigem interação prévia de UI/cookies reais, acione [`web-navigator-pro`](../web-navigator-pro/SKILL.md) na camada de aquisição antes de executar o pipeline de indexação, capítulos e síntese desta skill.

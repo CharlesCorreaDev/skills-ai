@@ -70,3 +70,7 @@ npx skills@latest add NVIDIA/auto-ontology
 - [Guia Canônico de Arquitetura Code Mode](references/guia-arquitetura-code-mode.md): Padrões de implementação Gateway MCP, In-Process VM e WASM.
 - [Templates de Scaffolding](templates/): Boilerplates para Node.js VM, QuickJS e Python.
 - [Scripts de Execução e Benchmarks](scripts/): Utilitários de teste e medição de tokens.
+
+## 🌐 Integração com Web Navigator Pro
+
+- Ao orquestrar dezenas de ferramentas de navegação MCP (`@playwright/mcp`, `chrome-devtools-mcp`, `Stagehand`, `BrowserMCP`) da [`web-navigator-pro`](../web-navigator-pro/SKILL.md), aplique o padrão CodeAct (`search`, `describe`, `execute`) desta skill para reduzir o consumo de contexto em até 90%.
