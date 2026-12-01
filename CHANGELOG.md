@@ -7,6 +7,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.34.0] - 2026-12-01
+
+### Added / Adicionado
+- **Lançamento Oficial da Skill `git-master` (v0.1.0-beta):**
+  - Especialista em Git local e remoto com 13 agentes especializados (Helena, Rafael, Beatriz, Lucas, Marina, Eduardo, Camila, Henrique, Isabela, Gabriel, Sofia, Thiago e Letícia).
+  - Fluxo completo de **SDD/SSD** (`specs/<id>-<slug>/`, Whitelist via hook/CI), **SemVer 2.0.0**, **handoff** com snapshot Git e regras/automação de **PR/MR** (`pr_helper.py`).
+  - **6 servidores MCP** stdio em Python (stdlib) para GitHub, GitLab, Bitbucket, Codeberg, Gitea e Forgejo, além de modelos de CI, release por tag SemVer e segurança (ClamAV, Gitleaks, Semgrep).
+  - Otimização autônoma de performance e higiene (`git_perf.py`: FSMonitor, `feature.manyFiles`, `untrackedCache`, `commitGraph`, `.gitattributes`, LFS, anti-leak) e auditoria de segurança (`security_scan.py`).
+  - Verificação semanal de atualizações (`update_check.py`) e abertura automática de issues de casos não tratados (`report_issue.py`) direcionada ao repositório do criador.
+
+---
+
 ## [1.33.0] - 2026-11-14
 
 ### Added / Adicionado

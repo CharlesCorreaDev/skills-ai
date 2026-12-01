@@ -153,6 +153,7 @@ When an AI Agent encounters errors during skill installation, execution, or envi
 | **`code-mode-builder`** | Architects, converts, and benchmarks Code Mode (Programmatic Tool Calling & Sandbox Execution) for AI Agents as an alternative or evolution to traditional MCP. | [`0.2.0-beta`](code-mode-builder/VERSION) | Beta | [README](code-mode-builder/README.md) • [Changelog](code-mode-builder/CHANGELOG.md) |
 | **`second-brain-plus`** | Persistent memory, context management, and second brain orchestration via Notion API & local Markdown with auto-sync, claude-mem, graphify, caveman, headroom, and context7. | [`0.1.0-beta`](second-brain-plus/VERSION) | Beta | [README](second-brain-plus/README.md) • [Changelog](second-brain-plus/CHANGELOG.md) |
 | **`escritor-pro`** | Referência arquitetural e suíte de escrita criativa, worldbuilding em 6 camadas, storytelling, copywriting, campanhas de RPG e revisão normativa estrita PT-BR (MEC / ABL / VOLP) com 8 sub-agentes especializados. | [`0.1.0-beta.1`](escritor-pro/VERSION) | Beta | [README](escritor-pro/README.md) • [Changelog](escritor-pro/CHANGELOG.md) |
+| **`git-master`** | Git specialist (local & remote) for repository governance with SDD/SSD, SemVer 2.0.0, handoff, PR/MR rules, autonomous performance & hygiene (`fsmonitor`, `manyFiles`, LFS), DevSecOps/antivirus security, 6 forge MCP servers (GitHub, GitLab, Bitbucket, Codeberg, Gitea, Forgejo), and CI/release templates. | [`0.1.0-beta`](git-master/VERSION) | Beta | [README](git-master/README.en.md) • [Changelog](git-master/CHANGELOG.md) |
 
 > ℹ️ *Note: All skills in this repository are currently in **Beta** and adhere to [Semantic Versioning (SemVer)](https://semver.org/spec/v2.0.0.html). Each skill contains a dedicated `VERSION` file and `CHANGELOG.md`. See also the global [**CHANGELOG.md**](CHANGELOG.md).*
 
@@ -258,6 +259,21 @@ python second-brain-plus/scripts/cli.py adr "Adopting Redis for Session Caching"
 python second-brain-plus/scripts/auto_sync.py --watch
 ```
 👉 *Detailed instructions:* [second-brain-plus README](second-brain-plus/README.md)
+
+#### 11. Git Governance, SDD/SSD, SemVer 2.0.0 & Multi-Forge MCPs (Git Master)
+Organize repositories with Spec-Driven Development, Whitelist hooks/CI, handoff snapshots, autonomous Git optimization, DevSecOps security audits, and 6 forge MCP servers:
+```bash
+# Install SDD hooks, AGENTS.md, .gitattributes, PR template and CI workflows:
+python git-master/scripts/install.py --ci github
+
+# Create a new spec + branch + initial handoff snapshot:
+python git-master/scripts/new_spec.py my-feature feat --commit
+
+# Run autonomous performance optimization and security/hygiene audits:
+python git-master/scripts/git_perf.py auto
+python git-master/scripts/security_scan.py audit
+```
+👉 *Detailed instructions:* [git-master README](git-master/README.en.md)
 
 ---
 
@@ -390,6 +406,7 @@ Sempre que o Agente de IA encontrar falhas na instalação, execução ou config
 | **`mcp-builder`** | Gerador, blindador de segurança e configurador universal de servidores Model Context Protocol (MCP) para PHP 8.4+, Python 3.12+ e Node.js 22+. Defesa contra prompt injection, arquitetura Code Mode, análise estática de código (SAST), fail-safe com abertura automática de issues no GitHub e auto-update. | [`0.4.0-beta`](mcp-builder/VERSION) | Beta | [README](mcp-builder/README.md) • [Changelog](mcp-builder/CHANGELOG.md) |
 | **`code-mode-builder`** | Arquiteta, converte e avalia Code Mode (Chamada Programática de Ferramentas e Execução Sandboxed) para Agentes de IA como alternativa ou evolução do MCP tradicional. | [`0.2.0-beta`](code-mode-builder/VERSION) | Beta | [README](code-mode-builder/README.md) • [Changelog](code-mode-builder/CHANGELOG.md) |
 | **`second-brain-plus`** | Suíte de memória persistente, gestão de contexto e Segundo Cérebro para Agentes de IA com Notion API, cofre local Markdown, auto-sync em tempo real, claude-mem, graphify, caveman, headroom, context7 e modo TDAH. | [`0.1.0-beta`](second-brain-plus/VERSION) | Beta | [README](second-brain-plus/README.md) • [Changelog](second-brain-plus/CHANGELOG.md) |
+| **`git-master`** | Especialista em Git (local e remoto) com governança SDD/SSD, SemVer 2.0.0, handoff, regras de PR/MR, otimização autônoma e higiene (`fsmonitor`, `manyFiles`, LFS), segurança DevSecOps/antivírus, 6 servidores MCP (GitHub, GitLab, Bitbucket, Codeberg, Gitea, Forgejo) e templates de CI/release. | [`0.1.0-beta`](git-master/VERSION) | Beta | [README](git-master/README.md) • [Changelog](git-master/CHANGELOG.md) |
 
 > ℹ️ *Nota: Todas as skills deste repositório encontram-se em estágio **Beta** e aderem ao [Versionamento Semântico (SemVer)](https://semver.org/spec/v2.0.0.html). Cada skill conta com seu arquivo individual `VERSION` e `CHANGELOG.md`. Veja também o histórico global no [**CHANGELOG.md**](CHANGELOG.md).*
 
@@ -495,6 +512,21 @@ python second-brain-plus/scripts/cli.py adr "Adoção de Redis para Cache de Ses
 python second-brain-plus/scripts/auto_sync.py --watch
 ```
 👉 *Consulte o guia completo:* [README do second-brain-plus](second-brain-plus/README.md)
+
+#### 11. Governança Git, SDD/SSD, SemVer 2.0.0 e MCPs Multi-Forge (Git Master)
+Organize repositórios com Spec-Driven Development, hooks/CI de Whitelist, snapshots de handoff, otimização autônoma do Git, auditorias de segurança DevSecOps e 6 servidores MCP:
+```bash
+# Instalar hooks SDD, AGENTS.md, .gitattributes, template de PR e workflows de CI:
+python git-master/scripts/install.py --ci github
+
+# Criar nova spec + branch + snapshot inicial de handoff:
+python git-master/scripts/new_spec.py minha-feature feat --commit
+
+# Executar otimização autônoma de performance e auditorias de higiene/segurança:
+python git-master/scripts/git_perf.py auto
+python git-master/scripts/security_scan.py audit
+```
+👉 *Consulte o guia completo:* [README do git-master](git-master/README.md)
 
 ---
 
