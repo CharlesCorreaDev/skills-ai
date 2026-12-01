@@ -1,0 +1,14 @@
+# Woodpecker CI (usado no Codeberg; arquivo .woodpecker/sdd-whitelist.yaml). Não testado em runner real.
+when:
+  event: pull_request
+clone:
+  git:
+    image: woodpeckerci/plugin-git
+    settings:
+      partial: false
+steps:
+  - name: sdd-whitelist
+    image: python:3.12
+    commands:
+      - git fetch origin "$CI_COMMIT_TARGET_BRANCH"
+      - python scripts/check_whitelist.py --base "origin/$CI_COMMIT_TARGET_BRANCH" --branch "$CI_COMMIT_SOURCE_BRANCH"

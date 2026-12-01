@@ -1,0 +1,22 @@
+# GitLab CI — release a partir de tag SemVer (acrescente ao .gitlab-ci.yml). Não testado em runner real.
+release-notes:
+  stage: validate
+  image: python:3.12
+  rules:
+    - if: $CI_COMMIT_TAG
+  script:
+    - python scripts/semver_bump.py --validate "${CI_COMMIT_TAG#v}"
+    - python scripts/publish_release.py gitlab "$CI_COMMIT_TAG" --dry-run | tail -n +2 > release_notes.md
+  artifacts:
+    paths: [release_notes.md]
+
+release:
+  stage: deploy
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  needs: [release-notes]
+  rules:
+    - if: $CI_COMMIT_TAG
+  script: [echo "Criando release $CI_COMMIT_TAG"]
+  release:
+    tag_name: $CI_COMMIT_TAG
+    description: ./release_notes.md

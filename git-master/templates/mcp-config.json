@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "git-master-github":    {"command": "python", "args": ["<SKILL>/scripts/mcp/forge_github.py"],    "env": {"GITHUB_TOKEN": "${GITHUB_TOKEN}"}},
+    "git-master-gitlab":    {"command": "python", "args": ["<SKILL>/scripts/mcp/forge_gitlab.py"],    "env": {"GITLAB_TOKEN": "${GITLAB_TOKEN}", "GITLAB_URL": "https://gitlab.com"}},
+    "git-master-bitbucket": {"command": "python", "args": ["<SKILL>/scripts/mcp/forge_bitbucket.py"], "env": {"BITBUCKET_TOKEN": "${BITBUCKET_TOKEN}", "BITBUCKET_USERNAME": "${BITBUCKET_USERNAME}"}},
+    "git-master-codeberg":  {"command": "python", "args": ["<SKILL>/scripts/mcp/forge_codeberg.py"],  "env": {"CODEBERG_TOKEN": "${CODEBERG_TOKEN}"}},
+    "git-master-gitea":     {"command": "python", "args": ["<SKILL>/scripts/mcp/forge_gitea.py"],     "env": {"GITEA_TOKEN": "${GITEA_TOKEN}", "GITEA_URL": "https://gitea.exemplo.com"}},
+    "git-master-forgejo":   {"command": "python", "args": ["<SKILL>/scripts/mcp/forge_forgejo.py"],   "env": {"FORGEJO_TOKEN": "${FORGEJO_TOKEN}", "FORGEJO_URL": "https://forgejo.exemplo.com"}}
+  }
+}

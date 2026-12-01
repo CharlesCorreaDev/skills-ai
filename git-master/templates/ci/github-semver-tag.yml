@@ -1,0 +1,16 @@
+# GitHub Actions — valida tag SemVer 2.0.0 ao publicar (.github/workflows/semver-tag.yml)
+name: SemVer Tag
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: python scripts/semver_bump.py --validate "${GITHUB_REF_NAME#v}"

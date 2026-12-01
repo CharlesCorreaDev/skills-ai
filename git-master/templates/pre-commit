@@ -1,0 +1,4 @@
+#!/bin/sh
+# Hook SDD Whitelist (git-master). Escape: ALLOW_OUTSIDE_WHITELIST=1 git commit ...
+PY=$(command -v python3 || command -v python)
+exec "$PY" scripts/check_whitelist.py --staged

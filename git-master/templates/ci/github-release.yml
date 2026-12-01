@@ -1,0 +1,26 @@
+# GitHub Actions — release a partir de tag SemVer (.github/workflows/release.yml). Não testado em runner real.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validar SemVer e extrair notas do CHANGELOG
+        run: |
+          python scripts/semver_bump.py --validate "${GITHUB_REF_NAME#v}"
+          python scripts/publish_release.py github "$GITHUB_REF_NAME" --dry-run | tail -n +2 > release_notes.md
+      - name: Criar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=""
+          case "$GITHUB_REF_NAME" in *-*) flags="--prerelease";; esac
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release_notes.md $flags

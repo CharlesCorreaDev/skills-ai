@@ -1,0 +1,18 @@
+# Bitbucket Pipelines — SDD Whitelist (bitbucket-pipelines.yml). Não testado em runner real.
+image: python:3.12
+clone:
+  depth: full
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          name: Validar Whitelist (SDD)
+          script:
+            - git fetch origin "$BITBUCKET_PR_DESTINATION_BRANCH"
+            - python scripts/check_whitelist.py --base "origin/$BITBUCKET_PR_DESTINATION_BRANCH" --branch "$BITBUCKET_BRANCH"
+  tags:
+    'v*':
+      - step:
+          name: Validar tag SemVer
+          script:
+            - python scripts/semver_bump.py --validate "${BITBUCKET_TAG#v}"

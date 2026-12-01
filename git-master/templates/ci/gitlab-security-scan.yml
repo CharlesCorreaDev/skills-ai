@@ -1,0 +1,31 @@
+# GitLab CI - Varredura de Malware, Vírus e Segredos (ClamAV + Gitleaks)
+# Referência: https://forum.gitlab.com/t/scan-gitlab-repo-for-malware-virus/6093
+
+stages:
+  - test
+  - security
+
+clamav-malware-scan:
+  stage: security
+  image: clamav/clamav:latest
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  before_script:
+    - freshclam || true
+  script:
+    - echo "Iniciando varredura com ClamAV no repositório..."
+    - clamscan -r -i --exclude-dir="^.git" .
+  allow_failure: false
+
+gitleaks-secret-scan:
+  stage: security
+  image:
+    name: zricethezav/gitleaks:latest
+    entrypoint: [""]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - gitleaks detect --verbose --source .
+  allow_failure: false

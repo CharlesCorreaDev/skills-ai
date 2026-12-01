@@ -1,0 +1,20 @@
+# Gitea Actions (.gitea/workflows/) · Forgejo Actions (.forgejo/workflows/) · Codeberg Actions (.forgejo/workflows/)
+# Sintaxe compatível com GitHub Actions. Não testado em runner real.
+# AJUSTE `runs-on` ao rótulo do SEU runner (Gitea: ex. ubuntu-latest; Forgejo/Codeberg: ex. docker).
+# O runner precisa de git e python3 (ou use `container: python:3.12`).
+name: SDD Whitelist Check
+on:
+  pull_request:
+    branches: [main, master, develop]
+jobs:
+  validate-whitelist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Whitelist
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: python3 scripts/check_whitelist.py --base "origin/${BASE_REF}" --branch "${HEAD_REF}"

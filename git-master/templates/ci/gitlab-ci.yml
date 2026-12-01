@@ -1,0 +1,22 @@
+# GitLab CI — SDD Whitelist (copie para .gitlab-ci.yml ou inclua com `include:`). Não testado em runner real.
+stages: [validate]
+
+variables:
+  GIT_DEPTH: "0"
+
+sdd-whitelist:
+  stage: validate
+  image: python:3.12   # imagem completa inclui git
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  script:
+    - git fetch origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+    - python scripts/check_whitelist.py --base "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" --branch "$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
+
+semver-tag:
+  stage: validate
+  image: python:3.12
+  rules:
+    - if: $CI_COMMIT_TAG
+  script:
+    - python scripts/semver_bump.py --validate "${CI_COMMIT_TAG#v}"

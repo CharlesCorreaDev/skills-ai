@@ -1,0 +1,34 @@
+name: SDD Whitelist Check
+on:
+  pull_request:
+    branches: [main, master, develop]
+permissions:
+  contents: read
+jobs:
+  validate-whitelist:
+    name: Validar arquivos contra plan.md
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Whitelist
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: python scripts/check_whitelist.py --base "origin/${BASE_REF}" --branch "${HEAD_REF}"
+      - name: Handoff quando há tarefas abertas
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          ALL="$(git diff --name-only "origin/${BASE_REF}...HEAD")"
+          for t in $(printf '%s\n' "$ALL" | grep -E '^specs/[^/]+/tasks\.md$' || true); do
+            h="$(dirname "$t")/handoff.md"
+            if grep -qE '^\s*-\s*\[( |~)\]' "$t" && ! printf '%s\n' "$ALL" | grep -qxF "$h"; then
+              echo "::error::$t tem tarefas abertas e $h não foi atualizado."; exit 1
+            fi
+          done

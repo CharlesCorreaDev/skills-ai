@@ -1,0 +1,12 @@
+# Bitbucket Pipelines — valida SemVer e gera notas (Bitbucket não tem API de releases). Acrescente a `pipelines:`.
+pipelines:
+  tags:
+    'v*':
+      - step:
+          name: Validar tag e notas
+          image: python:3.12
+          script:
+            - python scripts/semver_bump.py --validate "${BITBUCKET_TAG#v}"
+            - python scripts/publish_release.py bitbucket "$BITBUCKET_TAG" --dry-run | tee release_notes.md
+          artifacts:
+            - release_notes.md

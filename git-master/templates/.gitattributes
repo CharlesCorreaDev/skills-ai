@@ -1,0 +1,25 @@
+# Normalização automática de line endings
+* text=auto eol=lf
+
+# Scripts executáveis Unix sempre LF
+*.sh text eol=lf
+*.bash text eol=lf
+.githooks/* text eol=lf
+
+# Scripts Windows
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Arquivos Binários não devem sofrer conversão
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.tar.gz binary
+*.exe binary
+*.dll binary
+*.so binary

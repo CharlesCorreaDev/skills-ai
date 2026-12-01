@@ -1,0 +1,21 @@
+# Gitea / Forgejo / Codeberg Actions — release a partir de tag SemVer
+# (.gitea/workflows/release.yml ou .forgejo/workflows/release.yml). Não testado em runner real.
+# Ajuste `runs-on` ao seu runner. Secrets: GITEA_TOKEN / FORGEJO_TOKEN / CODEBERG_TOKEN e a URL da instância.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release
+        env:
+          FORGE: forgejo            # gitea | forgejo | codeberg
+          FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN }}
+          FORGEJO_URL: ${{ github.server_url }}
+          RELEASE_REPO: ${{ github.repository }}
+        run: |
+          python3 scripts/semver_bump.py --validate "${GITHUB_REF_NAME#v}"
+          python3 scripts/publish_release.py "$FORGE" "$GITHUB_REF_NAME"

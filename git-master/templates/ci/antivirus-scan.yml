@@ -1,0 +1,40 @@
+name: Antivirus Security Scan
+on:
+  pull_request:
+    branches: [main, master, develop]
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  antivirus-scan:
+    name: ClamAV & Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do Repositório
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Auditoria Estática de Segurança e Scripts Maliciosos
+        run: |
+          python scripts/security_scan.py audit
+
+      - name: Instalar e Atualizar ClamAV
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clamav clamav-daemon
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam || true
+
+      - name: Varredura de Malware com ClamAV
+        run: |
+          # Varre todos os arquivos do repositório (excluindo .git)
+          clamscan -r -i --exclude-dir="^.git" .
