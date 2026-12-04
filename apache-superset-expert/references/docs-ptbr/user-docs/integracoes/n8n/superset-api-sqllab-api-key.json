@@ -1,0 +1,210 @@
+{
+  "name": "Superset API - SQL Lab com API key",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e5dd2e76-bf66-4186-810b-a95dedf5c3b2",
+      "name": "Executar"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "94bf92d0-a476-4ac8-9aed-3a9c453bc1da",
+              "name": "base_url",
+              "value": "={{ $env.SUPERSET_URL || 'http://superset:8088' }}",
+              "type": "string"
+            },
+            {
+              "id": "532f8d5d-6158-4f41-8569-8758ee336b78",
+              "name": "database_id",
+              "value": 1,
+              "type": "number"
+            },
+            {
+              "id": "807fad5b-485c-4440-9876-d49ea8fecd11",
+              "name": "sql",
+              "value": "SELECT 1 AS teste",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "e8c5af16-9417-4806-acd6-01786e77c89f",
+      "name": "Config"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.base_url }}/api/v1/security/csrf_token/",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "c84c62b1-e0dc-4947-ae20-29a05183102f",
+      "name": "CSRF",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "SUBSTITUA",
+          "name": "Superset API key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// guarda o cookie de sessão devolvido junto com o token CSRF\nconst r = $input.first().json;\nconst raw = r.headers['set-cookie'] ?? [];\nconst cookie = (Array.isArray(raw) ? raw : [raw]).map(c => c.split(';')[0]).join('; ');\nreturn [{ json: { csrf: r.body.result, cookie } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "675fbd02-3478-4f8f-a4dd-a905a0a9b578",
+      "name": "Cookie + token"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').item.json.base_url }}/api/v1/sqllab/execute/",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-CSRFToken",
+              "value": "={{ $json.csrf }}"
+            },
+            {
+              "name": "Cookie",
+              "value": "={{ $json.cookie }}"
+            },
+            {
+              "name": "Referer",
+              "value": "={{ $('Config').item.json.base_url }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ database_id: $('Config').item.json.database_id, sql: $('Config').item.json.sql, runAsync: false }) }}"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "id": "a488262f-8d62-4259-8fea-61ae5ea64cf8",
+      "name": "Executar SQL",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "SUBSTITUA",
+          "name": "Superset API key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return ($input.first().json.data ?? []).map(r => ({ json: r }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "id": "b8db13c9-7681-425d-b7bb-5692e5adb72f",
+      "name": "Linhas"
+    }
+  ],
+  "connections": {
+    "Executar": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "CSRF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CSRF": {
+      "main": [
+        [
+          {
+            "node": "Cookie + token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cookie + token": {
+      "main": [
+        [
+          {
+            "node": "Executar SQL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Executar SQL": {
+      "main": [
+        [
+          {
+            "node": "Linhas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

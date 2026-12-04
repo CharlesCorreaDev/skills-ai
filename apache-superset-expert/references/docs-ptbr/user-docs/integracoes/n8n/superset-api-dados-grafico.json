@@ -1,0 +1,171 @@
+{
+  "name": "Superset API - dados de um gráfico",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 1-5"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b12482a1-b080-4d9e-904c-133ed5bfdc24",
+      "name": "Todo dia útil 07h"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4ff1453b-8d2c-402e-82e9-6a7af09acb19",
+              "name": "base_url",
+              "value": "={{ $env.SUPERSET_URL || 'http://superset:8088' }}",
+              "type": "string"
+            },
+            {
+              "id": "e12ef0c3-7892-48b7-bad1-505055bfc8b9",
+              "name": "username",
+              "value": "={{ $env.SUPERSET_USER }}",
+              "type": "string"
+            },
+            {
+              "id": "12d6fb07-bfdb-4b40-8948-ae16b1de5d55",
+              "name": "password",
+              "value": "={{ $env.SUPERSET_PASSWORD }}",
+              "type": "string"
+            },
+            {
+              "id": "dcb8727b-2771-47b1-96c0-6b3f31a05e6b",
+              "name": "chart_id",
+              "value": 42,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "e2f5a2db-3534-4d90-809a-05ab7f8f9826",
+      "name": "Config"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.base_url }}/api/v1/security/login",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ username: $json.username, password: $json.password, provider: \"db\", refresh: true }) }}"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "d8fb7472-9945-4aee-a3a6-2d8be333ef9c",
+      "name": "Login"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Config').item.json.base_url }}/api/v1/chart/{{ $('Config').item.json.chart_id }}/data/?format=json&force=true",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Login').item.json.access_token }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "2812166a-5f19-4a8f-befe-a51b29d8259d",
+      "name": "Dados do gráfico"
+    },
+    {
+      "parameters": {
+        "jsCode": "// result[0].data traz as linhas da 1ª consulta do gráfico\nconst rows = $input.first().json.result?.[0]?.data ?? [];\nreturn rows.map(r => ({ json: r }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ],
+      "id": "fb26c7a8-da4d-46d9-90b6-49f88df0f8f2",
+      "name": "Linhas"
+    }
+  ],
+  "connections": {
+    "Todo dia útil 07h": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Login",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Login": {
+      "main": [
+        [
+          {
+            "node": "Dados do gráfico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados do gráfico": {
+      "main": [
+        [
+          {
+            "node": "Linhas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

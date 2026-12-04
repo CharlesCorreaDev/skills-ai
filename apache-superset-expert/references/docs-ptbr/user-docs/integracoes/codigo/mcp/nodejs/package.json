@@ -1,0 +1,8 @@
+{
+  "name": "superset-mcp-exemplo",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": { "start": "node superset-mcp-client.mjs" },
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.32.0" }
+}

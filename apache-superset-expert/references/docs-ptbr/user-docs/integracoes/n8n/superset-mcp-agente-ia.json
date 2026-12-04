@@ -1,0 +1,157 @@
+{
+  "name": "Superset MCP - agente de IA",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "742096df-d3d8-4839-9c7f-980d56cfc55c",
+      "name": "Chat",
+      "webhookId": "e516b062-33cb-4dba-a5f6-a4ea09b060df"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Você é um analista de dados com acesso ao Apache Superset via MCP. Responda em português do Brasil. Antes de criar gráficos, liste os datasets e confira as colunas. Nunca salve gráficos ou dashboards sem confirmação explícita do usuário. Mostre números formatados no padrão brasileiro."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        260,
+        0
+      ],
+      "id": "2693aaa4-3e83-4ced-8453-ec63377de8d2",
+      "name": "Agente Superset"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        140,
+        240
+      ],
+      "id": "ee91a54d-daab-41b9-ad91-3de76140170d",
+      "name": "Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "SUBSTITUA",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        300,
+        240
+      ],
+      "id": "8013c66f-9e54-4e49-b0d8-c1786d58f4ab",
+      "name": "Memória"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "={{ $env.SUPERSET_MCP_URL || 'http://superset-mcp:5008/mcp' }}",
+        "serverTransport": "httpStreamable",
+        "authentication": "bearerAuth",
+        "include": "selected",
+        "includeTools": [
+          "health_check",
+          "get_catalog",
+          "list_datasets",
+          "get_dataset_info",
+          "list_charts",
+          "get_chart_info",
+          "get_chart_data",
+          "list_dashboards",
+          "get_dashboard_info",
+          "execute_sql",
+          "generate_chart",
+          "generate_explore_link",
+          "list_metrics",
+          "get_table"
+        ]
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.1,
+      "position": [
+        460,
+        240
+      ],
+      "id": "e089ae9c-d4e2-4405-8866-f7c86ad3dfd7",
+      "name": "Superset MCP",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "SUBSTITUA",
+          "name": "Superset API key"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Chat": {
+      "main": [
+        [
+          {
+            "node": "Agente Superset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agente Superset",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memória": {
+      "ai_memory": [
+        [
+          {
+            "node": "Agente Superset",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Superset MCP": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agente Superset",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,262 @@
+{
+  "name": "Superset API - guest token para embedding",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "superset-guest-token",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "238c1590-b810-44c3-a69e-a593c1fa99d3",
+      "name": "Webhook",
+      "webhookId": "d1e27c4a-da67-4e16-951a-245f62da7eaa"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a2c5542f-c924-4175-b8ac-9ed22618ed90",
+              "name": "base_url",
+              "value": "={{ $env.SUPERSET_URL || 'http://superset:8088' }}",
+              "type": "string"
+            },
+            {
+              "id": "67bd4104-8161-4562-813e-ee4c73b7ec19",
+              "name": "username",
+              "value": "={{ $env.SUPERSET_USER }}",
+              "type": "string"
+            },
+            {
+              "id": "0a3e1ffa-a15a-484f-bee6-dfcba233f8b9",
+              "name": "password",
+              "value": "={{ $env.SUPERSET_PASSWORD }}",
+              "type": "string"
+            },
+            {
+              "id": "f7d71967-a93e-43d4-913e-4078280eafbd",
+              "name": "dashboard_uuid",
+              "value": "={{ $json.body.dashboard_uuid }}",
+              "type": "string"
+            },
+            {
+              "id": "b50e9e26-7c27-4a0c-b848-77e95e027306",
+              "name": "user_email",
+              "value": "={{ $json.body.email || 'visitante@empresa.com' }}",
+              "type": "string"
+            },
+            {
+              "id": "9dac0779-d97e-4620-b909-97be796c56c8",
+              "name": "filial",
+              "value": "={{ $json.body.filial || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "c0884b71-1c52-4262-bfe8-2d5f210dc4e0",
+      "name": "Config"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.base_url }}/api/v1/security/login",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ username: $json.username, password: $json.password, provider: \"db\", refresh: true }) }}"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "43928438-5eff-4020-bf7d-29b3953b3a0a",
+      "name": "Login"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Config').item.json.base_url }}/api/v1/security/csrf_token/",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Login').item.json.access_token }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "390ddca4-bdba-4d30-9e07-f3031dd95575",
+      "name": "CSRF"
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json;\nconst raw = r.headers['set-cookie'] ?? [];\nconst cookie = (Array.isArray(raw) ? raw : [raw]).map(c => c.split(';')[0]).join('; ');\nreturn [{ json: { csrf: r.body.result, cookie } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ],
+      "id": "3cd2cab5-2b10-4061-9062-5706efd16682",
+      "name": "Cookie + token"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').item.json.base_url }}/api/v1/security/guest_token/",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Login').item.json.access_token }}"
+            },
+            {
+              "name": "X-CSRFToken",
+              "value": "={{ $json.csrf }}"
+            },
+            {
+              "name": "Cookie",
+              "value": "={{ $json.cookie }}"
+            },
+            {
+              "name": "Referer",
+              "value": "={{ $('Config').item.json.base_url }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ (() => { const c = $('Config').item.json; const rls = c.filial ? [{ clause: `filial = '${c.filial.replace(/'/g, \"''\")}'` }] : []; return JSON.stringify({ user: { username: c.user_email, first_name: 'Convidado', last_name: 'Embed' }, resources: [{ type: 'dashboard', id: c.dashboard_uuid }], rls }); })() }}"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ],
+      "id": "49c20ab1-bd8b-4778-9336-b5a26b17168e",
+      "name": "Guest token"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ token: $json.token }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        0
+      ],
+      "id": "ce29cddf-a0a0-4146-b058-23f6d4f2a19f",
+      "name": "Responder"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Login",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Login": {
+      "main": [
+        [
+          {
+            "node": "CSRF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CSRF": {
+      "main": [
+        [
+          {
+            "node": "Cookie + token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cookie + token": {
+      "main": [
+        [
+          {
+            "node": "Guest token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guest token": {
+      "main": [
+        [
+          {
+            "node": "Responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

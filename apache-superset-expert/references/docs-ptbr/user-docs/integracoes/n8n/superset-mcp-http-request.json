@@ -1,0 +1,98 @@
+{
+  "name": "Superset MCP - chamada direta (HTTP Request)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a069aa74-2198-4b48-bc9c-07ace85849a9",
+      "name": "Executar"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SUPERSET_MCP_URL || 'http://superset-mcp:5008/mcp' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: \"2.0\", id: 1, method: \"tools/call\", params: { name: \"execute_sql\", arguments: { request: { database_id: 1, sql: \"SELECT 1 AS teste\" } } } }) }}"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "id": "6162bbd1-df11-4a64-a79c-396ba6994d48",
+      "name": "tools/call execute_sql",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "SUBSTITUA",
+          "name": "Superset API key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// O MCP server responde em SSE (text/event-stream) ou JSON. Extrai o resultado JSON-RPC.\nconst raw = $input.first().json.data;\nlet msg;\nif (typeof raw === 'string' && raw.includes('data:')) {\n  const payloads = raw.split(/\\r?\\n\\r?\\n/)\n    .map(ev => ev.split(/\\r?\\n/).filter(l => l.startsWith('data:')).map(l => l.slice(5).trim()).join('\\n'))\n    .filter(Boolean)\n    .map(s => JSON.parse(s));\n  msg = payloads.find(m => m.id !== undefined);\n} else {\n  msg = typeof raw === 'string' ? JSON.parse(raw) : raw;\n}\nif (msg.error) throw new Error(`JSON-RPC ${msg.error.code}: ${msg.error.message}`);\nconst res = msg.result;\nif (res.isError) throw new Error((res.content ?? []).map(c => c.text).join(''));\n// structuredContent se habilitado (MCP_STRUCTURED_OUTPUT_ENABLED); senão o texto é JSON\nconst data = res.structuredContent ?? JSON.parse((res.content ?? []).map(c => c.text ?? '').join(''));\nreturn (data.rows ?? [data]).map(r => ({ json: r }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "e1bf299b-3855-492e-9958-8f43e60e52c3",
+      "name": "Ler resposta MCP"
+    }
+  ],
+  "connections": {
+    "Executar": {
+      "main": [
+        [
+          {
+            "node": "tools/call execute_sql",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "tools/call execute_sql": {
+      "main": [
+        [
+          {
+            "node": "Ler resposta MCP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
