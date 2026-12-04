@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.5.0-beta] - 2026-12-04
+### Changed
+- Fusão com `skill-builder`: incorporadas as referências avançadas (`references/`) e `scripts/build_skill.py` na `skill-builder-plus`; pasta `skill-builder` removida.
+
 ## [1.4.0-beta] - 2026-12-04
 ### Added
 - `scripts/check_env.ps1` e `scripts/check_env.sh`: verificam dependências (Python, Node, PHP, Git, GH, Docker, Java, Go, Rust) e skills auxiliares, com suporte a `scripts/requirements.txt` nas skills geradas.

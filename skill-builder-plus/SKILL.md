@@ -4,7 +4,7 @@ description: Suíte de agentes de IA que cria skills personalizadas (padrão age
 ---
 
 # Skill Builder Plus 🏗️🧠
-> *by Charles Corrêa — Ecossistema Skills AI* · v1.4.0-beta
+> *by Charles Corrêa — Ecossistema Skills AI* · v1.5.0-beta
 > Combina: `grill-me`, `website-for-markdown`, `docs-for-markdown`, `code-mode-builder`, `mcp-builder`, `not-today-adhd`, `humanizer-plus`.
 
 ## 🇧🇷 Visão geral
@@ -55,6 +55,7 @@ Os scripts exigem Python 3.8+. Se `python`/`python3`/`py` não existir ou estive
 - [references/anatomia-de-skill.md](references/anatomia-de-skill.md) — padrão e checklist de qualidade.
 - [references/pesquisa-e-fontes.md](references/pesquisa-e-fontes.md) — como coletar e converter fontes.
 - [references/compatibilidade-agentes.md](references/compatibilidade-agentes.md) — pastas e formatos por agente.
+- `references/compendio-global-agent-skills.md`, `guia-design-prompts.md`, `heuristicas-avancadas-produtividade.md`, `sdd-handoff-grillme-tdd.md`, `arquitetura-subagentes-skill-builder.md` — referências avançadas (herdadas de `skill-builder`).
 - `scripts/scaffold_skill.py` gera os modelos de SKILL, README, VERSION e CHANGELOG.
 
 ---
