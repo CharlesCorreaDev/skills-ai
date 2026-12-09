@@ -7,6 +7,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.39.0] - 2026-12-01
+
+### Added / Changed
+- **Atualização da Skill `docker-master` (`v0.6.0-beta`):**
+  - Novo guia dedicado [`docker-master/docs/kiri/kiri-forge.md`](docker-master/docs/kiri/kiri-forge.md) documentando o **Kiri Forge (`kfg` v0.1.3)** em contraste claro com o **Kiri (`kiri` v0.3.0)** (runtime vs. motor de build sem daemon em Rust, cache granular por arquivo + *layer splicing*, parser selado, estágios paralelos, benchmarks reais vs. BuildKit, uso standalone, `kfg worker`, crate `kiri_forge` e `libracoder/kiri-forge-action@v1`).
+  - Atualização completa de [`docker-master/docs/kiri/README.md`](docker-master/docs/kiri/README.md), `commands-and-api-integration.md`, `runtimes-and-alternatives.md`, `docs/building-and-publishing-images.md`, `cheatsheet.md` e `glossary.md` contra `runkiri.com` (`v0.3.0`, 30/11/2026): daemon único Rust via `clone3`, DNS `.kiri.localhost`, `Kiri Share` (`runkiri.cloud`), `kiri-lite` no Linux, `.msi` no Windows/WSL 2, breaking changes e correções de segurança da v0.3.0.
+  - Evolução de `docker-master/scripts/check_env.py` para detectar `kfg` (`kiri_forge_cli`) e versões `kiri`/`kfg`.
+
+---
+
 ## [1.38.0] - 2026-12-01
 
 ### Added
