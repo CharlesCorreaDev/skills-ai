@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.59.0] - 2026-12-09
+
+### Added
+- **Atualização de `master-of-foundryvtt` (`v0.27.0-beta`) e `master-of-gravewright` (`v0.9.0-beta`):**
+  - Adicionados guias bilíngues (`PT-BR` e `EN`) com comparativo completo de **14 soluções de Tunnels, VPNs Mesh e LAN Virtual para RPGistas** (Tailscale, ZeroTier, Playit.gg, Cloudflare Tunnels, Radmin VPN, Hamachi, Lanemu P2P, SoftEther, NeoRouter, Freelan, NetOverNet, Wippien, além de avisos sobre ProtonVPN/PlanetVPN/GameRanger) e instruções específicas de rede/HTTPS/CSRF para **Foundry VTT** e **Gravewright VTT**.
+
 ## [1.58.0] - 2026-12-09
 
 ### Added
@@ -121,6 +127,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Adicionado **Subagente 8 — Especialista em Otimização, Tuning & Escalabilidade** e guia dedicado [`sql-expert/references/otimizacao-e-escalabilidade.md`](sql-expert/references/otimizacao-e-escalabilidade.md) (planos de execução multi-SGBD, `PgBouncer`/`ProxySQL`, particionamento declarativo, *read replicas*, *sharding*, contenção/deadlocks/HOT updates e proteção contra *cache stampede*).
 
 ---
+
+## [1.59.0] - 2026-12-09
+
+### Added
+- **Atualização de `master-of-foundryvtt` (`v0.27.0-beta`) e `master-of-gravewright` (`v0.9.0-beta`):**
+  - Adicionados guias bilíngues (`PT-BR` e `EN`) com comparativo completo de **14 soluções de Tunnels, VPNs Mesh e LAN Virtual para RPGistas** (Tailscale, ZeroTier, Playit.gg, Cloudflare Tunnels, Radmin VPN, Hamachi, Lanemu P2P, SoftEther, NeoRouter, Freelan, NetOverNet, Wippien, além de avisos sobre ProtonVPN/PlanetVPN/GameRanger) e instruções específicas de rede/HTTPS/CSRF para **Foundry VTT** e **Gravewright VTT**.
 
 ## [1.58.0] - 2026-12-09
 
