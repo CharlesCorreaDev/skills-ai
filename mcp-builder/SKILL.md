@@ -77,3 +77,9 @@ npx skills@latest add NVIDIA/auto-ontology
 ## 🌐 Integração com Web Navigator Pro
 
 - Transforme fluxos recorrentes validados via [`web-navigator-pro`](../web-navigator-pro/SKILL.md) (wrappers de `cascade_runner`, `Playwright` ou clientes web autenticados) em servidores MCP dedicados, tipados e auditados por SAST seguindo o pipeline desta skill.
+
+## ⚙️ Limite de Recursos (Máx. 35% CPU & RAM)
+
+- **Abrangência Global:** Válido para **toda e qualquer tarefa, neste ou em qualquer outro projeto**.
+- **Baseline desta máquina:** `Intel(R) Core(TM) i5-10400 @ 2.90GHz` (`6` núcleos / `12` threads) · `15.65 GB` (`16027 MB`) RAM → **teto de 35%: máx. 4 workers/processos paralelos e `5.48 GB` (`5609 MB`) de RAM**.
+- **Regra obrigatória em qualquer host:** antes de rodar subagentes, builds ou lotes CLI, detecte CPU/RAM e calcule `max_workers = max(1, floor(logical_cpus * 0.35))` e `max_ram_mb = floor(total_ram_mb * 0.35)`; **proibido** abrir 1 janela/processo por item em paralelo (processe em 1 processo ou lotes `<= max_workers`).

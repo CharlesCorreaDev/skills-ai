@@ -79,3 +79,9 @@ npx skills@latest add NVIDIA/auto-ontology
 - [Design Systems](design-systems/): Paletas, fontes, ornamentos e tipografia para WoD, Fantasia e Sci-Fi.
 - [Neurodiversidade](neurodiversity/): Diretrizes para acessibilidade visual, dislexia e contraste confortável.
 - [Glossários de RPG](glossarys/): Dicionários de termos técnicos para World of Darkness e sistemas D20.
+
+## ⚙️ Limite de Recursos (Máx. 35% CPU & RAM)
+
+- **Abrangência Global:** Válido para **toda e qualquer tarefa, neste ou em qualquer outro projeto**.
+- **Baseline desta máquina:** `Intel(R) Core(TM) i5-10400 @ 2.90GHz` (`6` núcleos / `12` threads) · `15.65 GB` (`16027 MB`) RAM → **teto de 35%: máx. 4 workers/processos paralelos e `5.48 GB` (`5609 MB`) de RAM**.
+- **Regra obrigatória em qualquer host:** antes de rodar subagentes, builds ou lotes CLI, detecte CPU/RAM e calcule `max_workers = max(1, floor(logical_cpus * 0.35))` e `max_ram_mb = floor(total_ram_mb * 0.35)`; **proibido** abrir 1 janela/processo por item em paralelo (processe em 1 processo ou lotes `<= max_workers`).

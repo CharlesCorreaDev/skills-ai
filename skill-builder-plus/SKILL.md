@@ -81,3 +81,9 @@ Interviewer (grill-me) → Researcher (docs + sites) → Architect → Writer �
 Regras: descreva o caso, a solução e peça atualização da skill; **nunca inclua segredos, tokens, dados do usuário ou conteúdo proprietário** (o script remove padrões comuns, mas revise o texto); evite duplicatas; sem `gh` logado, o script grava `issue-draft.md` e mostra um link para o usuário abrir. Informe ao usuário, em uma linha, que a issue foi enviada.
 
 **EN:** Weekly: run `check` at session start; on `UPDATE_AVAILABLE` ask the user, update only after explicit consent. Improvements: on a skill bug or a faster approach, file an issue to `CharlesCorreaDev/skills-ai` via `issue` (redacted, de-duplicated, no secrets), then tell the user in one line.
+
+## ⚙️ Limite de Recursos (Máx. 35% CPU & RAM)
+
+- **Abrangência Global:** Válido para **toda e qualquer tarefa, neste ou em qualquer outro projeto**.
+- **Baseline desta máquina:** `Intel(R) Core(TM) i5-10400 @ 2.90GHz` (`6` núcleos / `12` threads) · `15.65 GB` (`16027 MB`) RAM → **teto de 35%: máx. 4 workers/processos paralelos e `5.48 GB` (`5609 MB`) de RAM**.
+- **Regra obrigatória em qualquer host:** antes de rodar subagentes, builds ou lotes CLI, detecte CPU/RAM e calcule `max_workers = max(1, floor(logical_cpus * 0.35))` e `max_ram_mb = floor(total_ram_mb * 0.35)`; **proibido** abrir 1 janela/processo por item em paralelo (processe em 1 processo ou lotes `<= max_workers`).

@@ -54,3 +54,9 @@ python scripts/k8s_manifest_auditor.py --file templates/deployment-hardened.yaml
 - [Servidores MCP Kubernetes & Compactação Code Mode](references/servidores-mcp-kubernetes-e-codemode.md)
 - [Integração no Ecossistema de Skills & Fontes Oficiais](references/integracao-ecossistema-e-fontes.md)
 - [Template Hardened](templates/deployment-hardened.yaml) · [Config MCP K8s](templates/mcp-kubernetes-config.json) · [Instalação](install.md)
+
+## ⚙️ Limite de Recursos (Máx. 35% CPU & RAM)
+
+- **Abrangência Global:** Válido para **toda e qualquer tarefa, neste ou em qualquer outro projeto**.
+- **Baseline desta máquina:** `Intel(R) Core(TM) i5-10400 @ 2.90GHz` (`6` núcleos / `12` threads) · `15.65 GB` (`16027 MB`) RAM → **teto de 35%: máx. 4 workers/processos paralelos e `5.48 GB` (`5609 MB`) de RAM**.
+- **Regra obrigatória em qualquer host:** antes de rodar subagentes, builds ou lotes CLI, detecte CPU/RAM e calcule `max_workers = max(1, floor(logical_cpus * 0.35))` e `max_ram_mb = floor(total_ram_mb * 0.35)`; **proibido** abrir 1 janela/processo por item em paralelo (processe em 1 processo ou lotes `<= max_workers`).
