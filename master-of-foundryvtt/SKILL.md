@@ -82,6 +82,7 @@ npx skills@latest add NVIDIA/auto-ontology
 - [Deployment e Cloud](cloud-deployment-guide.md): Guia de deploy nas 4 nuvens (Oracle, AWS, GCP, Azure, Hostinger), Docker e SSL.
 - [Diretriz de Segurança do Kernel Linux & Runtimes](guides/security-kernel-runtimes.md) · [English](guides/security-kernel-runtimes-en.md): Mitigação de NoisyTCP, Vghost, Fragnesia, Copyfail, DirtyClone/COW e hardening de Node.js/Caddy.
 - [Catálogo de Subdomínios & DDNS Gratuitos](guides/free-subdomains-ddns.md) · [English](guides/free-subdomains-ddns-en.md): 13 serviços gratuitos (DuckDNS, Dynu, FreeDNS, dynv6, DDNS Grátis, YDNS, ClouDNS, deSEC, etc.) e redes Mesh (Tailscale/ZeroTier).
+- [Foundry VTT na Cloudflare com Subdomínio Gratuito (`cloudflared` + R2)](guides/cloudflare-tunnel-subdomain-free.md) · [English](guides/cloudflare-tunnel-subdomain-free-en.md): Tunnel sem abrir porta `30000`, `options.json`, Cache Bypass, Rocket Loader OFF e R2 S3 grátis.
 - [Scripts de Automação Remota SSH](scripts/install_remote_foundry.py): Instalador interativo (`install_remote_foundry.py`) e gerenciador remoto (`manage_remote_foundry.py`).
 
 ### 📖 Guias Temáticos de Desenvolvimento (guides/)

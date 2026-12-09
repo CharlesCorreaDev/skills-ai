@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.26.0-beta] - 2026-12-09
+
+### Added / Adicionado
+- **Guia Cloudflare Tunnel & Subdomínio Gratuito (`$0/mês`):** Inclusão de [guides/cloudflare-tunnel-subdomain-free.md](guides/cloudflare-tunnel-subdomain-free.md) e [guides/cloudflare-tunnel-subdomain-free-en.md](guides/cloudflare-tunnel-subdomain-free-en.md) com integração à skill `cloudflare-expert` (Named Tunnel vs. Quick Tunnel `*.trycloudflare.com`, `options.json`, `Rocket Loader = OFF`, Cache Bypass, R2 S3 para contornar o limite de 100 MB e Cloudflare Access).
+
+---
+
 ## [0.25.0-beta] - 2026-11-30
 
 ### Added / Adicionado
