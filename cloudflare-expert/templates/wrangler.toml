@@ -1,0 +1,32 @@
+# Cloudflare Expert (v0.0.1-beta.1) — Template Worker Multi-Binding
+# Nunca coloque segredos reais aqui; use `npx wrangler secret put NOME_SEGREDO`
+
+name = "app-edge-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# R2 Object Storage (10 GB/mes gratis, egress zero)
+[[r2_buckets]]
+binding = "ASSETS_BUCKET"
+bucket_name = "app-assets-prod"
+
+# D1 SQLite Serverless (5 GB gratis)
+[[d1_databases]]
+binding = "DB"
+database_name = "app-edge-db"
+database_id = "<D1_DATABASE_UUID>"
+
+# KV Namespace (1 GB gratis)
+[[kv_namespaces]]
+binding = "CACHE_KV"
+id = "<KV_NAMESPACE_ID>"
+
+# Hyperdrive (Connection Pooling global para PostgreSQL/MySQL externos)
+# [[hyperdrive]]
+# binding = "HYPERDRIVE"
+# id = "<HYPERDRIVE_CONFIG_ID>"
+
+# Cron Trigger gratuito para rotinas agendadas
+[triggers]
+crons = ["0 */6 * * *"]

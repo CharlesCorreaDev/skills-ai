@@ -1,0 +1,14 @@
+# Cloudflare Expert (v0.0.1-beta.1) — Zero Trust Tunnel Multi-Ingress
+tunnel: <TUNNEL_UUID>
+credentials-file: /etc/cloudflared/<TUNNEL_UUID>.json
+
+ingress:
+  - hostname: app.exemplo.com
+    service: https://127.0.0.1:443
+    originRequest:
+      originServerName: app.exemplo.com
+  - hostname: admin.exemplo.com
+    service: http://127.0.0.1:8080
+  - hostname: ssh.exemplo.com
+    service: ssh://127.0.0.1:22
+  - service: http_status:404
