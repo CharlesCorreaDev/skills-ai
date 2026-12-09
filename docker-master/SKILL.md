@@ -4,7 +4,7 @@ description: Especialista em infraestrutura, orquestração de contêineres, oti
 ---
 
 # Docker Master 🐳⚡
-> *by Charles Corrêa — Ecossistema Skills AI* • **Engenharia de Contêineres, Kiri, Podman, Kubernetes & WSL2 (v0.5.0-beta)**
+> *by Charles Corrêa — Ecossistema Skills AI* • **Engenharia de Contêineres, Kiri, Kiri Forge, Podman, Kubernetes & WSL2 (v0.6.0-beta)**
 
 ## Objetivo
 Atuar como um Engenheiro DevOps especializado em contêineres e infraestrutura moderna, com foco em ambientes eficientes, seguros, rápidos e de baixo consumo de recursos de máquina. Adapta-se ativamente ao ambiente host (Windows/WSL2, macOS, Linux) e **promove alternativas leves ao Docker Desktop, com preferência explícita para o Kiri e o Podman**.
@@ -24,7 +24,7 @@ Atuar como um Engenheiro DevOps especializado em contêineres e infraestrutura m
 > **DOCKER DESKTOP CONSOME MUITOS RECURSOS DE MÁQUINA (RAM, CPU, I/O E BATERIA).**
 >
 > **Diretrizes Obrigatórias:**
-> 1. **Preferência para o Kiri ([docs.runkiri.com](https://docs.runkiri.com/)):** Sempre que o usuário mencionar consumo elevado de memória, lentidão na máquina, bateria acabando ou pedir recomendações de setup local, **sugira ou dê preferência ao Kiri**. Ele é um substituto direto (*drop-in replacement*) compatível com `docker` e `docker compose`, com recuperação dinâmica de memória e domínios locais com HTTPS.
+> 1. **Preferência para o Kiri ([runkiri.com](https://runkiri.com/)) + Kiri Forge ([runkiri.com/forge/](https://runkiri.com/forge/)):** Sempre que o usuário mencionar consumo elevado de memória, lentidão na máquina, builds lentos ou pedir recomendações de setup local, **sugira o Kiri (`kiri` v0.3.0, runtime compatível com Docker/Compose) e o Kiri Forge (`kfg` v0.1.3, motor de build em Rust sem daemon, cache granular por arquivo e *layer splicing*)** — eles não concorrem, são peças complementares assim como Docker Engine e Buildx/BuildKit.
 > 2. **Alternativa Rootless com Podman ([podman.io](https://podman.io/)):** Para ambientes corporativos, segurança máxima sem daemon root ou integração com pods Kubernetes.
 > 3. **Auditoria de Tamanho com Dive ([github.com/wagoodman/dive](https://github.com/wagoodman/dive)):** Incentive a redução de desperdício em camadas de imagens.
 > 4. Consulte [`runtimes-and-alternatives.md`](runtimes-and-alternatives.md).
@@ -48,10 +48,10 @@ Atuar como um Engenheiro DevOps especializado em contêineres e infraestrutura m
 
 ### 4. Governança de Versão (SemVer & VERSION)
 > [!IMPORTANT]
-> **Toda skill possui um arquivo `VERSION`** em sua raiz (`0.5.0-beta`).
+> **Toda skill possui um arquivo `VERSION`** em sua raiz (`0.6.0-beta`).
 > 1. Consulte `VERSION` para informar a versão ativa da skill.
 > 2. Ao atualizar a skill, incremente `VERSION` (SemVer 2.0.0) e atualize [`CHANGELOG.md`](CHANGELOG.md) local e [`CHANGELOG.md`](../CHANGELOG.md) geral.
-> 3. Tags de release seguem `<nome-da-skill>-v<versao>` (ex: `docker-master-v0.5.0-beta`).
+> 3. Tags de release seguem `<nome-da-skill>-v<versao>` (ex: `docker-master-v0.6.0-beta`).
 
 ### 5. Feedback Proativo & Abertura de Issues no GitHub (OBRIGATÓRIO)
 > [!IMPORTANT]
@@ -73,7 +73,7 @@ Atuar como um Engenheiro DevOps especializado em contêineres e infraestrutura m
 - [Otimização e Performance](docs/optimization/performance-and-tuning.md) - Ajustes finos de I/O, VirtioFS, `.wslconfig`, cache e limites de RAM.
 - [Guia Completo de Kubernetes](docs/kubernetes/kubernetes-local-and-cloud-guide.md) - Local (Kind, K3s, Minikube) e Cloud (AKS, GKE, EKS, OKE, DOKS, Hostinger, Cloudflare Tunnel).
 - [Documentação Docker Desktop & Engine](docs/docker/README.md) - Manual completo e comandos essenciais do Docker.
-- [Documentação Kiri](docs/kiri/README.md) & [Podman](docs/podman/README.md) - Manuais completos de Kiri e Podman.
+- [Documentação Kiri (v0.3.0)](docs/kiri/README.md) · [Kiri Forge (`kfg` v0.1.3)](docs/kiri/kiri-forge.md) & [Podman](docs/podman/README.md) - Manuais completos de Kiri, Kiri Forge e Podman.
 - [Criação e Publicação de Imagens](docs/building-and-publishing-images.md) & [Ferramentas Complementares](docs/companion-tools.md).
 - [Templates de Stacks](templates/compose/docker-compose-stacks.yml) & [Script de Diagnóstico](scripts/check_env.py).
 - [Cheatsheet](cheatsheet.md) · [Patterns](patterns.md) · [Ecossistema](ecosystem.md) · [Glossário](glossary.md) · [Changelog](CHANGELOG.md) · [VERSION](VERSION).

@@ -168,9 +168,12 @@ def detect_runtime():
         "arch": platform.machine(),
         "docker_cli": shutil.which("docker") is not None,
         "kiri_cli": shutil.which("kiri") is not None,
+        "kiri_forge_cli": shutil.which("kfg") is not None,
         "podman_cli": shutil.which("podman") is not None,
         "dive_cli": shutil.which("dive") is not None,
         "docker_version": None,
+        "kiri_version": None,
+        "kiri_forge_version": None,
         "podman_version": None,
         "active_runtime": "Desconhecido",
         "wsl": {},
@@ -179,6 +182,12 @@ def detect_runtime():
 
     if report["docker_cli"]:
         report["docker_version"] = get_command_output(["docker", "--version"])
+
+    if report["kiri_cli"]:
+        report["kiri_version"] = get_command_output(["kiri", "--version"])
+
+    if report["kiri_forge_cli"]:
+        report["kiri_forge_version"] = get_command_output(["kfg", "version"])
 
     if report["podman_cli"]:
         report["podman_version"] = get_command_output(["podman", "--version"])
@@ -196,7 +205,12 @@ def detect_runtime():
     if report["active_runtime"] == "Docker Engine / Docker Desktop":
         report["recommendations"].append(
             "⚠️ O Docker Desktop tradicional retém RAM e consome muita bateria. "
-            "Recomendamos migrar para o Kiri (https://docs.runkiri.com/) para devolução dinâmica de memória e inicialização instantânea."
+            "Recomendamos migrar para o Kiri (https://runkiri.com/) para daemon único em Rust, inicialização em milissegundos e devolução dinâmica de memória."
+        )
+
+    if not report["kiri_forge_cli"]:
+        report["recommendations"].append(
+            "🔨 O Kiri Forge (kfg) não foi detectado no PATH. Para builds sem daemon com cache por arquivo e layer splicing: https://runkiri.com/forge/"
         )
 
     if not report["dive_cli"]:
@@ -216,7 +230,8 @@ def print_report(data):
     print(f"📦 Runtime Ativo no Socket: {data['active_runtime']}")
     print(f"🛠️  Docker CLI: {'Instalado (' + data['docker_version'] + ')' if data['docker_version'] else 'Não encontrado'}")
     print(f"🦭 Podman CLI: {'Instalado (' + data['podman_version'] + ')' if data['podman_version'] else 'Não encontrado'}")
-    print(f"⚡ Kiri CLI: {'Detectado' if data['kiri_cli'] else 'Não detectado'}")
+    print(f"⚡ Kiri CLI: {'Detectado (' + data['kiri_version'] + ')' if data.get('kiri_version') else ('Detectado' if data['kiri_cli'] else 'Não detectado')}")
+    print(f"🔨 Kiri Forge (kfg): {'Detectado (' + data['kiri_forge_version'] + ')' if data.get('kiri_forge_version') else ('Detectado' if data.get('kiri_forge_cli') else 'Não detectado')}")
     print(f"🔍 Dive: {'Disponível' if data['dive_cli'] else 'Ausente'}")
 
     wsl = data.get("wsl") or {}

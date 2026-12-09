@@ -5,38 +5,47 @@
 
 ---
 
-## 🏆 1. A Alternativa Preferencial: Kiri (Runkiri)
+## 🏆 1. A Alternativa Preferencial: Kiri (Runkiri v0.3.0) & Kiri Forge (`kfg`)
 
-O **Kiri** (`https://docs.runkiri.com/`, `https://github.com/libracoder/kiri`) é um runtime de contêineres ultra-rápido, minimalista e de baixíssimo consumo de memória, projetado como substituto direto e transparente (*drop-in replacement*) para o Docker Desktop.
+O **Kiri** ([`runkiri.com`](https://runkiri.com/), [`docs.runkiri.com`](https://docs.runkiri.com/), [`github.com/libracoder/kiri`](https://github.com/libracoder/kiri)) é um runtime de contêineres moderno em **Rust** (macOS 14+, Windows 10/11 via WSL 2 e Linux nativo sem VM) projetado como substituto direto (*drop-in replacement*) do Docker Desktop.
 
 ### 🌟 Por que dar preferência ao Kiri?
-- **Consumo de Memória Reduzido:** Libera memória inativa de volta para o sistema operacional imediatamente (`Dynamic Memory Reclamation`), ao contrário do Docker Desktop que frequentemente mantém gigabytes retidos.
-- **Boot Instantâneo:** Inicia em frações de segundo.
-- **Compatibilidade Total com Docker CLI e Docker Compose:** Funciona com `docker`, `docker compose`, `testcontainers` e ferramentas existentes através do socket compatível do Docker.
-- **Rápido Compartilhamento de Arquivos:** I/O de disco otimizado sem a lentidão clássica de bind mounts em volumes virtuais.
-- **Domínios e HTTPS Locais Automáticos:** Suporte nativo a domínios `.kiri` e certificados HTTPS locais sem necessidade de configurar proxies reversos complexos manualmente.
-- **Suporte Multiplataforma:** Excelente suporte no macOS (Apple Silicon / Intel) e Windows (Hyper-V / WSL2 nativo), além de Linux.
+- **Arquitetura de Daemon Único (Sem `dockerd`/`containerd`/`runc`/shims):** O comando passa por `docker CLI → kiri daemon → clone3 → container`, alcançando **22 ms** medianos em `docker run --rm alpine true` (**8× mais rápido** que Docker Desktop e **13×** que OrbStack) com apenas **~15 MB** de daemon em idle e devolução dinâmica de RAM ao host.
+- **Compatibilidade Total com Docker CLI, Compose v5.8.0 e Buildx:** Funciona com `docker`, `docker compose`, Testcontainers e Dev Containers; no macOS inclui `brew install --cask libracoder/kiri/kiri` e migração direta de OrbStack/Docker Desktop; no Linux oferece também pacotes `kiri-lite` (*engine-only* ~5,5–6,7 MB).
+- **Domínios `.kiri.localhost`, HTTPS & Kiri Share:** Acesso instantâneo em `http://<nome>.kiri.localhost` (e `<svc>.<proj>.kiri.localhost` no Compose) + túnel HTTPS público `kiri share` em `runkiri.cloud`.
+- **Kubernetes & Máquinas Linux Embutidas:** Cluster `k3s` em ~20s (`kiri k8s start`) e máquinas Linux completas (`kiri machine create dev --distro ubuntu`).
+
+### 🔨 Kiri vs. Kiri Forge (`kfg` v0.1.3) — Runtime vs. Construtor de Imagens
+A relação entre **Kiri** e **Kiri Forge** ([`runkiri.com/forge`](https://runkiri.com/forge/), [guia completo](docs/kiri/kiri-forge.md)) é a mesma entre **Docker (Engine/Desktop)** e **Docker Buildx/BuildKit** — são peças complementares, não concorrentes:
+
+| Componente | Equivalente Docker | Responsabilidade |
+| :--- | :--- | :--- |
+| **Kiri (`kiri`)** | Docker Desktop / Engine | Roda contêineres, redes, volumes, Compose, micro-VMs, DNS `.kiri.localhost`, Kubernetes e `Kiri Share`. |
+| **Kiri Forge (`kfg`)** | Docker Buildx / BuildKit | Binário único em Rust focado exclusivamente em compilar `Dockerfile` → imagem OCI/Docker, sem daemon, com **cache granular por arquivo**, ***layer splicing***, parser em processo selado e estágios multi-stage em paralelo (até **23×** mais rápido no 1º build e **39×** em no-op rebuild vs. BuildKit). |
+
+- **Integrado ao Kiri v0.3.0+:** `kiri build` usa o **Kiri Forge** por padrão (com *fallback* automático ao BuildKit e `kfg` disponível no `PATH`); `docker build` continua usando BuildKit.
+- **Uso Standalone (sem Kiri/Docker):** Instale `kfg` diretamente em Linux, macOS ou Windows (WSL 2) com `curl -fsSL https://runkiri.com/forge/install.sh | bash` (ou use `libracoder/kiri-forge-action@v1` no GitHub Actions).
 
 ### 🚀 Instalação e Inicialização do Kiri
-- **Documentação Oficial:** [docs.runkiri.com](https://docs.runkiri.com/)
+- **Site & Downloads:** [runkiri.com](https://runkiri.com/) · [runkiri.com/download](https://runkiri.com/download/) · [Kiri Forge](docs/kiri/kiri-forge.md)
 - **Quick-Start:**
-  1. Baixe o instalador oficial ou via CLI conforme a plataforma (`https://docs.runkiri.com/install/`).
-  2. Inicie o serviço Kiri.
-  3. O socket Docker padrão (`/var/run/docker.sock` no Unix/Mac ou `npipe:////./pipe/docker_engine` no Windows) passa a ser atendido pelo Kiri.
-  4. Teste a compatibilidade:
+  1. Instale via Homebrew (`brew install --cask libracoder/kiri/kiri`), `.msi` no Windows ou `.deb`/`.rpm`/`kiri-lite` no Linux.
+  2. Inicie o Kiri — o contexto `kiri` e o socket (`/var/run/docker.sock` no Unix/WSL2 ou Named Pipe `\\.\pipe\docker_engine` no Windows) passam a responder automaticamente.
+  3. Teste runtime e build:
      ```bash
      docker version
+     kiri build -t app:latest .
      docker compose up -d
      ```
 
-### ⚙️ Comparativo: Docker Desktop vs Kiri vs OrbStack
-| Métrica / Recurso | Docker Desktop | Kiri | OrbStack |
+### ⚙️ Comparativo: Docker Desktop vs Kiri (`v0.3.0`) vs OrbStack
+| Métrica / Recurso | Docker Desktop | Kiri (`v0.3.0`) ⚡ | OrbStack |
 | :--- | :--- | :--- | :--- |
-| **Consumo de RAM em Idle** | Alto (~2GB - 4GB+) | Mínimo (~200MB - 500MB) | Baixo (~400MB) |
-| **Recuperação Dinâmica de Memória** | Lenta / Limitada | Imediata e Automática | Sim |
-| **Licenciamento Comercial** | Pago (Docker Pro/Team em empresas) | Alternativa Acessível / Open | Pago para uso comercial |
-| **Compatibilidade Docker Compose** | Nativo | 100% Compatível | 100% Compatível |
-| **Domínios Locais & HTTPS** | Requer Traefik/Nginx manual | Automático nativo | Automático nativo |
+| **`docker run --rm alpine true`** | 178 ms | **22 ms (8× mais rápido)** | 279 ms |
+| **Daemon / Idle Overhead** | Alto (~2GB - 4GB+) | **~15 MB daemon (0 shims)** | ~400MB + shims por container |
+| **Motor de Build Nativo** | BuildKit / Buildx | **Kiri Forge (`kfg`) + BuildKit** | BuildKit / Buildx |
+| **Domínios Locais & Share Público** | Manual (Traefik/ngrok) | **`.kiri.localhost` + `kiri share`** | `.orb.local` |
+| **Plataformas** | Windows, Mac, Linux | **Windows (WSL2), Mac, Linux (`systemd`)** | Exclusivo macOS |
 
 ---
 

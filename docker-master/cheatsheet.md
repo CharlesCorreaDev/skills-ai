@@ -94,3 +94,39 @@ wsl --export <Distro> backup.tar
 wsl --import <NovoNome> D:\WSL\<NovoNome> backup.tar --version 2
 wsl --manage <Distro> --set-sparse true
 ```
+
+## ⚡ Kiri (`v0.3.0`) & Kiri Forge (`kfg` `v0.1.3`)
+
+```bash
+# Runtime Kiri (substituto leve do Docker Desktop)
+kiri run -d --name web nginx          # Sobe contêiner (acessível em http://web.kiri.localhost)
+kiri share web                        # Gera link público HTTPS em https://web.runkiri.cloud
+kiri k8s start                        # Inicia cluster k3s local em ~20s
+kiri machine create dev --distro ubuntu # Cria máquina Linux completa integrada
+kiri doctor && kiri storage reclaim   # Diagnóstico e recuperação de espaço em disco
+kiri scan minha-app:latest            # Varredura de vulnerabilidades da imagem
+
+# Motor de Build Kiri Forge (sem daemon, escrito em Rust)
+kiri build -t minha-app:latest .      # Usa Kiri Forge por padrão (fallback automático BuildKit)
+kiri builder use buildkit             # Alterna builder padrão para BuildKit se necessário
+kiri builder update                   # Atualiza o Kiri Forge dentro do Kiri
+kfg build -t minha-app:latest .       # Build standalone (Linux, macOS ou WSL 2)
+kfg build -t ghcr.io/org/app:1.0 --push --cache-from type=registry,ref=ghcr.io/org/app:cache --cache-to type=registry,ref=ghcr.io/org/app:cache .
+```
+
+## ⚡ Kiri (`v0.3.0`) & Kiri Forge (`kfg`)
+
+```bash
+# Runtime Kiri (contêineres, Compose v5.8.0, k3s e Share público)
+kiri run -d --name web nginx
+curl -s http://web.kiri.localhost
+kiri share web                     # Link HTTPS público em https://web.runkiri.cloud
+kiri k8s start                     # Cluster k3s em ~20s
+kiri doctor && kiri storage reclaim
+
+# Kiri Forge (build engine em Rust sem daemon — padrão em `kiri build`)
+kiri build -t meu_app:latest .
+kiri builder use buildkit          # Alterna `kiri build` para BuildKit quando precisar de bake/frontend
+kfg build -t meu_app:latest -o type=tar,dest=meu_app.tar .
+kfg build -t ghcr.io/org/app:latest --push --cache-from type=registry,ref=ghcr.io/org/app:cache --cache-to type=registry,ref=ghcr.io/org/app:cache .
+```

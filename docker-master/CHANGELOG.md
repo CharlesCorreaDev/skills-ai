@@ -7,6 +7,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.6.0-beta] - 2026-12-01
+
+### Added / Adicionado
+- **Novo Guia Completo do Kiri Forge (`docs/kiri/kiri-forge.md`, `kfg` v0.1.3 — 30 Nov 2026):**
+  - Diferenciação arquitetural clara: **Kiri (`kiri`)** = runtime & plataforma completa (equivalente a Docker Desktop/Engine) vs. **Kiri Forge (`kfg`)** = motor open-source (Apache-2.0) de build em Rust sem daemon (equivalente a Docker Buildx/BuildKit).
+  - Detalhamento técnico de **Zero Daemon**, **cache granular por conteúdo de arquivo + *layer splicing***, **parser selado em processo filho**, **execução paralela multi-stage**, benchmarks reais vs. BuildKit (`23×` 1º build, `19×` rebuild de 1 arquivo, `39×` no-op, `1.8×` cold download), modos **CLI standalone (`kfg build`)**, **worker persistente (`kfg worker`)** e **crate Rust (`kiri_forge`)**, integração em CI (`libracoder/kiri-forge-action@v1`) e limitações frente ao BuildKit (`bake`, frontends customizados, drivers remotos).
+- **Atualização Completa do Ecossistema Kiri v0.3.0 (`docs/kiri/README.md` e `commands-and-api-integration.md`):**
+  - Correção da arquitetura (`docker CLI → kiri daemon → clone3 → container`, 0 shims, ~15 MB idle, `docker run --rm alpine true` mediano em 22 ms vs. 178 ms Docker Desktop / 279 ms OrbStack).
+  - Correção de domínios automáticos para `<nome>.kiri.localhost` e `<servico>.<projeto>.kiri.localhost` (além de `.kiri.local` HTTPS no macOS), pacotes reais (`.dmg`, `.msi` Windows WSL 2, `.deb`/`.rpm` + `kiri-lite` no Linux), **Kiri Share** (`kiri share <container|porta>` → `https://<nome>.runkiri.cloud`), Kubernetes (`kiri k8s start`), máquinas Linux (`kiri machine create`), `kiri doctor`, `kiri storage reclaim`, `kiri scan`, `kiri registry`, `kiri builder use/update`, breaking changes (`com.docker.network.bridge.name` recusado no Compose) e correções de segurança da v0.3.0.
+- **Evolução do Script `scripts/check_env.py`:**
+  - Detecção de `kiri_version`, `kiri_forge_cli` (`kfg`) e `kiri_forge_version`, além de recomendação de instalação do Kiri Forge (`runkiri.com/forge/`) quando ausente.
+- **Atualização dos Demais Documentos e Metadados:**
+  - Atualizados `SKILL.md`, `README.md`, `runtimes-and-alternatives.md`, `docs/building-and-publishing-images.md`, `cheatsheet.md`, `glossary.md` e `VERSION` (`0.6.0-beta`).
+
+---
+
 ## [0.5.0-beta] - 2026-12-01
 
 ### Added / Adicionado

@@ -76,26 +76,38 @@ RUN chown -R www-data:www-data /app/storage /app/bootstrap/cache 2>/dev/null || 
 
 ---
 
-## ⚡ 2. Construindo Imagens no Kiri
+## ⚡ 2. Construindo Imagens no Kiri (`kiri build` / Kiri Forge `kfg` vs. BuildKit)
 
-Como o Kiri atende à Docker Engine API nativamente com suporte a **BuildKit**, o processo de compilação utiliza o comando `docker build`:
+A partir do **Kiri v0.3.0** (30/11/2026), existem dois caminhos complementares de build (veja o guia completo em [`docs/kiri/kiri-forge.md`](kiri/kiri-forge.md)):
 
-### Compilação Padrão:
+1. **Kiri Forge (`kiri build` ou `kfg build` standalone):** Motor escrito em Rust sem daemon, com **cache granular por arquivo**, ***layer splicing*** (recorta arquivos inalterados da camada `COPY` anterior ao editar 1 arquivo), parser selado e estágios multi-stage paralelos — até **23×** mais rápido no 1º build e **39×** em no-op rebuild vs. BuildKit (com *fallback* automático para BuildKit se o Dockerfile usar diretiva customizada).
+2. **BuildKit (`docker build` / `docker buildx build`):** Permanece como padrão em `docker build` no Kiri (ou via `kiri builder use buildkit`), sendo indicado quando você precisa de `docker buildx bake`, `# syntax=` customizados, builders remotos/Kubernetes ou cache `--type=gha`/`s3`.
+
+### Compilação com Kiri Forge (`kiri build` / `kfg`) & Docker CLI:
 ```bash
-# 1. Certifique-se de que o contexto do Kiri está ativo:
+# 1. Build com Kiri Forge integrado (dentro do Kiri 0.3.0+):
+kiri build -t meu-usuario/minha-app:1.0.0 .
+
+# 2. Build standalone sem daemon/Docker usando kfg (Linux, macOS ou WSL 2):
+kfg build -t ghcr.io/meu-usuario/minha-app:1.0.0 --push \
+  --cache-from type=registry,ref=ghcr.io/meu-usuario/minha-app:cache \
+  --cache-to type=registry,ref=ghcr.io/meu-usuario/minha-app:cache .
+
+# 3. Exportar tarball OCI/Docker diretamente com kfg:
+kfg build -t minha-app:1.0.0 -o type=oci,dest=minha-app-oci.tar .
+
+# 4. Build clássico via BuildKit / Multi-Arquitetura com Docker Context do Kiri:
 docker context use kiri
-
-# 2. Construir a imagem localmente com tag:
-docker build -t meu-usuario/minha-app:1.0.0 .
-
-# 3. Construir com múltiplos estágios e sem cache (para release limpo):
-docker build --no-cache -t meu-usuario/minha-app:latest .
+docker buildx build --platform linux/amd64,linux/arm64 -t meu-usuario/minha-app:1.0.0 .
 ```
 
-### Build Multi-Arquitetura (Intel x86_64 e Apple Silicon ARM64):
-```bash
-# O Kiri suporta emulação rápida para compilar imagens multiplataforma:
-docker buildx build --platform linux/amd64,linux/arm64 -t meu-usuario/minha-app:1.0.0 .
+### GitHub Actions Oficial do Kiri Forge:
+```yaml
+- uses: libracoder/kiri-forge-action@v1
+  with:
+    tags: ghcr.io/${{ github.repository }}:${{ github.sha }}
+    push: true
+    cache-registry: ghcr.io/${{ github.repository }}:cache
 ```
 
 ---
