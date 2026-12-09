@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.27.0-beta] - 2026-12-09
+
+### Added / Adicionado
+- **Guia Completo de Tunnels, VPNs Mesh & LAN Virtual para RPGistas (14 Soluções):** Inclusão de [guides/vpn-tunnels-mesh-rpg-tables.md](guides/vpn-tunnels-mesh-rpg-tables.md) e [guides/vpn-tunnels-mesh-rpg-tables-en.md](guides/vpn-tunnels-mesh-rpg-tables-en.md) cobrindo Tailscale, ZeroTier, Playit.gg, Cloudflare Tunnels, Radmin VPN, Hamachi, Lanemu P2P, SoftEther, NeoRouter, Freelan, NetOverNet, Wippien e alertas de incompatibilidade (ProtonVPN/PlanetVPN/GameRanger) com configuração específica para Foundry VTT (`30000`, `options.json`, WebRTC).
+
+---
+
 ## [0.26.0-beta] - 2026-12-09
 
 ### Added / Adicionado
