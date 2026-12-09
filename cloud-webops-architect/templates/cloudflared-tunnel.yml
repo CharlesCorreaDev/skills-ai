@@ -1,0 +1,24 @@
+# Cloud, WebDev & ServerOps Architect (v0.0.3-beta.1)
+# Cloudflare Tunnel (cloudflared) — Exemplo Multi-Ingress Seguro
+# Substitua <TUNNEL_UUID> pelo ID real gerado em `cloudflared tunnel create`
+
+tunnel: <TUNNEL_UUID>
+credentials-file: /etc/cloudflared/<TUNNEL_UUID>.json
+
+ingress:
+  # Aplicacao web principal via Nginx/Apache/LiteSpeed local
+  - hostname: app.exemplo.com
+    service: https://127.0.0.1:443
+    originRequest:
+      originServerName: app.exemplo.com
+
+  # Painel interno / Grafana protegido adicionalmente pelo Cloudflare Access (Zero Trust)
+  - hostname: grafana.exemplo.com
+    service: http://127.0.0.1:3000
+
+  # SSH administrativo via Cloudflare Access (sem porta 22 publica no firewall)
+  - hostname: ssh.exemplo.com
+    service: ssh://127.0.0.1:22
+
+  # Regra catch-all obrigatoria
+  - service: http_status:404
