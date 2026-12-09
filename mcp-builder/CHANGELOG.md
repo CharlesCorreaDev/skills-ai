@@ -6,6 +6,14 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ---
 
+## [0.7.0-beta] - 2026-12-09
+
+### Added / Adicionado
+- **Publicação Open-Source de Servidores MCP & Companion Skills (`references/publicacao-opensource-mcp-e-skills.md`):**
+  - Empacotamento zero-friction (`npx`, `uvx`, GHCR/GitHub Releases), divulgação em registries (`registry.modelcontextprotocol.io`, `skills.sh`, `mcpmarket.com`, `smithery.ai`) e integração com o guia oficial Vercel Agent Skills (`npx skills add <owner>/<repo>`).
+
+---
+
 ## [0.4.0-beta] - 2026-11-13
 
 ### Added / Adicionado

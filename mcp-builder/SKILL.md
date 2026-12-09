@@ -72,6 +72,7 @@ npx skills@latest add NVIDIA/auto-ontology
 - [Glossário Canônico](glossary.md): Termos fundamentais da especificação MCP.
 - [Módulos de Segurança](security/): Defesas contra injeção e blindagem de transporte.
 - [Adaptadores Multi-Linguagem](adapters/): Scaffolding para Node, Python, PHP, Rust e Go.
+- [Publicação Open-Source de MCPs & Companion Skills (`skills.sh` / npm / PyPI / Registries)](references/publicacao-opensource-mcp-e-skills.md): Empacotamento zero-friction, `SKILL.md` companheira (`npx skills add`), `server.json` e checklist de segurança.
 
 ## 🌐 Integração com Web Navigator Pro
 
