@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.58.0] - 2026-12-09
+
+### Added
+- **Atualização de `master-of-foundryvtt` (`v0.26.0-beta`) e `master-of-gravewright` (`v0.8.0-beta`):**
+  - Adicionados tutoriais bilíngues (`PT-BR` e `EN`) integrados à `cloudflare-expert` para hospedar **Foundry VTT** e **Gravewright VTT** atrás da **Cloudflare Free (`$0/mês`)** via `cloudflared` Tunnel (subdomínio próprio gratuito ou Quick Tunnel `*.trycloudflare.com`, zero portas abertas, configurações `options.json` / Django `CSRF_TRUSTED_ORIGINS` + `SECURE_PROXY_SSL_HEADER`, WebSockets `wss://`, Cache Bypass, `Rocket Loader = OFF`, Cloudflare R2 e Access).
+
 ## [1.57.0] - 2026-12-09
 
 ### Added
@@ -115,6 +121,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Adicionado **Subagente 8 — Especialista em Otimização, Tuning & Escalabilidade** e guia dedicado [`sql-expert/references/otimizacao-e-escalabilidade.md`](sql-expert/references/otimizacao-e-escalabilidade.md) (planos de execução multi-SGBD, `PgBouncer`/`ProxySQL`, particionamento declarativo, *read replicas*, *sharding*, contenção/deadlocks/HOT updates e proteção contra *cache stampede*).
 
 ---
+
+## [1.58.0] - 2026-12-09
+
+### Added
+- **Atualização de `master-of-foundryvtt` (`v0.26.0-beta`) e `master-of-gravewright` (`v0.8.0-beta`):**
+  - Adicionados tutoriais bilíngues (`PT-BR` e `EN`) integrados à `cloudflare-expert` para hospedar **Foundry VTT** e **Gravewright VTT** atrás da **Cloudflare Free (`$0/mês`)** via `cloudflared` Tunnel (subdomínio próprio gratuito ou Quick Tunnel `*.trycloudflare.com`, zero portas abertas, configurações `options.json` / Django `CSRF_TRUSTED_ORIGINS` + `SECURE_PROXY_SSL_HEADER`, WebSockets `wss://`, Cache Bypass, `Rocket Loader = OFF`, Cloudflare R2 e Access).
 
 ## [1.57.0] - 2026-12-09
 
