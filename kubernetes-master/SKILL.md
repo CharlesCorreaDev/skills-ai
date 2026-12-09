@@ -58,5 +58,5 @@ python scripts/k8s_manifest_auditor.py --file templates/deployment-hardened.yaml
 ## ⚙️ Limite de Recursos (Máx. 35% CPU & RAM)
 
 - **Abrangência Global:** Válido para **toda e qualquer tarefa, neste ou em qualquer outro projeto**.
-- **Baseline desta máquina:** `Intel(R) Core(TM) i5-10400 @ 2.90GHz` (`6` núcleos / `12` threads) · `15.65 GB` (`16027 MB`) RAM → **teto de 35%: máx. 4 workers/processos paralelos e `5.48 GB` (`5609 MB`) de RAM**.
-- **Regra obrigatória em qualquer host:** antes de rodar subagentes, builds ou lotes CLI, detecte CPU/RAM e calcule `max_workers = max(1, floor(logical_cpus * 0.35))` e `max_ram_mb = floor(total_ram_mb * 0.35)`; **proibido** abrir 1 janela/processo por item em paralelo (processe em 1 processo ou lotes `<= max_workers`).
+- **Detecção Dinâmica Obrigatória (Nunca Fixe Hardware):** Antes de rodar subagentes, builds, scripts paralelos ou lotes CLI, consulte a CPU lógica e a RAM total da máquina atual (`nproc` + `free -m` no Linux; `sysctl -n hw.ncpu hw.memsize` no macOS; `Win32_Processor.NumberOfLogicalProcessors` + `Win32_OperatingSystem.TotalVisibleMemorySize` no Windows) e calcule `max_workers = max(1, floor(logical_cpus * 0.35))` e `max_ram_mb = floor(total_ram_mb * 0.35)`.
+- **Execução Segura:** Proibido abrir 1 janela/processo por item em paralelo; processe em 1 processo sequencial ou em lotes `<= max_workers`, limitando runtimes/builds ao teto de 35% (`-j<max_workers>`, `GOMAXPROCS=<max_workers>`, `NODE_OPTIONS=--max-old-space-size=<max_ram_mb>`).
