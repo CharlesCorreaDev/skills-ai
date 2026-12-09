@@ -2,7 +2,7 @@
 
 > **Especialista em Engenharia de Infraestrutura, Runtimes de Contêineres de Alto Desempenho, Alternativas Leves ao Docker Desktop (com preferência para Kiri e Podman), Otimização com Dive, Orquestração Multiplataforma e Domínio Completo de WSL / WSL 2.**
 
-[![Versão](https://img.shields.io/badge/version-0.6.0--beta-brightgreen.svg)](VERSION)
+[![Versão](https://img.shields.io/badge/version-0.7.0--beta-brightgreen.svg)](VERSION)
 [![Licença](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/status-Beta-orange.svg)]()
 

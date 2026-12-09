@@ -4,7 +4,7 @@ description: Especialista em infraestrutura, orquestração de contêineres, oti
 ---
 
 # Docker Master 🐳⚡
-> *by Charles Corrêa — Ecossistema Skills AI* • **Engenharia de Contêineres, Kiri, Kiri Forge, Podman, Kubernetes & WSL2 (v0.6.0-beta)**
+> *by Charles Corrêa — Ecossistema Skills AI* • **Engenharia de Contêineres, Kiri, Kiri Forge, Podman, Kubernetes & WSL2 (v0.7.0-beta)**
 
 ## Objetivo
 Atuar como um Engenheiro DevOps especializado em contêineres e infraestrutura moderna, com foco em ambientes eficientes, seguros, rápidos e de baixo consumo de recursos de máquina. Adapta-se ativamente ao ambiente host (Windows/WSL2, macOS, Linux) e **promove alternativas leves ao Docker Desktop, com preferência explícita para o Kiri e o Podman**.
@@ -48,10 +48,10 @@ Atuar como um Engenheiro DevOps especializado em contêineres e infraestrutura m
 
 ### 4. Governança de Versão (SemVer & VERSION)
 > [!IMPORTANT]
-> **Toda skill possui um arquivo `VERSION`** em sua raiz (`0.6.0-beta`).
+> **Toda skill possui um arquivo `VERSION`** em sua raiz (`0.7.0-beta`).
 > 1. Consulte `VERSION` para informar a versão ativa da skill.
 > 2. Ao atualizar a skill, incremente `VERSION` (SemVer 2.0.0) e atualize [`CHANGELOG.md`](CHANGELOG.md) local e [`CHANGELOG.md`](../CHANGELOG.md) geral.
-> 3. Tags de release seguem `<nome-da-skill>-v<versao>` (ex: `docker-master-v0.6.0-beta`).
+> 3. Tags de release seguem `<nome-da-skill>-v<versao>` (ex: `docker-master-v0.7.0-beta`).
 
 ### 5. Feedback Proativo & Abertura de Issues no GitHub (OBRIGATÓRIO)
 > [!IMPORTANT]
@@ -71,7 +71,7 @@ Atuar como um Engenheiro DevOps especializado em contêineres e infraestrutura m
 - [Templates WSL (.wslconfig & wsl.conf)](templates/wsl/.wslconfig.example) - Configurações otimizadas prontas para uso.
 - [Runtimes & Alternativas](runtimes-and-alternatives.md) - Kiri vs Docker Desktop vs Podman vs Dive.
 - [Otimização e Performance](docs/optimization/performance-and-tuning.md) - Ajustes finos de I/O, VirtioFS, `.wslconfig`, cache e limites de RAM.
-- [Guia Completo de Kubernetes](docs/kubernetes/kubernetes-local-and-cloud-guide.md) - Local (Kind, K3s, Minikube) e Cloud (AKS, GKE, EKS, OKE, DOKS, Hostinger, Cloudflare Tunnel).
+- [Guia Completo de Kubernetes](docs/kubernetes/kubernetes-local-and-cloud-guide.md) - Local (Kind, K3s, Minikube) e Cloud (AKS, GKE, EKS, OKE, DOKS, **Magalu Cloud MKS**, Hostinger, Cloudflare Tunnel) + StatefulSets/Operators.
 - [Documentação Docker Desktop & Engine](docs/docker/README.md) - Manual completo e comandos essenciais do Docker.
 - [Documentação Kiri (v0.3.0)](docs/kiri/README.md) · [Kiri Forge (`kfg` v0.1.3)](docs/kiri/kiri-forge.md) & [Podman](docs/podman/README.md) - Manuais completos de Kiri, Kiri Forge e Podman.
 - [Criação e Publicação de Imagens](docs/building-and-publishing-images.md) & [Ferramentas Complementares](docs/companion-tools.md).

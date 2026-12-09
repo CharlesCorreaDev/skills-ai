@@ -7,6 +7,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.7.0-beta] - 2026-12-09
+
+### Added / Adicionado
+- **Magalu Cloud (MKS) & Bancos no Kubernetes (`docs/kubernetes/kubernetes-local-and-cloud-guide.md`):**
+  - Adicionada seção dedicada ao **Magalu Cloud Managed Kubernetes Service (MKS)** ([docs.magalu.cloud](https://docs.magalu.cloud/)), cobrindo `mgc` CLI, *nodepools*, *Container Registry* com Proxy-Cache, *Block Storage* (PVCs), *Object Storage* S3-compatível, *Turia IAM*, faturamento em reais e aderência à LGPD.
+  - Adicionadas boas práticas para **bancos de dados SQL no Kubernetes** (DBaaS na mesma VPC vs. *Operators* como CloudNativePG / MySQL Operator, `StatefulSet`, PVCs `Retain` e `PodDisruptionBudget`).
+- Atualização de `SKILL.md`, `README.md` e `VERSION` (`0.7.0-beta`).
+
+---
+
 ## [0.6.0-beta] - 2026-12-01
 
 ### Added / Adicionado

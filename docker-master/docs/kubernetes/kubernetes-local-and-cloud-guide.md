@@ -158,7 +158,31 @@ doctl kubernetes cluster kubeconfig save doks-prod-cluster
 
 ---
 
-### 🏢 2. Hostinger (VPS K3s / Rancher / Kubernetes Self-Hosted)
+### 🇧🇷 2. Magalu Cloud: Managed Kubernetes Service (MKS)
+
+> **Documentação Oficial:** [docs.magalu.cloud/docs/containers-manager/kubernetes/overview](https://docs.magalu.cloud/docs/containers-manager/kubernetes/overview) · **Container Registry:** [container-registry/overview](https://docs.magalu.cloud/docs/containers-manager/container-registry/overview)
+
+Ideal para workloads no Brasil com baixa latência local, faturamento em reais e aderência à **LGPD** (residência de dados nacional):
+- **Recursos:** Múltiplos *nodepools*, arquitetura multi-zona, Load Balancers nativos, volumes SSD (*Block Storage* para PVCs), *Container Registry* com Proxy-Cache, *Object Storage* compatível com S3 e controle de acesso via **Turia IAM**.
+- **Automação via CLI oficial (`mgc`) e Terraform:**
+  ```bash
+  # Autenticar na CLI oficial Magalu Cloud (mgc):
+  mgc auth login
+
+  # Listar e gerenciar clusters Kubernetes (MKS):
+  mgc kubernetes cluster list
+  mgc kubernetes cluster kubeconfig --cluster-id <CLUSTER_ID> > ~/.kube/config-mgc
+  kubectl --kubeconfig ~/.kube/config-mgc get nodes
+  ```
+
+---
+
+### 🗄️ Boas Práticas para Bancos de Dados no Kubernetes (StatefulSets & Operators)
+- Para bancos SQL em produção no Kubernetes, **nunca use `Deployment` comum**: prefira um **DBaaS gerenciado na mesma VPC** (ex.: [Magalu Cloud DBaaS](https://docs.magalu.cloud/docs/dbaas/overview)) ou **Operators especializados** (**CloudNativePG**, **MariaDB/MySQL Operator**) baseados em `StatefulSet` + `PersistentVolumeClaim` (`Retain`) + *PodDisruptionBudget* + backups contínuos para Object Storage S3-compatível.
+
+---
+
+### 🏢 3. Hostinger (VPS K3s / Rancher / Kubernetes Self-Hosted)
 A Hostinger oferece VPS KVM de alto desempenho a preços competitivos. Para rodar Kubernetes lá com máxima eficiência:
 
 #### Passo 1: Provisionar VPS KVM com Ubuntu 24.04 LTS
@@ -234,6 +258,7 @@ kubectl apply -f cloudflared-k8s.yaml
 | **AWS (EKS)** | Médio/Alto | Média | Empresas já hospedadas na infraestrutura AWS |
 | **Oracle Cloud (OKE)** | Gratuito / Baixo | Média | Aproveitar o Tier Always Free de 24GB RAM |
 | **DigitalOcean (DOKS)** | Baixo (~$24/mês) | Mínima | Startups e projetos com orçamento previsível |
+| **Magalu Cloud (MKS)** | Competitivo (em R$) | Baixa (Gerenciado) | Baixa latência no Brasil, LGPD, integração com DBaaS/Container Registry/S3 |
 | **Hostinger (K3s em VPS)** | Baixo (~$6 a $12/mês) | Média (Self-hosted) | Máximo poder de hardware pelo menor preço |
 | **Cloudflare** | Gratuito / Baixo | Baixa | Borda, segurança, WAF e exposição sem abrir portas |
 
