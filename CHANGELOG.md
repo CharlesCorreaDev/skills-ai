@@ -7,6 +7,90 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.57.0] - 2026-12-09
+
+### Added
+- **Atualização das Skills `sql-expert` (`v0.0.10-beta.1`) e `cloud-webops-architect` (`v0.0.5-beta.1`) — Ecossistema Supabase:**
+  - Adicionados os guias `sql-expert/references/supabase-postgres-sdk-e-php.md` e `cloud-webops-architect/references/supabase-plataforma-selfhost-e-integracoes.md` cobrindo Supabase Managed vs. Self-Hosted (Docker Open Source), PostgreSQL/PostgREST/Supavisor (`6543`/`5432`), RLS (`(SELECT auth.uid())`, `anon` vs. `service_role`), Security Advisor, Observability, Platform/Integrations/CLI, SDKs (`@supabase/supabase-js`, `@supabase/ssr` + Middleware, `supabase-py`) e ecossistema PHP (**`rafaelwendel/phpsupabase`**, **`GridPHP` Supabase Admin CRUD Builder** e PDO `pgsql`).
+
+## [1.56.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `sql-expert` (`v0.0.9-beta.1`):**
+  - Adicionado guia `references/cassandra-cql-e-aws-free-databases.md` cobrindo **Apache Cassandra (CQL)** (`NetworkTopologyStrategy`, `LOCAL_QUORUM`, modelagem Query-First com Partition Key + Clustering Columns + bucketing, SAI 5.0+, TTL, LWT e anti-patterns), **AWS Free Tier Databases** (`DynamoDB` Always Free, `RDS` 12 meses, `ElastiCache`, Free Trials e checklist anti-fatura) e **ferramentas/bancos online gratuitos** (Supabase, Neon, Cloudflare D1, Turso, TiDB Cloud, MongoDB Atlas M0, Upstash, OCI/GCP/Azure Always Free e playgrounds SQL).
+
+## [1.55.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `cloudflare-expert` (`v0.0.3-beta.1`):**
+  - Adicionado passo a passo em `references/guia-deploy-gratuito-site-sistema-e-jogo.md` para hospedar **sistemas privados com domínio personalizado e banco de dados** (painéis administrativos, financeiro, gestão de usuários) gratuitamente (`$0/mês`) com `cloudflared` Tunnel, Cloudflare Access (até 50 usuários), Cache Bypass, validação JWT `Cf-Access-Jwt-Assertion` e `cloudflared access tcp` para acesso seguro de DBA ao banco.
+
+## [1.54.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `cloudflare-expert` (`v0.0.2-beta.1`):**
+  - Adicionado guia prático `references/guia-deploy-gratuito-site-sistema-e-jogo.md` com matriz de decisão e passo a passo gratuito (`$0/mês`) para subir **sites**, **sistemas web/APIs** (100% serverless ou via `cloudflared` Tunnel) e **jogos** (HTML5/WebGL/Godot/Unity com `COOP`/`COEP` e R2 para assets `> 25 MiB`, turnos, WebSockets `wss://` e servidores dedicados TCP/UDP).
+
+## [1.53.0] - 2026-12-09
+
+### Added
+- **`cloudflare-expert` (`v0.0.1-beta.1`)**: Nova skill especialista em **Cloudflare** (`developers.cloudflare.com`), com foco prioritário em maximizar o **Plano Gratuito (`$0/mês`)** sem cobranças inesperadas:
+  - 10 subagentes especializados e 5 gates obrigatórios cobrindo DNS/DNSSEC, DDoS unmetered, SSL/TLS `Full (Strict)` + Origin CA (15 anos), 5 Custom WAF Rules + 1 Rate Limit Rule, Cache Rules, Zero Trust (`cloudflared` Tunnel ilimitado, Access até 50 usuários, WARP), Developer Platform (Workers 100k/dia, Pages ilimitado, R2 10 GB zero egress, D1 5 GB, KV 1 GB, Queues/Hyperdrive), Turnstile, Email Routing, Images/Stream e Terraform/API Tokens.
+  - Utilitário `scripts/cf_doctor.py` para diagnóstico DNS/HTTP/TLS/Cloudflare Edge e templates `wrangler.toml` + `cloudflared-config.yml`.
+- **Root Catalog (`README.md`)**: Registrada a skill `cloudflare-expert` (`0.0.1-beta.1`) nas tabelas EN e PT-BR.
+
+## [1.52.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `cloud-webops-architect` (`v0.0.4-beta.1`):**
+  - Adicionado guia completo de **DNS** (`references/dns-arquitetura-resolucao-registros-e-seguranca.md`: hierarquia Root/TLD/Autoritativo, resolução iterativa vs. recursiva, DoT/DoH, registros `A`/`AAAA`/`CNAME` Flattening/`MX`/`TXT`/`SOA`/`PTR`/`CAA`/`SRV`, redução de TTL em migrações, Anycast/GeoDNS/Split-Horizon, DNSSEC e `dig +trace`).
+
+---
+
+## [1.51.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `cloud-webops-architect` (`v0.0.3-beta.1`):**
+  - Adicionado guia completo **Cloudflare** (`references/cloudflare-waf-tunnel-workers-r2.md`: SSL `Full (strict)`, Origin CA, WAF/Rate Limit, Cache Rules, Zero Trust Tunnel `cloudflared` + Access, Workers/Pages, R2 S3 sem egress, Hyperdrive, D1/KV/Queues) e template `templates/cloudflared-tunnel.yml`.
+
+---
+
+## [1.50.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `cloud-webops-architect` (`v0.0.2-beta.1`):**
+  - Adicionado guia completo de **Servidores Web & Proxies** (`references/servidores-web-apache-litespeed-nginx-caddy-traefik.md`: Apache MPM `event`, LiteSpeed/OpenLiteSpeed + `LSCache` + HTTP/3, Nginx, Caddy, Traefik, HAProxy e FrankenPHP), template `templates/apache-event-phpfpm.conf` e detecção `"web_servers"` em `scripts/infra_audit.py`.
+
+---
+
+## [1.49.0] - 2026-12-09
+
+### Added
+- **New Beta Skill (`cloud-webops-architect` v0.0.1-beta.1):** Unified Full-Stack WebDev Orchestrator, Multi-Cloud Administrator, and Linux Server & Cloud Network Optimization suite authored by **Charles Corrêa**, featuring:
+  - 10 functional subagents and 5 mandatory gates connecting 17 ecosystem skills (`docker-master`, `kubernetes-master`, `sql-expert`, `php-dev-expert`, `python-dev-expert`, `bootstrap-ux-ui-plus`, `git-master`, `mcp-builder`, `code-mode-builder`, `web-navigator-pro`, `website-for-*`, `docs-for-*`, `humanizer-plus`, `reverse-engineering-pro`, `skill-builder-plus`).
+  - 6 modular guides covering WebDev full-stack pipeline, Multi-Cloud & IaC (Terraform/OpenTofu/Ansible/FinOps), Linux kernel/web tuning (`sysctl` BBR, PHP-FPM, Nginx), Cloud Networking/Cloudflare WAF/Tunnel/WireGuard/Tailscale/TLS, SRE observability & DR.
+  - Deterministic Python CLI tools (`scripts/infra_audit.py`, `scripts/net_tls_probe.py`) and production templates (`templates/sysctl-web-tuning.conf`, `templates/nginx-hardened-proxy.conf`).
+
+---
+
+## [1.48.0] - 2026-12-09
+
+### Added
+- **New Beta Skill (`kubernetes-master` v0.0.1-beta.1):** Multi-Cloud & Local Kubernetes Specialist authored by **Charles Corrêa**, featuring:
+  - 9 functional subagents and 5 mandatory safety/architecture gates (Day-0 vs Day-1, Context Pinning, Read-Only MCP First, Hardening YAML and Zero Secrets).
+  - 7 modular guides covering Kubernetes Core, GKE (Autopilot, Dataplane V2, Fleet Management, Config Sync, Policy Controller, Multi-Cloud AWS), Azure AKS, AWS EKS/EKS Distro, Oracle OKE, Red Hat OpenShift 4.20, DigitalOcean DOKS, Akamai LKE, Magalu Cloud MKS, Hostinger K3s/Kind, eBPF/Gateway API, StatefulSets/Operators, FinOps, and curated Kubernetes MCP Servers + Code Mode integration.
+  - Deterministic Python CLI tools (`scripts/k8s_doctor.py`, `scripts/k8s_manifest_auditor.py`) and hardened templates (`templates/deployment-hardened.yaml`, `templates/mcp-kubernetes-config.json`).
+
+---
+
+## [1.47.0] - 2026-12-09
+
+### Added / Updated
+- **Atualização da Skill `docker-master` (`v0.7.0-beta`):** Adicionado suporte a **Magalu Cloud (MKS — Managed Kubernetes Service, `mgc` CLI, Container Registry, Block/Object Storage)** e boas práticas para **bancos SQL no Kubernetes** (`StatefulSet`, PVCs `Retain`, Operators) em [`docker-master/docs/kubernetes/kubernetes-local-and-cloud-guide.md`](docker-master/docs/kubernetes/kubernetes-local-and-cloud-guide.md).
+- **Atualização da Skill `sql-expert` (`v0.0.8-beta.1`):** Adicionado guia de **Magalu Cloud DBaaS (MySQL/PostgreSQL, Object Storage S3, VPC/Turia IAM, `mgc dbaas`) & Bancos SQL no Kubernetes** ([`sql-expert/references/magalu-cloud-dbaas-e-kubernetes-sql.md`](sql-expert/references/magalu-cloud-dbaas-e-kubernetes-sql.md)).
+
+---
+
 ## [1.46.0] - 2026-12-09
 
 ### Added
@@ -29,6 +113,90 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 - **Atualização da Skill `sql-expert` (`v0.0.5-beta.1`):**
   - Adicionado **Subagente 8 — Especialista em Otimização, Tuning & Escalabilidade** e guia dedicado [`sql-expert/references/otimizacao-e-escalabilidade.md`](sql-expert/references/otimizacao-e-escalabilidade.md) (planos de execução multi-SGBD, `PgBouncer`/`ProxySQL`, particionamento declarativo, *read replicas*, *sharding*, contenção/deadlocks/HOT updates e proteção contra *cache stampede*).
+
+---
+
+## [1.57.0] - 2026-12-09
+
+### Added
+- **Atualização das Skills `sql-expert` (`v0.0.10-beta.1`) e `cloud-webops-architect` (`v0.0.5-beta.1`) — Ecossistema Supabase:**
+  - Adicionados os guias `sql-expert/references/supabase-postgres-sdk-e-php.md` e `cloud-webops-architect/references/supabase-plataforma-selfhost-e-integracoes.md` cobrindo Supabase Managed vs. Self-Hosted (Docker Open Source), PostgreSQL/PostgREST/Supavisor (`6543`/`5432`), RLS (`(SELECT auth.uid())`, `anon` vs. `service_role`), Security Advisor, Observability, Platform/Integrations/CLI, SDKs (`@supabase/supabase-js`, `@supabase/ssr` + Middleware, `supabase-py`) e ecossistema PHP (**`rafaelwendel/phpsupabase`**, **`GridPHP` Supabase Admin CRUD Builder** e PDO `pgsql`).
+
+## [1.56.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `sql-expert` (`v0.0.9-beta.1`):**
+  - Adicionado guia `references/cassandra-cql-e-aws-free-databases.md` cobrindo **Apache Cassandra (CQL)** (`NetworkTopologyStrategy`, `LOCAL_QUORUM`, modelagem Query-First com Partition Key + Clustering Columns + bucketing, SAI 5.0+, TTL, LWT e anti-patterns), **AWS Free Tier Databases** (`DynamoDB` Always Free, `RDS` 12 meses, `ElastiCache`, Free Trials e checklist anti-fatura) e **ferramentas/bancos online gratuitos** (Supabase, Neon, Cloudflare D1, Turso, TiDB Cloud, MongoDB Atlas M0, Upstash, OCI/GCP/Azure Always Free e playgrounds SQL).
+
+## [1.55.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `cloudflare-expert` (`v0.0.3-beta.1`):**
+  - Adicionado passo a passo em `references/guia-deploy-gratuito-site-sistema-e-jogo.md` para hospedar **sistemas privados com domínio personalizado e banco de dados** (painéis administrativos, financeiro, gestão de usuários) gratuitamente (`$0/mês`) com `cloudflared` Tunnel, Cloudflare Access (até 50 usuários), Cache Bypass, validação JWT `Cf-Access-Jwt-Assertion` e `cloudflared access tcp` para acesso seguro de DBA ao banco.
+
+## [1.54.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `cloudflare-expert` (`v0.0.2-beta.1`):**
+  - Adicionado guia prático `references/guia-deploy-gratuito-site-sistema-e-jogo.md` com matriz de decisão e passo a passo gratuito (`$0/mês`) para subir **sites**, **sistemas web/APIs** (100% serverless ou via `cloudflared` Tunnel) e **jogos** (HTML5/WebGL/Godot/Unity com `COOP`/`COEP` e R2 para assets `> 25 MiB`, turnos, WebSockets `wss://` e servidores dedicados TCP/UDP).
+
+## [1.53.0] - 2026-12-09
+
+### Added
+- **`cloudflare-expert` (`v0.0.1-beta.1`)**: Nova skill especialista em **Cloudflare** (`developers.cloudflare.com`), com foco prioritário em maximizar o **Plano Gratuito (`$0/mês`)** sem cobranças inesperadas:
+  - 10 subagentes especializados e 5 gates obrigatórios cobrindo DNS/DNSSEC, DDoS unmetered, SSL/TLS `Full (Strict)` + Origin CA (15 anos), 5 Custom WAF Rules + 1 Rate Limit Rule, Cache Rules, Zero Trust (`cloudflared` Tunnel ilimitado, Access até 50 usuários, WARP), Developer Platform (Workers 100k/dia, Pages ilimitado, R2 10 GB zero egress, D1 5 GB, KV 1 GB, Queues/Hyperdrive), Turnstile, Email Routing, Images/Stream e Terraform/API Tokens.
+  - Utilitário `scripts/cf_doctor.py` para diagnóstico DNS/HTTP/TLS/Cloudflare Edge e templates `wrangler.toml` + `cloudflared-config.yml`.
+- **Root Catalog (`README.md`)**: Registrada a skill `cloudflare-expert` (`0.0.1-beta.1`) nas tabelas EN e PT-BR.
+
+## [1.52.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `cloud-webops-architect` (`v0.0.4-beta.1`):**
+  - Adicionado guia completo de **DNS** (`references/dns-arquitetura-resolucao-registros-e-seguranca.md`: hierarquia Root/TLD/Autoritativo, resolução iterativa vs. recursiva, DoT/DoH, registros `A`/`AAAA`/`CNAME` Flattening/`MX`/`TXT`/`SOA`/`PTR`/`CAA`/`SRV`, redução de TTL em migrações, Anycast/GeoDNS/Split-Horizon, DNSSEC e `dig +trace`).
+
+---
+
+## [1.51.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `cloud-webops-architect` (`v0.0.3-beta.1`):**
+  - Adicionado guia completo **Cloudflare** (`references/cloudflare-waf-tunnel-workers-r2.md`: SSL `Full (strict)`, Origin CA, WAF/Rate Limit, Cache Rules, Zero Trust Tunnel `cloudflared` + Access, Workers/Pages, R2 S3 sem egress, Hyperdrive, D1/KV/Queues) e template `templates/cloudflared-tunnel.yml`.
+
+---
+
+## [1.50.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `cloud-webops-architect` (`v0.0.2-beta.1`):**
+  - Adicionado guia completo de **Servidores Web & Proxies** (`references/servidores-web-apache-litespeed-nginx-caddy-traefik.md`: Apache MPM `event`, LiteSpeed/OpenLiteSpeed + `LSCache` + HTTP/3, Nginx, Caddy, Traefik, HAProxy e FrankenPHP), template `templates/apache-event-phpfpm.conf` e detecção `"web_servers"` em `scripts/infra_audit.py`.
+
+---
+
+## [1.49.0] - 2026-12-09
+
+### Added
+- **New Beta Skill (`cloud-webops-architect` v0.0.1-beta.1):** Unified Full-Stack WebDev Orchestrator, Multi-Cloud Administrator, and Linux Server & Cloud Network Optimization suite authored by **Charles Corrêa**, featuring:
+  - 10 functional subagents and 5 mandatory gates connecting 17 ecosystem skills (`docker-master`, `kubernetes-master`, `sql-expert`, `php-dev-expert`, `python-dev-expert`, `bootstrap-ux-ui-plus`, `git-master`, `mcp-builder`, `code-mode-builder`, `web-navigator-pro`, `website-for-*`, `docs-for-*`, `humanizer-plus`, `reverse-engineering-pro`, `skill-builder-plus`).
+  - 6 modular guides covering WebDev full-stack pipeline, Multi-Cloud & IaC (Terraform/OpenTofu/Ansible/FinOps), Linux kernel/web tuning (`sysctl` BBR, PHP-FPM, Nginx), Cloud Networking/Cloudflare WAF/Tunnel/WireGuard/Tailscale/TLS, SRE observability & DR.
+  - Deterministic Python CLI tools (`scripts/infra_audit.py`, `scripts/net_tls_probe.py`) and production templates (`templates/sysctl-web-tuning.conf`, `templates/nginx-hardened-proxy.conf`).
+
+---
+
+## [1.48.0] - 2026-12-09
+
+### Added
+- **New Beta Skill (`kubernetes-master` v0.0.1-beta.1):** Multi-Cloud & Local Kubernetes Specialist authored by **Charles Corrêa**, featuring:
+  - 9 functional subagents and 5 mandatory safety/architecture gates (Day-0 vs Day-1, Context Pinning, Read-Only MCP First, Hardening YAML and Zero Secrets).
+  - 7 modular guides covering Kubernetes Core, GKE (Autopilot, Dataplane V2, Fleet Management, Config Sync, Policy Controller, Multi-Cloud AWS), Azure AKS, AWS EKS/EKS Distro, Oracle OKE, Red Hat OpenShift 4.20, DigitalOcean DOKS, Akamai LKE, Magalu Cloud MKS, Hostinger K3s/Kind, eBPF/Gateway API, StatefulSets/Operators, FinOps, and curated Kubernetes MCP Servers + Code Mode integration.
+  - Deterministic Python CLI tools (`scripts/k8s_doctor.py`, `scripts/k8s_manifest_auditor.py`) and hardened templates (`templates/deployment-hardened.yaml`, `templates/mcp-kubernetes-config.json`).
+
+---
+
+## [1.47.0] - 2026-12-09
+
+### Added / Updated
+- **Atualização da Skill `docker-master` (`v0.7.0-beta`):** Adicionado suporte a **Magalu Cloud (MKS — Managed Kubernetes Service, `mgc` CLI, Container Registry, Block/Object Storage)** e boas práticas para **bancos SQL no Kubernetes** (`StatefulSet`, PVCs `Retain`, Operators) em [`docker-master/docs/kubernetes/kubernetes-local-and-cloud-guide.md`](docker-master/docs/kubernetes/kubernetes-local-and-cloud-guide.md).
+- **Atualização da Skill `sql-expert` (`v0.0.8-beta.1`):** Adicionado guia de **Magalu Cloud DBaaS (MySQL/PostgreSQL, Object Storage S3, VPC/Turia IAM, `mgc dbaas`) & Bancos SQL no Kubernetes** ([`sql-expert/references/magalu-cloud-dbaas-e-kubernetes-sql.md`](sql-expert/references/magalu-cloud-dbaas-e-kubernetes-sql.md)).
 
 ---
 
