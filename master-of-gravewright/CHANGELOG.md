@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.9.0-beta] - 2026-12-09
+
+### Added / Adicionado
+- **Guia Completo de Tunnels, VPNs Mesh & LAN Virtual para RPGistas (14 Soluções):** Inclusão de [docs/pt-BR/vpn-tunnels-mesh-rpg-tables.md](docs/pt-BR/vpn-tunnels-mesh-rpg-tables.md) e [docs/en/vpn-tunnels-mesh-rpg-tables.md](docs/en/vpn-tunnels-mesh-rpg-tables.md) cobrindo Tailscale, ZeroTier, Playit.gg, Cloudflare Tunnels, Radmin VPN, Hamachi, Lanemu P2P, SoftEther, NeoRouter, Freelan, NetOverNet, Wippien e alertas sobre ProtonVPN/PlanetVPN/GameRanger com configuração Django/Daphne (`ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `0.0.0.0:8000`).
+
+---
+
 ## [0.8.0-beta] - 2026-12-09
 
 ### Added / Adicionado
