@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "kubernetes-readonly": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "kubernetes-mcp-server@latest",
+        "--read-only"
+      ]
+    },
+    "kubectl-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-server-kubernetes"
+      ],
+      "env": {
+        "ALLOW_ONLY_READONLY_TOOLS": "true",
+        "ALLOW_ONLY_NON_DESTRUCTIVE_TOOLS": "true"
+      }
+    },
+    "aks-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@azure/aks-mcp@latest",
+        "--access-level",
+        "readonly"
+      ]
+    }
+  }
+}
