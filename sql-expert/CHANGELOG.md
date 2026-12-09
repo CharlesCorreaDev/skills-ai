@@ -2,6 +2,36 @@
 
 Todas as mudanças notáveis da skill `sql-expert` serão documentadas neste arquivo seguindo o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [Semantic Versioning 2.0.0](https://semver.org/lang/pt-BR/).
 
+## [0.0.10-beta.1] - 2026-12-09
+
+### Adicionado
+- **Guia Completo Supabase (`references/supabase-postgres-sdk-e-php.md`):**
+  - Arquitetura PostgreSQL + PostgREST + Supavisor (`6543` Transaction vs. `5432` Session) + Realtime, Segurança (RLS com `(SELECT auth.uid())`, `anon` vs. `service_role`, Security Advisor) e Observability.
+  - Referência de SDKs (`@supabase/supabase-js`, `@supabase/ssr` + Middleware, `supabase-py`, REST/Management API, `supabase` CLI) e ecossistema PHP (**`rafaelwendel/phpsupabase`**, **`GridPHP` Supabase Admin CRUD Builder** e PHP PDO PostgreSQL com `ATTR_EMULATE_PREPARES`).
+- Atualização de `SKILL.md`, `README.md`, `README.en.md`, `references/fontes-oficiais.md` e `VERSION` (`0.0.10-beta.1`).
+
+---
+
+## [0.0.9-beta.1] - 2026-12-09
+
+### Adicionado
+- **Guia de Apache Cassandra (CQL) & AWS Free Tier Databases (`references/cassandra-cql-e-aws-free-databases.md`):**
+  - **Apache Cassandra (CQL):** arquitetura masterless, `NetworkTopologyStrategy`, consistência ajustável (`LOCAL_QUORUM`, $R+W>RF$), modelagem *Query-First* (Partition Key + Clustering Columns + bucketing temporal), SAI (Cassandra 5.0+), TTL, LWT (Paxos) e anti-patterns (`ALLOW FILTERING`, `LOGGED BATCH` cross-partition, tombstones).
+  - **AWS Free Tier Databases (`aws.amazon.com/pt/free/database/`) & Ferramentas Online:** matriz detalhada separando **Always Free** (DynamoDB 25 GB / 25 WCU / 25 RCU), **12 Meses Grátis** (RDS 750h/mês Single-AZ `t3.micro`/`t4g.micro` + 20 GB SSD, ElastiCache 750h/mês), **Free Trials** (Keyspaces, DocumentDB, Timestream, MemoryDB) e comparativo de **bancos DBaaS/serverless online** (Supabase, Neon, Cloudflare D1, Turso, TiDB Cloud Serverless, MongoDB Atlas M0, Upstash, OCI Always Free, GCP BigQuery/Firestore, Azure Cosmos DB e playgrounds SQL com regra LGPD).
+- Atualização de `SKILL.md`, `README.md`, `README.en.md`, `references/fontes-oficiais.md` e `VERSION` (`0.0.9-beta.1`).
+
+---
+
+## [0.0.8-beta.1] - 2026-12-09
+
+### Adicionado
+- **Guia de Magalu Cloud (DBaaS / Object Storage) & SQL no Kubernetes (`references/magalu-cloud-dbaas-e-kubernetes-sql.md`):**
+  - Cobertura do **Magalu Cloud DBaaS** (MySQL e PostgreSQL gerenciados no Brasil, multi-zona, failover, snapshots, `mgc dbaas`, Object Storage S3-compatível, VPC/Turia IAM e residência LGPD).
+  - Guia de **Bancos SQL no Kubernetes**: DBaaS na VPC vs. Operators (**CloudNativePG**, MySQL/MariaDB Operator), `StatefulSet`, PVCs `Retain`, pooler PgBouncer/ProxySQL e backups contínuos S3.
+- Atualização de `SKILL.md`, `README.md`, `README.en.md`, `references/fontes-oficiais.md` e `VERSION` (`0.0.8-beta.1`).
+
+---
+
 ## [0.0.7-beta.1] - 2026-12-09
 
 ### Adicionado

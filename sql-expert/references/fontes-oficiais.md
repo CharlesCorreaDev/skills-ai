@@ -19,11 +19,18 @@
 - Oracle 19c SQL Reference: <https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/index.html>
 - IBM DB2: <https://www.ibm.com/support/pages/db2-database-product-documentation> · Altibase: <https://docs.altibase.com/en/>
 
+## Cloud Brasileira (Magalu Cloud) & Kubernetes
+- Magalu Cloud Docs: <https://docs.magalu.cloud/> · [DBaaS](https://docs.magalu.cloud/docs/dbaas/overview) · [Kubernetes (MKS)](https://docs.magalu.cloud/docs/containers-manager/kubernetes/overview) · [Object Storage](https://docs.magalu.cloud/docs/storage/object-storage/overview)
+- CloudNativePG (PostgreSQL on Kubernetes): <https://cloudnative-pg.io/documentation/> · Kubernetes StatefulSets: <https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/>
+
 ## OLAP, Big Data, Federação & NoSQL
 - ClickHouse: <https://clickhouse.com/docs/reference/home>
 - Google BigQuery: <https://docs.cloud.google.com/bigquery/docs> · Google Cloud SQL: <https://docs.cloud.google.com/sql/docs>
 - Apache Spark SQL: <https://spark.apache.org/docs/latest/sql-ref.html> · Apache Doris: <https://doris.apache.org/> · Apache Drill: <https://drill.apache.org/docs/> · Apache Calcite / Avatica: <https://calcite.apache.org/avatica/docs/>
-- MongoDB: <https://www.mongodb.com/docs/> · Redis: <https://redis.io/docs/latest/>
+- MongoDB: <https://www.mongodb.com/docs/> · Redis: <https://redis.io/docs/latest/> · Apache Cassandra: <https://cassandra.apache.org/doc/latest/>
+- AWS Free Tier Databases: <https://aws.amazon.com/pt/free/database/>
+- Supabase (Docs, Database, Security, Observability, CLI, JS/Python/SSR/Middleware, Open Source): <https://supabase.com/docs> · <https://supabase.com/open-source> · <https://supabase.com/library>
+- Supabase PHP (`phpsupabase` & `GridPHP`): <https://github.com/rafaelwendel/phpsupabase> · <https://www.rafaelwendel.com/2021/12/phpsupabase-um-cliente-php-para-o-supabase/> · <https://www.gridphp.com/php-supabase-admin-crud-builder/>
 
 ## Ferramentas de BI & Camada Semântica
 - Apache Superset: <https://superset.apache.org/> · Metabase: <https://www.metabase.com/docs/latest/>
