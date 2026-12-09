@@ -2,6 +2,14 @@
 
 Todas as alterações notáveis desta skill serão documentadas neste arquivo.
 
+## [1.5.1] - 2026-12-09
+
+### Adicionado / Corrigido
+- Adicionada a skill companheira [`escrita-em-linguagem-simples-pt-br`](https://github.com/anatelgovbr/ai-skills/blob/main/.agents/skills/escrita-em-linguagem-simples-pt-br/SKILL.md) (`anatelgovbr/ai-skills`) às dependências oficiais em `SKILL.md`, `README.md`, `install.md` e `references/sdd-handoff-grillme-tdd.md`.
+- Corrigida a delimitação do bloco de código da Seção 9 em `SKILL.md`.
+
+---
+
 ## [1.5.0] - 2026-11-16
 
 ### Adicionado

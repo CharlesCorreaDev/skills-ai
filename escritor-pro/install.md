@@ -217,6 +217,9 @@ npx skills@latest add aihero-dev/skills-code-review
 npx skills@latest add multica-ai/andrej-karpathy-skills
 npx skills@latest add cloudflare/security-audit-skill
 npx skills@latest add NVIDIA/auto-ontology
+
+# 4. Linguagem Simples & Acessibilidade Textual PT-BR (Anatel)
+npx skills@latest add anatelgovbr/ai-skills --skill=escrita-em-linguagem-simples-pt-br
 ```
 
 ---

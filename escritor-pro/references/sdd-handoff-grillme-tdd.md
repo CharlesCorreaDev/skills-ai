@@ -29,6 +29,9 @@ npx skills@latest add multica-ai/andrej-karpathy-skills
 npx skills@latest add cloudflare/security-audit-skill
 npx skills@latest add NVIDIA/auto-ontology
 npx skills@latest add pbakaus/impeccable
+
+# 4. Linguagem Simples & Clareza Textual PT-BR (Anatel)
+npx skills@latest add anatelgovbr/ai-skills --skill=escrita-em-linguagem-simples-pt-br
 ```
 
 ---

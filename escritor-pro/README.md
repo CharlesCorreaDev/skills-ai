@@ -247,8 +247,10 @@ npx skills@latest add noobygains/godmode
 npx skills@latest add mattpocock/skills --skill=grill-me
 npx skills@latest add multica-ai/andrej-karpathy-skills
 npx skills@latest add aihero-dev/skills-code-review
+npx skills@latest add anatelgovbr/ai-skills --skill=escrita-em-linguagem-simples-pt-br
 ```
 
+- **`escrita-em-linguagem-simples-pt-br`** (`anatelgovbr/ai-skills`): Escrita e reescrita em **Linguagem Simples PT-BR** com foco em clareza, ordem direta, voz ativa, parágrafos curtos e acessibilidade sem perda de precisão técnica.
 - **`godmode`** (`noobygains/godmode`): Rigor de engenharia disciplinada, planejamento prévio obrigatório em etapas estruturadas, recusa de "alucinação/code vomit" e validação rigorosa de entregáveis.
 - **`grill-me`**: Entrevista inicial em 3 a 5 perguntas cirúrgicas para definir o projeto sem esforço mental excessivo.
 - **`not-today-adhd`**: Proteção contra sobrecarga cognitiva para autores neurodivergentes.
