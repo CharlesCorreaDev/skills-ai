@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.8.0-beta] - 2026-12-09
+
+### Added / Adicionado
+- **Tutorial Gravewright VTT na Cloudflare com Subdomínio Gratuito (`$0/mês`):** Inclusão de [docs/pt-BR/cloudflare-tunnel-subdomain-free.md](docs/pt-BR/cloudflare-tunnel-subdomain-free.md) e [docs/en/cloudflare-tunnel-subdomain-free.md](docs/en/cloudflare-tunnel-subdomain-free.md) integrados à `cloudflare-expert` (Daphne/ASGI via `cloudflared` Tunnel, `CSRF_TRUSTED_ORIGINS`/`SECURE_PROXY_SSL_HEADER`, WebSockets `wss://`, Cache Bypass, Rocket Loader OFF, R2 S3 e Cloudflare Access).
+
+---
+
 ## [0.7.0-beta] - 2026-11-30
 
 ### Added / Adicionado
