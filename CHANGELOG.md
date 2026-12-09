@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.60.0] - 2026-12-09
+
+### Added
+- **Atualização de `skill-builder-plus` (`v1.6.0-beta`) e `mcp-builder` (`v0.7.0-beta`):**
+  - Adicionados guias de publicação open-source para a comunidade (`skill-builder-plus/references/publicacao-opensource-skills-sh.md` e `mcp-builder/references/publicacao-opensource-mcp-e-skills.md`), baseados no guia oficial Vercel Agent Skills (`npx skills init/add/use/find/update`, `skills-lock.json`, indexação automática no `skills.sh`, além de publicação `npm`/`uvx`/GHCR/MCP Registry).
+
 ## [1.59.0] - 2026-12-09
 
 ### Added
@@ -127,6 +133,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Adicionado **Subagente 8 — Especialista em Otimização, Tuning & Escalabilidade** e guia dedicado [`sql-expert/references/otimizacao-e-escalabilidade.md`](sql-expert/references/otimizacao-e-escalabilidade.md) (planos de execução multi-SGBD, `PgBouncer`/`ProxySQL`, particionamento declarativo, *read replicas*, *sharding*, contenção/deadlocks/HOT updates e proteção contra *cache stampede*).
 
 ---
+
+## [1.60.0] - 2026-12-09
+
+### Added
+- **Atualização de `skill-builder-plus` (`v1.6.0-beta`) e `mcp-builder` (`v0.7.0-beta`):**
+  - Adicionados guias de publicação open-source para a comunidade (`skill-builder-plus/references/publicacao-opensource-skills-sh.md` e `mcp-builder/references/publicacao-opensource-mcp-e-skills.md`), baseados no guia oficial Vercel Agent Skills (`npx skills init/add/use/find/update`, `skills-lock.json`, indexação automática no `skills.sh`, além de publicação `npm`/`uvx`/GHCR/MCP Registry).
 
 ## [1.59.0] - 2026-12-09
 
