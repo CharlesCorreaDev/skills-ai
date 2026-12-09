@@ -7,6 +7,90 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.46.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `sql-expert` (`v0.0.7-beta.1`):**
+  - Adicionado guia de **LGPD (Brasil), Privacidade Mundial (GDPR/CCPA) & Prevenção de Vazamentos ("O Que NÃO Fazer")** (`sql-expert/references/privacidade-lgpd-global-e-prevencao-vazamentos.md`).
+  - Adicionado guia de **Arquitetura de Banco, Backups (3-2-1/PITR), Events/Jobs, Migrations, Triggers & Replicação/HA** (`sql-expert/references/arquitetura-automacao-backups-triggers-replicacao.md`).
+
+---
+
+## [1.45.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `sql-expert` (`v0.0.6-beta.1`):**
+  - Adicionado **Subagente 9 — Especialista em Segurança & Compliance SQL** e guia dedicado [`sql-expert/references/seguranca-e-compliance-sql.md`](sql-expert/references/seguranca-e-compliance-sql.md) (SQL Injection, menor privilégio `ROLE`s, RLS multi-tenant, TLS `verify-full`, mascaramento LGPD e auditoria).
+
+---
+
+## [1.44.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `sql-expert` (`v0.0.5-beta.1`):**
+  - Adicionado **Subagente 8 — Especialista em Otimização, Tuning & Escalabilidade** e guia dedicado [`sql-expert/references/otimizacao-e-escalabilidade.md`](sql-expert/references/otimizacao-e-escalabilidade.md) (planos de execução multi-SGBD, `PgBouncer`/`ProxySQL`, particionamento declarativo, *read replicas*, *sharding*, contenção/deadlocks/HOT updates e proteção contra *cache stampede*).
+
+---
+
+## [1.46.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `sql-expert` (`v0.0.7-beta.1`):**
+  - Adicionado guia de **LGPD (Brasil), Privacidade Mundial (GDPR/CCPA) & Prevenção de Vazamentos ("O Que NÃO Fazer")** (`sql-expert/references/privacidade-lgpd-global-e-prevencao-vazamentos.md`).
+  - Adicionado guia de **Arquitetura de Banco, Backups (3-2-1/PITR), Events/Jobs, Migrations, Triggers & Replicação/HA** (`sql-expert/references/arquitetura-automacao-backups-triggers-replicacao.md`).
+
+---
+
+## [1.45.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `sql-expert` (`v0.0.6-beta.1`):**
+  - Adicionado **Subagente 9 — Especialista em Segurança & Compliance SQL** e guia dedicado [`sql-expert/references/seguranca-e-compliance-sql.md`](sql-expert/references/seguranca-e-compliance-sql.md) (SQL Injection, menor privilégio `ROLE`s, RLS multi-tenant, TLS `verify-full`, mascaramento LGPD e auditoria).
+
+---
+
+## [1.44.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `sql-expert` (`v0.0.5-beta.1`):**
+  - Adicionado **Subagente 8 — Especialista em Otimização, Tuning & Escalabilidade** e guia dedicado [`sql-expert/references/otimizacao-e-escalabilidade.md`](sql-expert/references/otimizacao-e-escalabilidade.md) (planos de execução multi-SGBD, `PgBouncer`/`ProxySQL`, particionamento declarativo, *read replicas*, *sharding*, contenção/deadlocks/HOT updates e proteção contra *cache stampede*).
+
+---
+
+## [1.43.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `sql-expert` (`v0.0.4-beta.1`):**
+  - Adicionado guia de **Drivers de Banco, Conexões Seguras & DTOs** (`sql-expert/references/drivers-conectores-e-dto.md`: PHP PDO, Python PEP 0249, Go `database/sql`, .NET ADO.NET, Java & Apps Script JDBC, Ruby on Rails Active Record e DTOs imutáveis).
+
+---
+
+## [1.42.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `sql-expert` (`v0.0.3-beta.1`):**
+  - Adicionado guia de **Operações DBA, Auditoria Estruturada, Migrações Zero-Downtime & Teradata** (`sql-expert/references/dba-operacoes-e-migracoes-zero-downtime.md`).
+  - Adicionado guia de **Servidores MCP de Banco de Dados, Analytics Tracking & Data Reports** (`sql-expert/references/mcps-db-agentes-e-analytics-reports.md`: padrões Read-Only/AST/Tier-Gated, catálogo DBA MCPs, eventos de analytics, storytelling de relatórios executivos e QA multi-agente).
+
+---
+
+## [1.41.0] - 2026-12-09
+
+### Added
+- **Atualização da Skill `sql-expert` (`v0.0.2-beta.1`):**
+  - Adicionado guia de **Ferramentas de BI & Camada Semântica** (`sql-expert/references/bi-e-camada-semantica.md`: Apache Superset, Metabase, Power BI, Looker/Looker Studio, Grafana, Redash, Tableau, dbt e modelagem Star Schema).
+  - Adicionado guia de **Bibliotecas de Dados & ETL** (`sql-expert/references/bibliotecas-dados-e-flow-php.md`: Flow PHP `flow-php/flow` com adaptadores PostgreSQL/Doctrine/Parquet, DuckDB, Polars, SQLGlot, OpenSpout e Drizzle/Kysely).
+
+---
+
+## [1.40.0] - 2026-12-09
+
+### Added / Updated
+- **New Beta Skill (`sql-expert` v0.0.1-beta.1):** Database-agnostic Universal SQL Specialist authored by **Charles Corrêa**, covering ANSI SQL, Firebird 3.0–5.0 (+ Firebird → PostgreSQL migration pitfalls), PostgreSQL 15–19, MySQL, MariaDB, SQL Server 15–17/Azure SQL, Oracle 19c+, SQLite 3.47+, IBM DB2, Altibase, ClickHouse, Google BigQuery, Apache Spark SQL, Apache Doris, Apache Drill, Apache Calcite/Avatica, SQL ↔ MongoDB/Redis equivalents, 9 modular reference guides, safe SQL templates, and deterministic Python CLI scripts (`scripts/sql_linter.py`, `scripts/sql_translator.py`).
+- **Atualização da Skill `escritor-pro` (`v1.5.1`):** Adicionada a skill companheira `escrita-em-linguagem-simples-pt-br` (`anatelgovbr/ai-skills`) às dependências oficiais.
+
+---
+
 ## [1.39.0] - 2026-12-01
 
 ### Added / Changed
