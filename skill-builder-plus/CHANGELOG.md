@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.6.0-beta] - 2026-12-09
+### Added
+- Guia [`references/publicacao-opensource-skills-sh.md`](references/publicacao-opensource-skills-sh.md) baseado no padrão oficial Vercel Agent Skills (`npx skills`, `skills.sh`, `skills-lock.json`, indexação automática e checklist open-source).
+
 ## [1.5.0-beta] - 2026-12-04
 ### Changed
 - Fusão com `skill-builder`: incorporadas as referências avançadas (`references/`) e `scripts/build_skill.py` na `skill-builder-plus`; pasta `skill-builder` removida.
