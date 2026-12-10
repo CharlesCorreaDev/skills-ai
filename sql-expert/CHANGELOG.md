@@ -2,6 +2,13 @@
 
 Todas as mudanças notáveis da skill `sql-expert` serão documentadas neste arquivo seguindo o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [Semantic Versioning 2.0.0](https://semver.org/lang/pt-BR/).
 
+## [0.0.11-beta.1] - 2026-12-10
+
+### Adicionado
+- **Conhecimento Legado Firebird 1.5–2.5 (`references/firebird-25-e-legado.md`):**
+  - Arquitetura (`SuperServer`, `Classic`, `SuperClassic`, ODS `11.2`, `Dialect 1` vs `Dialect 3`, migração `gbak`).
+  - Tabela de compatibilidade (`BOOLEAN`, `GEN_ID` / `NEXT VALUE FOR`, `FIRST/SKIP` vs `ROWS`, `EXECUTE BLOCK`, `TYPE OF COLUMN`, `IN AUTONOMOUS TRANSACTION DO`, `MON$`/`RDB$`).
+
 ## [0.0.10-beta.1] - 2026-12-09
 
 ### Adicionado
