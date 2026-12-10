@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.64.1] - 2026-12-10
+
+### Fixed
+- **Regra Zero Janelas Novas & Execução Sequencial (#8, #9):** aplicada em todas as 34 skills (`SKILL.md`) para Windows, Linux e macOS, com `headless-shim` (`CREATE_NO_WINDOW = 0x08000000` no Windows) nos 73 scripts Python que usam `subprocess`.
+- **`dexter-architect` (`v0.1.1-beta`):** `dexter_sync.py` agora injeta `NODE_OPTIONS` e `GOMAXPROCS` no `env` dos subprocessos em `cmd_install_companions` respeitando o teto de 35%.
+- **`second-brain-plus`:** isolamento de `.env`/`.sync_state` por projeto, deduplicação no Notion e fallback de Python no Windows (#7).
+- **CI/CD:** merge dos PRs `#2` e `#3` do Dependabot (`actions/setup-node` e `actions/checkout` para `v7`).
+
 ## [1.64.0] - 2026-12-10
 
 ### Added
@@ -173,6 +181,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Adicionado **Subagente 8 — Especialista em Otimização, Tuning & Escalabilidade** e guia dedicado [`sql-expert/references/otimizacao-e-escalabilidade.md`](sql-expert/references/otimizacao-e-escalabilidade.md) (planos de execução multi-SGBD, `PgBouncer`/`ProxySQL`, particionamento declarativo, *read replicas*, *sharding*, contenção/deadlocks/HOT updates e proteção contra *cache stampede*).
 
 ---
+
+## [1.64.1] - 2026-12-10
+
+### Fixed
+- **Regra Zero Janelas Novas & Execução Sequencial (#8, #9):** aplicada em todas as 34 skills (`SKILL.md`) para Windows, Linux e macOS, com `headless-shim` (`CREATE_NO_WINDOW = 0x08000000` no Windows) nos 73 scripts Python que usam `subprocess`.
+- **`dexter-architect` (`v0.1.1-beta`):** `dexter_sync.py` agora injeta `NODE_OPTIONS` e `GOMAXPROCS` no `env` dos subprocessos em `cmd_install_companions` respeitando o teto de 35%.
+- **`second-brain-plus`:** isolamento de `.env`/`.sync_state` por projeto, deduplicação no Notion e fallback de Python no Windows (#7).
+- **CI/CD:** merge dos PRs `#2` e `#3` do Dependabot (`actions/setup-node` e `actions/checkout` para `v7`).
 
 ## [1.64.0] - 2026-12-10
 
