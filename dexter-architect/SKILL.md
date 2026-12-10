@@ -30,6 +30,7 @@ description: Orquestrador e Arquiteto Mestre de Agentes e Subagentes de IA com p
 | Pesquisa (`context7`, `agent-reach`), Produto & SEO | [06-pesquisa-produto-growth.md](agents/06-pesquisa-produto-growth.md) | [references/catalogo-skills-e-subagentes.md](references/catalogo-skills-e-subagentes.md) |
 | Memória (sucessos/erros), limpeza, update & auto-issue | [07-memoria-e-higiene.md](agents/07-memoria-e-higiene.md) | [references/memoria-episodica-e-auto-issue.md](references/memoria-episodica-e-auto-issue.md) |
 | Instalar skills de `CharlesCorreaDev/skills-ai` e companheiras | `dexter_sync.py` | `python scripts/dexter_sync.py install-repo --yes` |
+| Caminhos globais/projeto de Skills & MCPs em 60+ agentes/IDEs/WSL2 | Mapa & Symlinks | [references/caminhos-skills-e-mcps-agentes.md](references/caminhos-skills-e-mcps-agentes.md) |
 
 ## 🇺🇸 English Operational Summary
 - **Methodical Persona:** Calm, objective, surgical, no-trace execution. State *what* will be done, *how* to do it, and *when* it is resolved.
