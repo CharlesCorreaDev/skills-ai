@@ -7,6 +7,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.61.0] - 2026-12-10
+
+### Added
+- **Nova Skill `bitwarden-manager` (`v1.0.0`):**
+  - Suíte completa para Bitwarden Password Manager (`bw` CLI, Vault Management API `bw serve`), Public API (`/public/*` OAuth2) e Secrets Manager (`bws` CLI, `@bitwarden/sdk-napi`, Python SDK, GitHub Actions, GitLab CI/CD), com Servidor MCP TypeScript próprio (Code Mode + Gate Pattern: redação por padrão, confirmação explícita em escrita/exclusão e sanitização ANSI/C1).
+- **Nova Skill `rcs-manager` (`v1.0.0`):**
+  - Suíte completa para RCS Business Messaging (Google RBM API v1, Business Communications Management API, Jibe Cloud/Hub para operadoras, Partner Design Toolkit, custos *Non-Conversational* vs *Conversational 24h*, aparelhos Android/iOS 18+, blueprint de Painel Admin, Servidor MCP TypeScript com 14 ferramentas e exemplos revisados em 9 linguagens: PHP, Python, Go, Rust, Node.js, JS, cURL, C# e Delphi).
+- **Atualização de `sms-legal` (`v1.2.0`):**
+  - Adicionada base completa dos 67 DDDs oficiais da ANATEL (com UF e cidades atendidas), tabela de DDIs internacionais (ITU-T E.164) e validador CLI determinístico (`scripts/validate_phone.mjs`).
+- **Atualização de `skill-builder-plus`, `mcp-builder` e `code-mode-builder`:**
+  - Propagação automática da regra de teto de **35% de CPU & RAM** em toda nova skill, servidor MCP, scaffold e código gerado.
+
 ## [1.60.0] - 2026-12-09
 
 ### Added
@@ -133,6 +145,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Adicionado **Subagente 8 — Especialista em Otimização, Tuning & Escalabilidade** e guia dedicado [`sql-expert/references/otimizacao-e-escalabilidade.md`](sql-expert/references/otimizacao-e-escalabilidade.md) (planos de execução multi-SGBD, `PgBouncer`/`ProxySQL`, particionamento declarativo, *read replicas*, *sharding*, contenção/deadlocks/HOT updates e proteção contra *cache stampede*).
 
 ---
+
+## [1.61.0] - 2026-12-10
+
+### Added
+- **Nova Skill `bitwarden-manager` (`v1.0.0`):**
+  - Suíte completa para Bitwarden Password Manager (`bw` CLI, Vault Management API `bw serve`), Public API (`/public/*` OAuth2) e Secrets Manager (`bws` CLI, `@bitwarden/sdk-napi`, Python SDK, GitHub Actions, GitLab CI/CD), com Servidor MCP TypeScript próprio (Code Mode + Gate Pattern: redação por padrão, confirmação explícita em escrita/exclusão e sanitização ANSI/C1).
+- **Nova Skill `rcs-manager` (`v1.0.0`):**
+  - Suíte completa para RCS Business Messaging (Google RBM API v1, Business Communications Management API, Jibe Cloud/Hub para operadoras, Partner Design Toolkit, custos *Non-Conversational* vs *Conversational 24h*, aparelhos Android/iOS 18+, blueprint de Painel Admin, Servidor MCP TypeScript com 14 ferramentas e exemplos revisados em 9 linguagens: PHP, Python, Go, Rust, Node.js, JS, cURL, C# e Delphi).
+- **Atualização de `sms-legal` (`v1.2.0`):**
+  - Adicionada base completa dos 67 DDDs oficiais da ANATEL (com UF e cidades atendidas), tabela de DDIs internacionais (ITU-T E.164) e validador CLI determinístico (`scripts/validate_phone.mjs`).
+- **Atualização de `skill-builder-plus`, `mcp-builder` e `code-mode-builder`:**
+  - Propagação automática da regra de teto de **35% de CPU & RAM** em toda nova skill, servidor MCP, scaffold e código gerado.
 
 ## [1.60.0] - 2026-12-09
 

@@ -20,3 +20,4 @@ second-brain-plus/.sync_state.json
 second-brain-plus/.agent/
 
 .playwright-mcp/
+.skill-workspace/
