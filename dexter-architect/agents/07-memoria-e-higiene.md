@@ -8,6 +8,7 @@
 2. **Registrar Sucesso ou Erro ao Concluir:**
    - **Sucesso:** `python scripts/dexter_memory.py log-success --task "..." --approach "..." --result "..."`
    - **Erro (com causa-raiz e solução):** `python scripts/dexter_memory.py log-error --task "..." --error "..." --root-cause "..." --fix "..."`
+   - **Documentar no `second-brain-plus`:** Além da memória episódica local, registre a decisão/resultado no cofre `.second-brain/` do projeto atual e sincronize com `python ../second-brain-plus/scripts/auto_sync.py --now` (usando `py -3`, `python3` ou `uv run --no-project` no Windows se `python` apontar para o alias da Microsoft Store).
 3. **Higiene Sem Rastros (No-Trace):** Remova arquivos temporários em scratch/tmp e valide `git status` antes de encerrar.
 4. **Manutenção & Auto-Issue:**
    - Rode `python scripts/skill_maintenance.py check`; se houver atualização em `CharlesCorreaDev/skills-ai`, avise o usuário e só atualize com permissão (`update --yes`).
