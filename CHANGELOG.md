@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.64.0] - 2026-12-10
+
+### Added
+- **Nova Skill `dexter-architect` (`v0.1.0-beta`):**
+  - Orquestrador Mestre de Agentes e Subagentes de IA com personalidade metódica Dexter Morgan (calmo, objetivo, cirúrgico e sem rastros), 7 subagentes especializados em `agents/`, memória episódica atômica (`scripts/dexter_memory.py` + MCP) para sucessos e erros (causa-raiz + solução), instalador global (`scripts/dexter_sync.py`) para `CharlesCorreaDev/skills-ai` e companheiras, auto-update + auto-issue (`scripts/skill_maintenance.py`), Servidor MCP TypeScript (Code Mode) e teto dinâmico de 35% CPU & RAM.
+- **Cross-pollination em `mcp-builder` e `code-mode-builder`:**
+  - Adicionado o Portão #9 integrando o protocolo Dexter (*No-Trace* e registro de erros em memória episódica).
+
 ## [1.63.0] - 2026-12-10
 
 ### Added
@@ -165,6 +173,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Adicionado **Subagente 8 — Especialista em Otimização, Tuning & Escalabilidade** e guia dedicado [`sql-expert/references/otimizacao-e-escalabilidade.md`](sql-expert/references/otimizacao-e-escalabilidade.md) (planos de execução multi-SGBD, `PgBouncer`/`ProxySQL`, particionamento declarativo, *read replicas*, *sharding*, contenção/deadlocks/HOT updates e proteção contra *cache stampede*).
 
 ---
+
+## [1.64.0] - 2026-12-10
+
+### Added
+- **Nova Skill `dexter-architect` (`v0.1.0-beta`):**
+  - Orquestrador Mestre de Agentes e Subagentes de IA com personalidade metódica Dexter Morgan (calmo, objetivo, cirúrgico e sem rastros), 7 subagentes especializados em `agents/`, memória episódica atômica (`scripts/dexter_memory.py` + MCP) para sucessos e erros (causa-raiz + solução), instalador global (`scripts/dexter_sync.py`) para `CharlesCorreaDev/skills-ai` e companheiras, auto-update + auto-issue (`scripts/skill_maintenance.py`), Servidor MCP TypeScript (Code Mode) e teto dinâmico de 35% CPU & RAM.
+- **Cross-pollination em `mcp-builder` e `code-mode-builder`:**
+  - Adicionado o Portão #9 integrando o protocolo Dexter (*No-Trace* e registro de erros em memória episódica).
 
 ## [1.63.0] - 2026-12-10
 
