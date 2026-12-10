@@ -165,8 +165,10 @@ def http(forge, method, path, body=None):
     if not forge.base:
         raise ValueError("URL da instância não configurada (GITEA_URL / FORGEJO_URL).")
     url = forge.base + path
-    if not url.startswith("https://") and not url.startswith("http://localhost"):
-        raise ValueError("Somente HTTPS (ou http://localhost) é permitido.")
+    parsed = urllib.parse.urlparse(url)
+    is_local_http = parsed.scheme == "http" and parsed.hostname in ("localhost", "127.0.0.1")
+    if parsed.scheme != "https" and not is_local_http:
+        raise ValueError("Somente HTTPS (ou http://localhost / 127.0.0.1) é permitido.")
     data = json.dumps(body).encode() if body is not None else None
     h = forge.headers()
     if data:
@@ -216,6 +218,12 @@ def call_tool(forge, short, a):
     if not o or not r:
         raise ValueError("owner e repo são obrigatórios.")
     st = a.get("state", "open")
+    if st not in ("open", "closed", "all"):
+        raise ValueError("state deve ser 'open', 'closed' ou 'all'.")
+    if short == "get_file":
+        raw_path = str(a.get("path", ""))
+        if ".." in raw_path.replace("\\", "/").split("/"):
+            raise ValueError("path inválido: segmentos '..' não são permitidos.")
     if short in ("create_pull_request", "create_release", "create_issue") and a.get("confirm") is not True:
         raise ValueError("Operação de escrita bloqueada: confirm=true é obrigatório após aprovação do usuário.")
     if short == "create_release":
@@ -256,6 +264,8 @@ def serve(forge_name):
             m = json.loads(line)
         except json.JSONDecodeError:
             continue
+        if not isinstance(m, dict):
+            continue
         mid, method, params = m.get("id"), m.get("method"), m.get("params") or {}
         if mid is None:  # notificação
             continue
@@ -272,7 +282,7 @@ def serve(forge_name):
                     raise ValueError(f"Ferramenta desconhecida: {name}")
                 text = call_tool(forge, name[len(prefix):], params.get("arguments") or {})
                 send({"jsonrpc": "2.0", "id": mid, "result": {"content": [{"type": "text", "text": text}]}})
-            except (ValueError, KeyError) as e:
+            except (ValueError, KeyError, TypeError) as e:
                 msg = str(e).replace(forge.token, "***") if forge.token else str(e)
                 send({"jsonrpc": "2.0", "id": mid, "result": {
                     "isError": True, "content": [{"type": "text", "text": msg}]}})

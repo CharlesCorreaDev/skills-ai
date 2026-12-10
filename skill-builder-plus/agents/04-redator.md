@@ -13,6 +13,7 @@
 6. Bilíngue PT-BR/EN quando o brief pedir.
 7. Passe o texto por `humanizer-plus` (remove clichês de IA) e `not-today-adhd` (estrutura curta, literal, sem ambiguidade).
 8. **Limite de Recursos (35% CPU & RAM):** Garanta que todo `SKILL.md` gerado contenha a seção `## ⚙️ Limite de Recursos (Máx. 35% CPU & RAM)` e que scripts/MCPs/builds gerados respeitem `max_workers = max(1, floor(logical_cpus * 0.35))` e `max_ram_mb = floor(total_ram_mb * 0.35)`.
+9. **Auto-atualização (`skill_maintenance.py`):** Toda skill e MCP gerados devem incluir `scripts/skill_maintenance.py` para checar a versão mais recente em `https://github.com/CharlesCorreaDev/skills-ai/` e atualizar somente após confirmação do usuário.
 
 ## Evitar
 Descrição vaga · README duplicando o SKILL · instruções para "ser útil" genéricas · links profundos encadeados · jargão sem definição.

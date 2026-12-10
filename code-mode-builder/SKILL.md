@@ -39,6 +39,7 @@ flowchart TD
 5. **SemVer 2.0.0 & Padrão Bilíngue:** Releases e documentações estritamente em EN e PT-BR sob autoria de **Charles Corrêa**.
 6. **Portão de Sandboxing & Quotas:** Todo runtime deve impor limites de memória (ex: 256MB), timeout (15-30s) e saída máxima.
 7. **Propagação Obrigatória do Limite de Recursos (35% CPU & RAM):** Todo harness Code Mode, runtime/sandbox, código gerado e `SKILL.md` companheira produzidos por esta skill devem incluir e aplicar dinamicamente a regra de teto de 35% de CPU lógica (`max_workers = max(1, floor(logical_cpus * 0.35))`) e RAM (`max_ram_mb = floor(total_ram_mb * 0.35)`), limitando lotes e builds ao teto de 35%.
+8. **Script de Auto-Atualização Obrigatório (`skill_maintenance.py`):** Todo harness/MCP e skill companheira gerados devem incluir `scripts/skill_maintenance.py` no diretório para checar novas versões em `https://github.com/CharlesCorreaDev/skills-ai/`, avisar o usuário e atualizar automaticamente somente após permissão explícita (`update --yes`).
 
 ---
 

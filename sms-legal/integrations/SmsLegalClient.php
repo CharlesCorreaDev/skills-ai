@@ -21,6 +21,9 @@ class SmsLegalClient
     public function __construct(string $token, int $timeout = 30)
     {
         $this->token = trim($token);
+        if ($this->token === '') {
+            throw new \InvalidArgumentException('Token da API SMS Legal é obrigatório.');
+        }
         $this->timeout = $timeout;
     }
 
@@ -198,7 +201,7 @@ class SmsLegalClient
         }
 
         $decoded = json_decode((string)$response, true);
-        if (json_last_error() === JSON_ERROR_NONE) {
+        if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
             return $decoded;
         }
 

@@ -12,6 +12,9 @@ class SmsLegalClient {
     }
     this.token = token.trim();
     this.baseUrl = options.baseUrl || 'https://v1.smsgateway.com.br/api/';
+    if (!this.baseUrl.startsWith('https://')) {
+      throw new Error('baseUrl deve usar HTTPS para proteger o token.');
+    }
     this.timeout = options.timeout || 30000;
   }
 

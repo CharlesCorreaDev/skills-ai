@@ -16,7 +16,9 @@ from pathlib import Path
 
 DEFAULT_IGNORES = [
     '.git', '.svn', '.hg', 'node_modules', 'vendor', '__pycache__',
-    '.venv', 'venv', 'env', '.idea', '.vscode', 'dist', 'build',
+    '.venv', 'venv', 'env', '.env', '.env.*', '.idea', '.vscode', 'dist', 'build',
+    '*.pem', '*.key', '*.p12', '*.pfx', 'id_rsa*', 'id_ed25519*',
+    '.npmrc', '.pypirc', 'credentials.json', '*secret*', '*credential*',
     '*.pyc', '*.class', '*.exe', '*.dll', '*.so', '*.dylib',
     '*.png', '*.jpg', '*.jpeg', '*.gif', '*.ico', '*.pdf', '*.zip',
     '*.tar', '*.gz', '*.7z', '*.sqlite', '*.db', 'package-lock.json',
@@ -97,11 +99,12 @@ def export_codebase_to_llm(root_dir, output_file, max_file_size_kb=500, ignore_p
                 lang = ext
 
             out.write(f"### Arquivo: `{rel_path}` ({size_kb:.1f} KB)\n\n")
-            out.write(f"```{lang}\n")
+            fence = "````" if "```" in content else "```"
+            out.write(f"{fence}{lang}\n")
             out.write(content)
             if not content.endswith('\n'):
                 out.write('\n')
-            out.write("```\n\n---\n\n")
+            out.write(f"{fence}\n\n---\n\n")
 
     print(f"[+] Exportação concluída com sucesso em: {output_file}")
 

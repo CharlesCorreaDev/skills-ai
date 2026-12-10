@@ -32,7 +32,7 @@ def load_env_file():
             line = line.strip()
             if line and not line.startswith("#") and "=" in line:
                 k, v = line.split("=", 1)
-                os.environ.setdefault(k.strip(), v.strip())
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 load_env_file()
 
@@ -74,7 +74,7 @@ def notion_request(endpoint: str, api_key: str, method: str = "GET", data: dict 
     
     req = urllib.request.Request(url, data=body, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(req) as response:
+        with urllib.request.urlopen(req, timeout=15) as response:
             res_body = response.read().decode("utf-8")
             return json.loads(res_body)
     except urllib.error.HTTPError as e:
@@ -558,7 +558,7 @@ def sync_local_vault(vault_dir: Path, api_key: str = None):
         rel_path = f.relative_to(vault_dir)
         synced_count += 1
         print(f"  ✓ {rel_path} (Hash: {checksum})")
-        if api_key and os.environ.get("NOTION_DB_PROJECTS"):
+        if api_key:
             if push_note_to_notion(f, api_key):
                 pushed_count += 1
     

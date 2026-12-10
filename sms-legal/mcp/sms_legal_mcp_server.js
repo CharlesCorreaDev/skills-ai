@@ -369,7 +369,16 @@ rl.on('line', async (line) => {
     return;
   }
 
-  const { id, method, params } = request;
+  if (!request || typeof request !== 'object' || Array.isArray(request)) {
+    process.stdout.write(JSON.stringify({
+      jsonrpc: '2.0',
+      id: null,
+      error: { code: -32600, message: 'Invalid Request' }
+    }) + '\n');
+    return;
+  }
+
+  const { id = null, method, params } = request;
 
   try {
     if (method === 'initialize') {

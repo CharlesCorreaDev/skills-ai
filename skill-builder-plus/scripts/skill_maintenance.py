@@ -99,8 +99,12 @@ def cmd_update(a):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-SECRET = re.compile(r"(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|"
-                    r"(?i:(password|senha|token|api[_-]?key|secret)\s*[:=]\s*\S+)|Bearer\s+[\w.\-]+)")
+SECRET = re.compile(
+    r"(sk-[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|glpat-[A-Za-z0-9_-]{20,}|"
+    r"xox[baprs]-[0-9a-zA-Z-]{10,}|AIza[0-9A-Za-z_-]{35}|AKIA[0-9A-Z]{16}|"
+    r"-----BEGIN\s+[A-Z0-9 ]*PRIVATE KEY-----|https?://[^:\s/@]+:[^@\s]+@|"
+    r"(?i:(password|senha|token|api[_-]?key|secret)\s*[:=]\s*\S+)|Bearer\s+[\w.\-]+)"
+)
 
 
 def sanitize(t):
