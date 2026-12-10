@@ -38,6 +38,7 @@ flowchart TD
 4. **Conectividade Multi-IDE:** Forneça configurações validadas para Claude Desktop, Antigravity e Cursor.
 5. **SemVer 2.0.0 & Padrão Bilíngue:** Nomenclatura e documentação estritamente em EN e PT-BR sob autoria de **Charles Corrêa**.
 6. **Portão SAST & Latência:** Nenhum servidor é entregue sem passar por análise estática e teste de latência.
+7. **Propagação Obrigatória do Limite de Recursos (35% CPU & RAM):** Todo servidor MCP, código gerado, build e `SKILL.md` companheira produzidos por esta skill devem incluir e aplicar dinamicamente a regra de teto de 35% de CPU lógica (`max_workers = max(1, floor(logical_cpus * 0.35))`) e RAM (`max_ram_mb = floor(total_ram_mb * 0.35)`), usando `-j<max_workers>`, `GOMAXPROCS=<max_workers>` e `NODE_OPTIONS=--max-old-space-size=<max_ram_mb>`.
 
 ---
 

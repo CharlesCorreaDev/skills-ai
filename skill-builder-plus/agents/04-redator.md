@@ -12,6 +12,7 @@
 5b. Obrigatórios: `README.md`, `VERSION` (SemVer, começa em `1.0.0`), `CHANGELOG.md` (Keep a Changelog).
 6. Bilíngue PT-BR/EN quando o brief pedir.
 7. Passe o texto por `humanizer-plus` (remove clichês de IA) e `not-today-adhd` (estrutura curta, literal, sem ambiguidade).
+8. **Limite de Recursos (35% CPU & RAM):** Garanta que todo `SKILL.md` gerado contenha a seção `## ⚙️ Limite de Recursos (Máx. 35% CPU & RAM)` e que scripts/MCPs/builds gerados respeitem `max_workers = max(1, floor(logical_cpus * 0.35))` e `max_ram_mb = floor(total_ram_mb * 0.35)`.
 
 ## Evitar
 Descrição vaga · README duplicando o SKILL · instruções para "ser útil" genéricas · links profundos encadeados · jargão sem definição.

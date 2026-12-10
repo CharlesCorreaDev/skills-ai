@@ -21,3 +21,4 @@ nome-da-skill/
 - [ ] Exemplos reais e 3+ prompts de teste.
 - [ ] Sem informação sensível à data sem marcar versão.
 - [ ] Bilíngue se solicitado.
+- [ ] Seção `## ⚙️ Limite de Recursos (Máx. 35% CPU & RAM)` incluída no `SKILL.md` e respeitada em scripts/MCPs.
