@@ -1,0 +1,4 @@
+tool:node
+tool:npm
+# Opcional para fallback SMS:
+# skill:sms-legal
