@@ -48,7 +48,8 @@ class SmsLegalClient:
                 except Exception:
                     return {"raw": raw.strip(), "statusCode": resp.status}
         except Exception as e:
-            return {"error": True, "message": f"Erro de conexão: {str(e)}"}
+            msg = str(e).replace(self.token, "***REDACTED***") if self.token else str(e)
+            return {"error": True, "message": f"Erro de conexão: {msg}"}
 
     def enviar_texto(self, to: str, msg: str) -> Dict[str, Any]:
         return self._request("send-sms-texto.php", {

@@ -115,14 +115,23 @@ def html_to_markdown(raw_html: str) -> str:
 
 
 def is_local_host(url: str) -> bool:
-    """Retorna True para localhost, loopbacks ou domínios .local."""
+    """Retorna True para localhost, loopbacks, IPs privados/link-local ou domínios .local."""
+    import socket
     parsed = urllib.parse.urlparse(url)
     host = (parsed.hostname or "").lower()
     if not host or host in ("localhost", "::1") or host.endswith(".local"):
         return True
     try:
-        return ipaddress.ip_address(host).is_loopback
+        ip_obj = ipaddress.ip_address(host)
+        return ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_reserved or ip_obj.is_multicast
     except ValueError:
+        try:
+            for info in socket.getaddrinfo(host, None):
+                resolved = ipaddress.ip_address(info[4][0])
+                if resolved.is_private or resolved.is_loopback or resolved.is_link_local or resolved.is_reserved or resolved.is_multicast:
+                    return True
+        except OSError:
+            return False
         return False
 
 
@@ -149,6 +158,9 @@ def detect_challenge(
 
 
 def _http_fetch(url: str, timeout: int) -> Tuple[int, Dict[str, str], str]:
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme not in ("http", "https"):
+        raise ValueError(f"Esquema de URL não permitido: {parsed.scheme}")
     req = urllib.request.Request(
         url,
         headers={
@@ -255,7 +267,7 @@ def try_agent_browser(url: str, mode: str, timeout: int) -> Dict[str, Any]:
         return {"engine": "agent_browser", "ok": False, "skipped": True, "reason": "binary_missing"}
 
     open_res = _run_cli_engine("agent_browser", [exe, "open", url], timeout)
-    if open_res.get("blocked"):
+    if open_res.get("blocked") or not open_res.get("ok"):
         return open_res
 
     subcmd = "snapshot" if mode == "inspect" else "get"

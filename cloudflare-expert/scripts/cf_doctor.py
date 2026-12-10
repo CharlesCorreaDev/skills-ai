@@ -30,8 +30,17 @@ def probe_domain(domain: str, timeout: float = 8.0) -> Dict[str, Any]:
         "cf_ray": None,
     }
     try:
+        import ipaddress, re
+        if not re.fullmatch(r"[A-Za-z0-9.-]+", domain) or ".." in domain:
+            info["probe_error"] = "Invalid hostname"
+            return info
         addrs = socket.getaddrinfo(domain, 443, type=socket.SOCK_STREAM)
         info["dns_ips"] = sorted({a[4][0] for a in addrs})
+        for ip_str in info["dns_ips"]:
+            ip_obj = ipaddress.ip_address(ip_str)
+            if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_reserved:
+                info["probe_error"] = "Blocked private or loopback address"
+                return info
         ctx = ssl.create_default_context()
         with socket.create_connection((domain, 443), timeout=timeout) as sock:
             with ctx.wrap_socket(sock, server_hostname=domain) as ssock:

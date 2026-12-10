@@ -115,7 +115,7 @@ def scan_target(target_path: Path):
                         stats["secrets_found"].append({
                             "type": secret_type,
                             "file": str(file.relative_to(target) if target.is_dir() else file.name),
-                            "preview": (m[:4] + "..." + m[-4:]) if len(m) > 8 else "***"
+                            "preview": (m[:2] + "..." + m[-2:]) if len(m) >= 16 else "***"
                         })
         except Exception:
             pass

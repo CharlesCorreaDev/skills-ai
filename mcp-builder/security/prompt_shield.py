@@ -36,7 +36,7 @@ class PromptShield:
     VULN_PATTERNS = [
         (r"(?i)(shell_exec|exec|system|passthru|popen)\s*\(\s*.*\$_(GET|POST|REQUEST)", "Command Injection via unsanitized input"),
         (r"(?i)child_process\.(exec|execSync)\s*\(\s*`[^`]*\$\{", "Unsafe Command Interpolation"),
-        (r"(?i)subprocess\.(Popen|run|call)\s*\(\s*f?['\"].*shell\s*=\s*True", "Insecure shell=True in Subprocess"),
+        (r"(?i)subprocess\.(Popen|run|call)\s*\([^)]*shell\s*=\s*True", "Insecure shell=True in Subprocess"),
         (r"(?i)eval\s*\(", "Insecure eval() detected"),
         (r"(?i)(SELECT|INSERT|UPDATE|DELETE).*\+.*\$_(GET|POST|REQUEST)", "Possible SQL Injection concatenation")
     ]
@@ -46,14 +46,16 @@ class PromptShield:
         """
         Scans input context or user prompt for prompt injection and sensitive secrets.
         """
+        import unicodedata
+        normalized = unicodedata.normalize("NFKC", re.sub(r"[\u200b-\u200f\ufeff]", "", text))
         injections = []
         for pattern in cls.INJECTION_PATTERNS:
-            match = re.search(pattern, text)
+            match = re.search(pattern, normalized)
             if match:
                 injections.append(match.group(0))
 
         secrets_found = []
-        sanitized_text = text
+        sanitized_text = normalized
         for pattern, secret_type in cls.SECRET_PATTERNS:
             matches = list(re.finditer(pattern, sanitized_text))
             for m in matches:

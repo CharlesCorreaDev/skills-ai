@@ -19,11 +19,12 @@ import shutil
 import subprocess
 from pathlib import Path
 
-def run_cmd(command: list[str]) -> tuple[int, str, str]:
+def run_cmd(command: list[str], cwd: Path | None = None) -> tuple[int, str, str]:
     """Execute command safely and return (returncode, stdout, stderr)."""
     try:
         proc = subprocess.run(
             command,
+            cwd=str(cwd) if cwd else None,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
@@ -33,6 +34,10 @@ def run_cmd(command: list[str]) -> tuple[int, str, str]:
         return proc.returncode, proc.stdout.strip(), proc.stderr.strip()
     except Exception as e:
         return 1, "", str(e)
+
+def _redact_url_creds(text: str) -> str:
+    import re
+    return re.sub(r"(https?://)[^@\s/]+@", r"\1***@", text)
 
 class GitRemoteManager:
     def __init__(self, repo_dir: Path | None = None):
@@ -86,7 +91,7 @@ class GitRemoteManager:
 
     def get_git_remotes(self) -> dict[str, str]:
         """Fetch all git remotes."""
-        code, out, _ = run_cmd(["git", "remote", "-v"])
+        code, out, _ = run_cmd(["git", "remote", "-v"], cwd=self.repo_dir)
         if code != 0 or not out:
             return {}
         
@@ -94,7 +99,7 @@ class GitRemoteManager:
         for line in out.splitlines():
             parts = line.split()
             if len(parts) >= 2:
-                name, url = parts[0], parts[1]
+                name, url = parts[0], _redact_url_creds(parts[1])
                 remotes[name] = url
         return remotes
 

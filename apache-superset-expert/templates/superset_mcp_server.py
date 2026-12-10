@@ -6,6 +6,7 @@ Requer: pip install mcp   |  Env: SUPERSET_URL, SUPERSET_USERNAME+SUPERSET_PASSW
 import json
 import os
 import sys
+import urllib.parse
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 from superset_client import SupersetClient  # noqa: E402
@@ -54,7 +55,13 @@ def execute(operation: str, path_params: dict | None = None, body: dict | None =
             rison: str | None = None) -> str:
     """Executa uma operação do catálogo. Escritas exigem confirmação do usuário no agente."""
     m, p, _ = CATALOG[operation]
-    return json.dumps(client().request(m, p.format(**(path_params or {})), body, rison),
+    safe_params = {}
+    for k, v in (path_params or {}).items():
+        sv = str(v)
+        if ".." in sv.replace("\\", "/").split("/"):
+            raise ValueError("path_params inválido: '..' não é permitido.")
+        safe_params[k] = urllib.parse.quote(sv, safe="")
+    return json.dumps(client().request(m, p.format(**safe_params), body, rison),
                       ensure_ascii=False)[:20000]
 
 

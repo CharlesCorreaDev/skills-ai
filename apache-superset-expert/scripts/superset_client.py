@@ -20,13 +20,16 @@ import urllib.request
 class SupersetClient:
     def __init__(self, base_url, username=None, password=None, api_key=None):
         self.base = base_url.rstrip("/")
+        parsed = urllib.parse.urlparse(self.base)
+        if parsed.scheme != "https" and not (parsed.scheme == "http" and parsed.hostname in ("localhost", "127.0.0.1")):
+            raise ValueError("SUPERSET_URL deve usar HTTPS (ou http://localhost).")
         self.jar = http.cookiejar.CookieJar()
         self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar))
         self.token = api_key
         self.csrf = None
         if not self.token:
             if not (username and password):
-                raise SystemExit("Defina SUPERSET_API_KEY ou SUPERSET_USERNAME/SUPERSET_PASSWORD")
+                raise ValueError("Defina SUPERSET_API_KEY ou SUPERSET_USERNAME/SUPERSET_PASSWORD")
             res = self._raw("POST", "/api/v1/security/login",
                             {"username": username, "password": password, "provider": "db", "refresh": True})
             self.token = res["access_token"]

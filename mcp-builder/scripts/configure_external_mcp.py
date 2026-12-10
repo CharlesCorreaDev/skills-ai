@@ -9,19 +9,26 @@ import os
 import json
 from typing import Dict, Any
 
+def _claude_desktop_path() -> str:
+    if sys.platform == "win32":
+        return os.path.expandvars(r"%APPDATA%\Claude\claude_desktop_config.json")
+    if sys.platform == "darwin":
+        return os.path.expanduser("~/Library/Application Support/Claude/claude_desktop_config.json")
+    return os.path.expanduser("~/.config/Claude/claude_desktop_config.json")
+
 SUPPORTED_TARGETS = {
     "antigravity": os.path.expanduser("~/.gemini/antigravity/mcp_config.json"),
-    "claude_desktop": os.path.expandvars(r"%APPDATA%\Claude\claude_desktop_config.json"),
+    "claude_desktop": _claude_desktop_path(),
     "cursor": ".cursor/mcp.json"
 }
 
 def load_or_init_config(path: str) -> dict:
     if os.path.exists(path):
-        try:
-            with open(path, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception:
-            return {"mcpServers": {}}
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            if not isinstance(data, dict):
+                raise ValueError(f"Arquivo de configuração inválido em {path}")
+            return data
     return {"mcpServers": {}}
 
 def add_mcp_server(target: str, server_id: str, command: str, args: list, env: dict = None, custom_path: str = None) -> dict:
@@ -41,9 +48,20 @@ def add_mcp_server(target: str, server_id: str, command: str, args: list, env: d
         "env": env or {}
     }
 
-    os.makedirs(os.path.dirname(os.path.abspath(config_path)), exist_ok=True)
-    with open(config_path, "w", encoding="utf-8") as f:
-        json.dump(config, f, indent=2, ensure_ascii=False)
+    parent_dir = os.path.dirname(os.path.abspath(config_path))
+    os.makedirs(parent_dir, exist_ok=True)
+    import tempfile
+    fd, tmp_path = tempfile.mkstemp(prefix=".mcp-", suffix=".tmp", dir=parent_dir)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(config, f, indent=2, ensure_ascii=False)
+        if os.name != "nt":
+            os.chmod(tmp_path, 0o600)
+        os.replace(tmp_path, config_path)
+    except Exception:
+        if os.path.exists(tmp_path):
+            os.unlink(tmp_path)
+        raise
 
     return {
         "success": True,

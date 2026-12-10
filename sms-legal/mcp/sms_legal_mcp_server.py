@@ -51,9 +51,14 @@ def api_request(endpoint: str, params: dict, method: str = "GET") -> dict:
                 return {"raw": content.strip(), "statusCode": resp.status}
     except urllib.error.HTTPError as e:
         err_body = e.read().decode("utf-8", errors="ignore")
+        if token:
+            err_body = err_body.replace(token, "***REDACTED***")
         return {"error": True, "http_status": e.code, "details": err_body}
     except Exception as e:
-        return {"error": True, "message": f"Erro de conexão: {str(e)}"}
+        msg = str(e)
+        if token:
+            msg = msg.replace(token, "***REDACTED***")
+        return {"error": True, "message": f"Erro de conexão: {msg}"}
 
 TOOLS = [
     {
@@ -206,9 +211,15 @@ def main():
             sys.stdout.flush()
             continue
 
+        if not isinstance(req, dict):
+            resp = {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request"}}
+            sys.stdout.write(json.dumps(resp) + "\n")
+            sys.stdout.flush()
+            continue
+
         req_id = req.get("id")
         method = req.get("method")
-        params = req.get("params", {})
+        params = req.get("params") or {}
 
         try:
             if method == "initialize":
@@ -227,7 +238,7 @@ def main():
                 res = {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS}}
             elif method == "tools/call":
                 t_name = params.get("name")
-                t_args = params.get("arguments", {})
+                t_args = params.get("arguments") or {}
                 res_data = call_tool(t_name, t_args)
                 res = {
                     "jsonrpc": "2.0",
