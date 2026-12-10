@@ -7,6 +7,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.62.0] - 2026-12-10
+
+### Added
+- **Nova Skill `ssh-master` (`v0.1.0-beta`):**
+  - Guia completo de OpenSSH (`ssh`, `sshd`, `ssh-keygen`, `ssh-agent`, `ssh-add`, `ssh-keyscan`, `scp`, `sftp`, `internal-sftp` Chroot), hardening, túneis (`-L/-R/-D`, `ProxyJump`), Cloudflare Zero Trust Tunnel (`cloudflared` + Coolify), 15+ provedores Cloud/VPS/Dedicados (OCI, Hostinger, AWS, GCP, Azure, Alibaba, DigitalOcean, Hetzner, OVHcloud, Linode, Vultr, Contabo, Magalu Cloud, IBM Cloud, Bare Metal IPMI/iDRAC/iLO), desenvolvimento de clientes SSH/SFTP em PHP, Python, Go e Rust, e Servidor MCP TypeScript (Code Mode + Gate Pattern estrito com 13 ferramentas).
+- **Auto-atualização (`skill_maintenance.py`) em todas as skills:**
+  - Propagação obrigatória em `skill-builder-plus`, `mcp-builder` e `code-mode-builder`, e implantação nas 31 skills que ainda não possuíam o script de checagem e atualização automática com confirmação do usuário.
+
+### Security
+- **Auditoria `/code-review` e Blindagem de Scripts/MCPs:**
+  - `rcs-manager` (`v1.0.1` / atualização RBM v1 + `files` + `agentEvents` + `X-Goog-Signature` HMAC-SHA512 + correções nos 9 exemplos de linguagem).
+  - `sms-legal` (`v1.2.1`): redação de token em erros/exceções e validação estrita de JSON-RPC e HTTPS.
+  - `reverse-engineering-pro`, `git-master`, `mcp-builder`, `second-brain-plus`, `web-navigator-pro`, `cloudflare-expert`, `apache-superset-expert` e `skill-builder-plus`: prevenção contra vazamento de `.env`/chaves privadas, SSRF, path traversal, SAST bypass e injeção em configurações MCP.
+
 ## [1.61.0] - 2026-12-10
 
 ### Added
@@ -145,6 +159,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Adicionado **Subagente 8 — Especialista em Otimização, Tuning & Escalabilidade** e guia dedicado [`sql-expert/references/otimizacao-e-escalabilidade.md`](sql-expert/references/otimizacao-e-escalabilidade.md) (planos de execução multi-SGBD, `PgBouncer`/`ProxySQL`, particionamento declarativo, *read replicas*, *sharding*, contenção/deadlocks/HOT updates e proteção contra *cache stampede*).
 
 ---
+
+## [1.62.0] - 2026-12-10
+
+### Added
+- **Nova Skill `ssh-master` (`v0.1.0-beta`):**
+  - Guia completo de OpenSSH (`ssh`, `sshd`, `ssh-keygen`, `ssh-agent`, `ssh-add`, `ssh-keyscan`, `scp`, `sftp`, `internal-sftp` Chroot), hardening, túneis (`-L/-R/-D`, `ProxyJump`), Cloudflare Zero Trust Tunnel (`cloudflared` + Coolify), 15+ provedores Cloud/VPS/Dedicados (OCI, Hostinger, AWS, GCP, Azure, Alibaba, DigitalOcean, Hetzner, OVHcloud, Linode, Vultr, Contabo, Magalu Cloud, IBM Cloud, Bare Metal IPMI/iDRAC/iLO), desenvolvimento de clientes SSH/SFTP em PHP, Python, Go e Rust, e Servidor MCP TypeScript (Code Mode + Gate Pattern estrito com 13 ferramentas).
+- **Auto-atualização (`skill_maintenance.py`) em todas as skills:**
+  - Propagação obrigatória em `skill-builder-plus`, `mcp-builder` e `code-mode-builder`, e implantação nas 31 skills que ainda não possuíam o script de checagem e atualização automática com confirmação do usuário.
+
+### Security
+- **Auditoria `/code-review` e Blindagem de Scripts/MCPs:**
+  - `rcs-manager` (`v1.0.1` / atualização RBM v1 + `files` + `agentEvents` + `X-Goog-Signature` HMAC-SHA512 + correções nos 9 exemplos de linguagem).
+  - `sms-legal` (`v1.2.1`): redação de token em erros/exceções e validação estrita de JSON-RPC e HTTPS.
+  - `reverse-engineering-pro`, `git-master`, `mcp-builder`, `second-brain-plus`, `web-navigator-pro`, `cloudflare-expert`, `apache-superset-expert` e `skill-builder-plus`: prevenção contra vazamento de `.env`/chaves privadas, SSRF, path traversal, SAST bypass e injeção em configurações MCP.
 
 ## [1.61.0] - 2026-12-10
 
