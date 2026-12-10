@@ -1,5 +1,10 @@
 # Changelog - Docs for Skill 🧩
 
+## [0.4.1-beta] - 2026-12-10
+
+### Fixed
+- Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
+
 All notable changes to the `docs-for-skill` skill will be documented in this file.  
 *Todas as alterações notáveis na skill `docs-for-skill` serão documentadas neste arquivo.*
 

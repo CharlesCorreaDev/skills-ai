@@ -27,7 +27,14 @@ import memory_bridge
 import verify_brain
 import git_remote_sync
 
-STATE_FILE = Path(__file__).resolve().parent.parent / ".sync_state.json"
+def get_state_file(vault_dir: Path) -> Path:
+    """
+    EN: Return per-vault sync state path isolated inside .graphify/sync_state.json.
+    PT-BR: Retorna o caminho do estado de sincronização isolado por cofre em .graphify/sync_state.json.
+    """
+    state_dir = vault_dir / ".graphify"
+    state_dir.mkdir(parents=True, exist_ok=True)
+    return state_dir / "sync_state.json"
 
 def get_vault_hashes(vault_dir: Path) -> dict:
     """
@@ -48,16 +55,18 @@ def get_vault_hashes(vault_dir: Path) -> dict:
             pass
     return hashes
 
-def load_previous_state() -> dict:
-    if STATE_FILE.exists():
+def load_previous_state(vault_dir: Path) -> dict:
+    state_file = get_state_file(vault_dir)
+    if state_file.exists():
         try:
-            return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+            return json.loads(state_file.read_text(encoding="utf-8"))
         except Exception:
             pass
     return {}
 
-def save_current_state(state: dict):
-    STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
+def save_current_state(vault_dir: Path, state: dict):
+    state_file = get_state_file(vault_dir)
+    state_file.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
 def execute_full_sync(vault_dir: Path, api_key: str = None, changed_files: list = None):
     """
@@ -106,7 +115,7 @@ def execute_full_sync(vault_dir: Path, api_key: str = None, changed_files: list 
 
     # Save state
     new_hashes = get_vault_hashes(vault_dir)
-    save_current_state(new_hashes)
+    save_current_state(vault_dir, new_hashes)
 
     print("\n" + "=" * 65)
     print("✅ [EN] AUTO-SYNC COMPLETED / [PT-BR] SINCRONIZAÇÃO CONCLUÍDA")
@@ -121,10 +130,10 @@ def watch_vault(vault_dir: Path, poll_interval: float = 3.0, api_key: str = None
     print(f"   [PT-BR] Monitorando '{vault_dir}' para alterações (intervalo: {poll_interval}s)...")
     print("   [Pressione Ctrl+C para encerrar / Press Ctrl+C to stop]\n")
 
-    previous_hashes = load_previous_state()
+    previous_hashes = load_previous_state(vault_dir)
     if not previous_hashes:
         previous_hashes = get_vault_hashes(vault_dir)
-        save_current_state(previous_hashes)
+        save_current_state(vault_dir, previous_hashes)
 
     try:
         while True:

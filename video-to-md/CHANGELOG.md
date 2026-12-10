@@ -1,5 +1,10 @@
 # Changelog - Video to Markdown 🎬
 
+## [0.3.1-beta] - 2026-12-10
+
+### Fixed
+- Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
+
 Todas as alterações notáveis desta skill serão documentadas aqui.  
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) e [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.6.1-beta] - 2026-12-10
+
+### Fixed
+- Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
+
 ## [1.6.0-beta] - 2026-12-09
 ### Added
 - Guia [`references/publicacao-opensource-skills-sh.md`](references/publicacao-opensource-skills-sh.md) baseado no padrão oficial Vercel Agent Skills (`npx skills`, `skills.sh`, `skills-lock.json`, indexação automática e checklist open-source).

@@ -1,5 +1,10 @@
 # Changelog - Website for Markdown 🌐
 
+## [0.4.1-beta] - 2026-12-10
+
+### Fixed
+- Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
+
 All notable changes to the `website-for-markdown` skill will be documented in this file.  
 *Todas as alterações notáveis na skill `website-for-markdown` serão documentadas neste arquivo.*
 

@@ -1,5 +1,10 @@
 # Changelog - Code Mode Builder ⚡💻🧩
 
+## [0.2.1-beta] - 2026-12-10
+
+### Fixed
+- Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
+
 All notable changes to the `code-mode-builder` skill will be documented in this file.  
 *Todas as alterações notáveis na skill `code-mode-builder` serão documentadas neste arquivo.*
 

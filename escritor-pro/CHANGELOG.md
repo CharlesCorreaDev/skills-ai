@@ -1,5 +1,10 @@
 # Changelog - Escritor Pro
 
+## [1.5.2] - 2026-12-10
+
+### Fixed
+- Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
+
 Todas as alterações notáveis desta skill serão documentadas neste arquivo.
 
 ## [1.5.1] - 2026-12-09

@@ -1,5 +1,11 @@
 # Changelog — Second Brain Plus 🧠⚡
 
+## [0.2.1-beta] - 2026-12-10
+
+### Fixed
+- Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
+- `notion_sync.py` & `auto_sync.py`: isolamento de `.env`/`.sync_state` por projeto, deduplicação no Notion e fallback Python no Windows (#7).
+
 Todas as mudanças notáveis nesta skill serão documentadas neste arquivo.
 O formato segue o padrão de [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 

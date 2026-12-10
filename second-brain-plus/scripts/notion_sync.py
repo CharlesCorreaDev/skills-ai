@@ -23,12 +23,28 @@ NOTION_API_BASE = "https://api.notion.com/v1"
 
 def load_env_file():
     """
-    EN: Auto-load .env file if present in workspace root.
-    PT-BR: Carrega automaticamente o arquivo .env se presente na raiz do workspace.
+    EN: Auto-load .env_local or .env from current workspace (or parents) before skill fallback.
+    PT-BR: Carrega automaticamente .env_local ou .env do workspace atual (ou pais) antes do fallback da skill.
     """
-    env_path = Path(__file__).resolve().parent.parent.parent / ".env"
-    if env_path.exists():
-        for line in env_path.read_text(encoding="utf-8").splitlines():
+    cwd = Path.cwd().resolve()
+    search_dirs = [cwd, *list(cwd.parents)[:4]]
+    chosen_env = None
+    for d in search_dirs:
+        for fname in (".env_local", ".env"):
+            candidate = d / fname
+            if candidate.is_file():
+                chosen_env = candidate
+                break
+        if chosen_env:
+            break
+
+    if not chosen_env:
+        fallback = Path(__file__).resolve().parent.parent.parent / ".env"
+        if fallback.is_file():
+            chosen_env = fallback
+
+    if chosen_env:
+        for line in chosen_env.read_text(encoding="utf-8").splitlines():
             line = line.strip()
             if line and not line.startswith("#") and "=" in line:
                 k, v = line.split("=", 1)
@@ -464,6 +480,41 @@ def build_dynamic_properties(db_id: str, note_type: str, title: str, fm: dict, b
 
     return props
 
+_DB_EXISTING_TITLES_CACHE = {}
+
+def _normalize_title_key(title: str) -> str:
+    """Normalize title for case-insensitive deduplication."""
+    return re.sub(r"\s+", " ", (title or "").strip().lower())
+
+def get_existing_titles(db_id: str, api_key: str) -> set[str]:
+    """
+    EN: Fetch and cache normalized page titles from a Notion database to avoid duplicate pages.
+    PT-BR: Busca e armazena em cache títulos normalizados de um banco do Notion para evitar duplicatas.
+    """
+    if db_id in _DB_EXISTING_TITLES_CACHE:
+        return _DB_EXISTING_TITLES_CACHE[db_id]
+    titles: set[str] = set()
+    cursor = None
+    while True:
+        payload = {"page_size": 100}
+        if cursor:
+            payload["start_cursor"] = cursor
+        res = notion_request(f"/databases/{db_id}/query", api_key, method="POST", data=payload)
+        if res.get("error"):
+            break
+        for row in res.get("results", []):
+            for _, prop_val in row.get("properties", {}).items():
+                if prop_val.get("type") == "title":
+                    t = "".join(t_obj.get("plain_text", "") for t_obj in prop_val.get("title", []))
+                    if t:
+                        titles.add(_normalize_title_key(t))
+                    break
+        if not res.get("has_more"):
+            break
+        cursor = res.get("next_cursor")
+    _DB_EXISTING_TITLES_CACHE[db_id] = titles
+    return titles
+
 def push_note_to_notion(file_path: Path, api_key: str) -> bool:
     """
     EN: Push a local markdown note to its corresponding Notion database.
@@ -484,6 +535,8 @@ def push_note_to_notion(file_path: Path, api_key: str) -> bool:
             note_type = "task"
         elif "project" in parent_name or "project" in grandparent_name:
             note_type = "project"
+        elif "area" in parent_name or "area" in grandparent_name:
+            note_type = "area"
         elif "adr" in parent_name or "adr" in grandparent_name:
             note_type = "adr"
         elif "session" in parent_name or "session" in grandparent_name:
@@ -498,8 +551,9 @@ def push_note_to_notion(file_path: Path, api_key: str) -> bool:
     db_map = {
         "project": os.environ.get("NOTION_DB_PROJECTS"),
         "task": os.environ.get("NOTION_DB_TASKS") or os.environ.get("NOTION_DB_PROJECTS"),
+        "area": os.environ.get("NOTION_DB_AREAS"),
         "adr": os.environ.get("NOTION_DB_ADRS") or os.environ.get("NOTION_DB_NOTES"),
-        "session-log": os.environ.get("NOTION_DB_MEMORIES") or os.environ.get("NOTION_DB_NOTES"),
+        "session-log": os.environ.get("NOTION_DB_MEMORIES") or os.environ.get("NOTION_DB_JOURNAL") or os.environ.get("NOTION_DB_NOTES"),
         "note": os.environ.get("NOTION_DB_NOTES"),
         "resource": os.environ.get("NOTION_DB_RESOURCES"),
         "adhd-focus": os.environ.get("NOTION_DB_PROJECTS")
@@ -507,6 +561,12 @@ def push_note_to_notion(file_path: Path, api_key: str) -> bool:
 
     target_db = db_map.get(note_type)
     if not target_db:
+        return False
+
+    existing_titles = get_existing_titles(target_db, api_key)
+    norm_title = _normalize_title_key(str(title))
+    if norm_title in existing_titles:
+        print(f"    ⏭️ [SKIP] Já existe no Notion -> {title}")
         return False
 
     properties = build_dynamic_properties(
@@ -535,6 +595,7 @@ def push_note_to_notion(file_path: Path, api_key: str) -> bool:
         return False
     else:
         page_id = res.get("id")
+        existing_titles.add(norm_title)
         print(f"    ☁️ Sincronizado no Notion -> {title} (Page ID: {page_id})")
         return True
 

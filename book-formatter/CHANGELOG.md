@@ -1,5 +1,10 @@
 # Changelog - Book Formatter / Diagramador de Livros
 
+## [0.9.1-beta] - 2026-12-10
+
+### Fixed
+- Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
+
 All notable changes to the `book-formatter` skill will be documented in this file.  
 *Todas as alterações notáveis na skill `book-formatter` serão documentadas neste arquivo.*
 

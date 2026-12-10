@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.1] - 2026-12-10
+
+### Fixed
+- Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
+
 All notable changes to `rcs-manager` will be documented in this file.
 
 ## [1.0.0] - 2026-12-10

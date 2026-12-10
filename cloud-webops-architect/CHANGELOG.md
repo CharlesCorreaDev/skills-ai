@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.0.6-beta.1] - 2026-12-10
+
+### Fixed
+- Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
+
 Todas as mudanças notáveis da skill `cloud-webops-architect` serão documentadas neste arquivo seguindo o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [Semantic Versioning 2.0.0](https://semver.org/lang/pt-BR/).
 
 ## [0.0.5-beta.1] - 2026-12-09

@@ -1,5 +1,10 @@
 # Changelog - Master of Foundry VTT 🎲⚡
 
+## [0.27.1-beta] - 2026-12-10
+
+### Fixed
+- Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
+
 All notable changes to the `master-of-foundryvtt` skill will be documented in this file.  
 *Todas as alterações notáveis na skill `master-of-foundryvtt` serão documentadas neste arquivo.*
 

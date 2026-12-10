@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.3.2-beta] - 2026-12-10
+
+### Fixed
+- Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
+
 ## [1.3.1-beta] - 2026-12-04
 ### Changed
 - Issues automáticas bloqueiam texto sensível (--user-approved); backup de update na pasta temporária.

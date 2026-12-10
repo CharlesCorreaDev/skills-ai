@@ -1,5 +1,10 @@
 # Changelog - Humanizer Plus 🧠🛡️✨
 
+## [1.3.1] - 2026-12-10
+
+### Fixed
+- Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
+
 All notable changes to the `humanizer-plus` skill will be documented in this file.  
 *Todas as alterações notáveis na skill `humanizer-plus` serão documentadas neste arquivo.*
 

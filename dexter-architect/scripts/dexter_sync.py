@@ -9,6 +9,22 @@ import pathlib
 import shlex
 import shutil
 import subprocess
+# >>> headless-shim (issues #8/#9) >>>
+# Zero Janelas Novas no Windows: todo subprocess nasce sem console visivel (CREATE_NO_WINDOW).
+import sys as _hs_sys
+if _hs_sys.platform == "win32" and not getattr(subprocess, "_headless_patched", False):
+    _HS_POPEN = subprocess.Popen
+
+    class _HeadlessPopen(_HS_POPEN):
+        def __init__(self, *a, **k):
+            fl = k.get("creationflags", 0)
+            if not fl & (0x00000010 | 0x00000008):  # respeita CREATE_NEW_CONSOLE/DETACHED_PROCESS explicitos
+                k["creationflags"] = fl | 0x08000000  # CREATE_NO_WINDOW
+            super().__init__(*a, **k)
+
+    subprocess.Popen = _HeadlessPopen
+    subprocess._headless_patched = True
+# <<< headless-shim <<<
 import sys
 import tempfile
 import urllib.request
@@ -106,9 +122,23 @@ def cmd_install_repo(yes: bool) -> int:
 
 
 def cmd_install_companions(yes: bool, dry_run: bool = False) -> int:
-    max_w = max(1, math.floor((os.cpu_count() or 1) * 0.35))
+    try:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+        from dexter_memory import get_resource_budget
+        budget = get_resource_budget()
+    except Exception:
+        max_w = max(1, math.floor((os.cpu_count() or 1) * 0.35))
+        budget = {
+            "max_workers": max_w,
+            "max_ram_mb": 1024,
+            "env_hints": {
+                "GOMAXPROCS": str(max_w),
+                "NODE_OPTIONS": "--max-old-space-size=1024",
+            },
+        }
+    max_w = budget["max_workers"]
     if dry_run or not yes:
-        print(f"Modo dry-run (max_workers={max_w}): skills companheiras listadas:")
+        print(f"Modo dry-run (max_workers={max_w}, max_ram_mb={budget['max_ram_mb']}): skills companheiras listadas:")
         for c in COMPANION_SKILLS:
             print(f"  npx skills@latest add {c}")
         print("Passe --yes após confirmação do usuário para instalar.")
@@ -116,10 +146,12 @@ def cmd_install_companions(yes: bool, dry_run: bool = False) -> int:
     npx = (shutil.which("npx.cmd") or shutil.which("npx")) if sys.platform == "win32" else shutil.which("npx")
     if not npx:
         sys.exit("npx não encontrado no PATH.")
+    env = os.environ.copy()
+    env.update(budget.get("env_hints", {}))
     failures = []
     for c in COMPANION_SKILLS:
         parts = shlex.split(c)
-        proc = subprocess.run([npx, "skills@latest", "add", *parts, "-y"], check=False)
+        proc = subprocess.run([npx, "skills@latest", "add", *parts, "-y"], env=env, check=False)
         if proc.returncode != 0:
             failures.append({"skill": c, "code": proc.returncode})
     if failures:
