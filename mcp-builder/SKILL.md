@@ -40,6 +40,7 @@ flowchart TD
 6. **Portão SAST & Latência:** Nenhum servidor é entregue sem passar por análise estática e teste de latência.
 7. **Propagação Obrigatória do Limite de Recursos (35% CPU & RAM):** Todo servidor MCP, código gerado, build e `SKILL.md` companheira produzidos por esta skill devem incluir e aplicar dinamicamente a regra de teto de 35% de CPU lógica (`max_workers = max(1, floor(logical_cpus * 0.35))`) e RAM (`max_ram_mb = floor(total_ram_mb * 0.35)`), usando `-j<max_workers>`, `GOMAXPROCS=<max_workers>` e `NODE_OPTIONS=--max-old-space-size=<max_ram_mb>`.
 8. **Script de Auto-Atualização Obrigatório (`skill_maintenance.py`):** Todo MCP e skill companheira gerados devem incluir `scripts/skill_maintenance.py` no diretório para checar novas versões em `https://github.com/CharlesCorreaDev/skills-ai/`, avisar o usuário e atualizar automaticamente somente após permissão explícita (`update --yes`).
+9. **Protocolo Dexter (No-Trace & Memória de Erros):** Não deixe arquivos temporários ou segredos residuais; em falhas recorrentes, registre causa-raiz e correção via `dexter-architect/scripts/dexter_memory.py`.
 
 ---
 
