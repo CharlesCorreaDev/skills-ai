@@ -6,6 +6,7 @@ import argparse
 import datetime
 import pathlib
 import re
+import shutil
 
 GLOBAL_DIRS = {"antigravity": ".gemini/config/skills", "claude": ".claude/skills", "codex": ".codex/skills",
                "cursor": ".cursor/skills", "gemini": ".gemini/skills"}
@@ -83,8 +84,10 @@ def main():
         raise SystemExit(f"já existe: {root}")
     title = a.name.replace("-", " ").title()
     (root / "references").mkdir(parents=True)
-    if not a.no_scripts:
-        (root / "scripts").mkdir()
+    (root / "scripts").mkdir(exist_ok=True)
+    maint_src = pathlib.Path(__file__).resolve().parent / "skill_maintenance.py"
+    if maint_src.is_file():
+        shutil.copy2(maint_src, root / "scripts" / "skill_maintenance.py")
     (root / "SKILL.md").write_text(SKILL.format(name=a.name, title=title), encoding="utf-8")
     (root / "README.md").write_text(README.format(title=title, name=a.name, pdir=TARGET_DIRS[a.target],
                                                          gdir=GLOBAL_DIRS[a.target],
