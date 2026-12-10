@@ -3,7 +3,7 @@ name: sql-expert
 description: >-
   Especialista e arquiteto universal de SQL agnóstico de banco de dados (ANSI SQL, modelagem,
   tuning/escalabilidade, segurança, LGPD/GDPR, prevenção de vazamentos, backups/PITR, events,
-  migrations, triggers e replicação). Cobre Firebird 3.0-5.0, PostgreSQL 15-19, MySQL, MariaDB,
+  migrations, triggers e replicação). Cobre Firebird 1.5-2.5 (legado) e 3.0-5.0, PostgreSQL 15-19, MySQL, MariaDB,
   SQL Server 15-17/Azure SQL, Oracle 19c+, SQLite, DB2, Altibase, Teradata, ClickHouse, BigQuery,
   Spark, Doris, Drill, Calcite, Cassandra (CQL), MongoDB/Redis, AWS Free Tier Databases, BI
   (Superset, Metabase, Power BI, Looker, Grafana, dbt), Flow PHP/DuckDB/Polars e MCPs DB. Use para
@@ -29,7 +29,7 @@ Suíte especialista em **SQL independente de SGBD**, capaz de projetar queries p
 | Subagente Funcional | Responsabilidade |
 | :--- | :--- |
 | **1. Arquiteto de Banco de Dados & ANSI SQL** | Modelagem 3FN/Star Schema, multi-tenancy, `UUIDv7` vs `UUIDv4`, tipos monetários, CTEs, Window Functions e portabilidade ANSI. |
-| **2. Especialista Firebird (3.0–5.0)** | PSQL (`SUSPEND`, `EXECUTE BLOCK`, `IN AUTONOMOUS TRANSACTION`), `INT128`/`DECFLOAT`/`TZ`, `SKIP LOCKED`, índices parciais, `RDB$`/`MON$`. |
+| **2. Especialista Firebird (2.5–5.0)** | PSQL (`SUSPEND`, `EXECUTE BLOCK`, `IN AUTONOMOUS TRANSACTION`), `FIRST`/`SKIP` vs `ROWS`, `GEN_ID`, `INT128`/`DECFLOAT`/`TZ`, `SKIP LOCKED`, `RDB$`/`MON$`. |
 | **3. Especialista PostgreSQL (15–19)** | `MERGE ... RETURNING`, `JSON_TABLE`, AIO (`18`), `uuidv7()`, `REPACK CONCURRENTLY` (`19`), `VACUUM` e `pg_plan_advice`. |
 | **4. Especialista T-SQL, MySQL, MariaDB, Oracle, DB2, SQLite & Altibase** | Paginação, `APPLY`, `VECTOR`/`JSON` (MSSQL 2025), `SYSTEM VERSIONING`, `PL/SQL`, `STRICT` SQLite, Hybrid In-Memory Altibase. |
 | **5. Arquiteto OLAP, BI & Camada Semântica** | ClickHouse, BigQuery (`QUALIFY`), Spark, Doris, Drill, Calcite, Teradata, Star Schema, dbt, Superset, Metabase, Power BI, Looker, Grafana e Data Reports. |
@@ -49,6 +49,7 @@ python scripts/sql_translator.py --from firebird --to postgresql --file query.sq
 ## 📚 Referências Modulares (Carregamento Sob Demanda)
 
 - [Fundamentos ANSI SQL, CTEs & Window Functions](references/ansi-sql-fundamentos.md)
+- [Firebird 2.5 & Legado (1.5–2.5: FIRST/SKIP, GEN_ID, EXECUTE BLOCK, MON$)](references/firebird-25-e-legado.md)
 - [Firebird 3.0, 4.0 e 5.0 (PSQL, Tipos, Concorrência & Migração)](references/firebird-3-4-5-e-migracao.md)
 - [PostgreSQL 15–19, MySQL, MariaDB & SQLite](references/postgres-mysql-mariadb-sqlite.md)
 - [SQL Server 15–17, Azure SQL, Oracle 19c+, IBM DB2 & Altibase](references/mssql-oracle-db2-altibase.md)

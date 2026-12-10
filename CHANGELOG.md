@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.63.0] - 2026-12-10
+
+### Added
+- **Atualização de `sql-expert` (`v0.0.11-beta.1`):**
+  - Adicionado guia legado completo de **Firebird 1.5–2.5** (`sql-expert/references/firebird-25-e-legado.md`) cobrindo `FIRST/SKIP`, `ROWS`, `GEN_ID`, `EXECUTE BLOCK`, `IN AUTONOMOUS TRANSACTION`, `MON$`/`RDB$`, ODS `11.2`, `Dialect 1` vs `Dialect 3` e armadilhas de migração para 3.0–5.0.
+
 ## [1.62.0] - 2026-12-10
 
 ### Added
@@ -159,6 +165,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Adicionado **Subagente 8 — Especialista em Otimização, Tuning & Escalabilidade** e guia dedicado [`sql-expert/references/otimizacao-e-escalabilidade.md`](sql-expert/references/otimizacao-e-escalabilidade.md) (planos de execução multi-SGBD, `PgBouncer`/`ProxySQL`, particionamento declarativo, *read replicas*, *sharding*, contenção/deadlocks/HOT updates e proteção contra *cache stampede*).
 
 ---
+
+## [1.63.0] - 2026-12-10
+
+### Added
+- **Atualização de `sql-expert` (`v0.0.11-beta.1`):**
+  - Adicionado guia legado completo de **Firebird 1.5–2.5** (`sql-expert/references/firebird-25-e-legado.md`) cobrindo `FIRST/SKIP`, `ROWS`, `GEN_ID`, `EXECUTE BLOCK`, `IN AUTONOMOUS TRANSACTION`, `MON$`/`RDB$`, ODS `11.2`, `Dialect 1` vs `Dialect 3` e armadilhas de migração para 3.0–5.0.
 
 ## [1.62.0] - 2026-12-10
 
