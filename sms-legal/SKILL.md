@@ -23,10 +23,11 @@ A skill **SMS Legal** capacita agentes de IA a atuar como **Engenheiro Especiali
 
 Sempre que o usuário solicitar qualquer tarefa envolvendo envio de SMS ou integração com a API SMS Legal, siga estas diretrizes:
 
-### 1. Higienização e Validação do Número Destino
-- Telefone sempre no formato numérico puro: **DDI (55) + DDD + Número** (ex: `5551999999999` ou `5511988887777`).
-- Remova automaticamente espaços, parênteses, pontos e traços (`\D+`).
-- Alerte o usuário caso o DDD ou o DDI estejam ausentes.
+### 1. Higienização e Validação do Número Destino (DDI + DDD)
+- Telefone sempre no formato numérico puro: **DDI + DDD + Número** (ex: `5551999999999` ou `5511988887777`).
+- Remova automaticamente espaços, parênteses, pontos, traços e `+` / `00` inicial (`\D+`).
+- **Validação obrigatória de DDI e DDD:** consulte [Tabela Oficial DDI & DDD (ANATEL / E.164)](references/ddi-ddd-brasil-e-mundo.md) ou execute `node scripts/validate_phone.mjs validate "<numero>"` e `lookup "<cidade/UF>"` para confirmar o DDD da cidade/estado e o 9º dígito antes de disparar.
+- Alerte o usuário caso o DDD seja inexistente na ANATEL, falte o 9º dígito em celular brasileiro (13 dígitos para SMS), ou o DDI esteja ausente.
 
 ### 2. URL Encoding Obrigatório
 - Todos os textos de mensagens (`msg`) devem ser codificados com `urlencode` (PHP), `urllib.parse.quote` (Python), `encodeURIComponent` (Node.js) ou equivalente, para evitar perda de acentos, quebra de linha ou quebra por espaços.
@@ -81,6 +82,8 @@ O servidor MCP nativo está disponível em dois runtimes sem dependências exter
 ## 📚 Documentos e Recursos de Referência
 
 - [Manual do MCP Nativo](mcp/README.md)
+- [Tabela Oficial de DDIs e DDDs do Brasil](references/ddi-ddd-brasil-e-mundo.md)
+- [Validador CLI de Telefone/Cidade (`validate_phone.mjs`)](scripts/validate_phone.mjs)
 - [Cheatsheet de Endpoints e Erros](cheatsheet.md)
 - [Padrões Arquiteturais e Boas Práticas](patterns.md)
 - [Glossário de Termos](glossary.md)

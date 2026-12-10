@@ -1,0 +1,5 @@
+tool:node
+tool:npm
+# Opcionais conforme o modo de uso:
+# tool:bw   (Bitwarden Password Manager CLI - https://bitwarden.com/help/cli/)
+# tool:bws  (Bitwarden Secrets Manager CLI - https://bitwarden.com/help/secrets-manager-cli/)

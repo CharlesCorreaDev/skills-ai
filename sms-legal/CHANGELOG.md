@@ -6,6 +6,15 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ---
 
+## [1.2.0] - 2026-12-10
+
+### Added / Adicionado
+- **Base Completa DDI & DDD (`references/ddi-ddd-brasil-e-mundo.md`):**
+  - Todos os 67 DDDs oficiais da ANATEL (com UF e principais cidades atendidas) e lista de DDDs inexistentes.
+  - Principais DDIs internacionais (ITU-T E.164) e regras de 13 dígitos (celular SMS) vs 12 dígitos (fixo/voz).
+- **Validador CLI (`scripts/validate_phone.mjs`):**
+  - Normalização E.164 e consulta por cidade, UF, DDD, país ou DDI sem dependências externas.
+
 ## [1.1.0] - 2026-11-09
 
 ### Added / Adicionado

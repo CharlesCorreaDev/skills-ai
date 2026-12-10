@@ -38,6 +38,7 @@ flowchart TD
 4. **Higienização Estruturada de Payloads & Textos:** Payloads e saídas retornadas de scripts/ferramentas para o LLM devem expurgar glifos de controle espúrios (`IND`, `BS`, `0x80-0x9F`), desduplicar saídas duplicadas e formatar listas/tabelas estruturadas para evitar que o modelo alucine com dados truncados.
 5. **SemVer 2.0.0 & Padrão Bilíngue:** Releases e documentações estritamente em EN e PT-BR sob autoria de **Charles Corrêa**.
 6. **Portão de Sandboxing & Quotas:** Todo runtime deve impor limites de memória (ex: 256MB), timeout (15-30s) e saída máxima.
+7. **Propagação Obrigatória do Limite de Recursos (35% CPU & RAM):** Todo harness Code Mode, runtime/sandbox, código gerado e `SKILL.md` companheira produzidos por esta skill devem incluir e aplicar dinamicamente a regra de teto de 35% de CPU lógica (`max_workers = max(1, floor(logical_cpus * 0.35))`) e RAM (`max_ram_mb = floor(total_ram_mb * 0.35)`), limitando lotes e builds ao teto de 35%.
 
 ---
 
