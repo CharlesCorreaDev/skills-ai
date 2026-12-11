@@ -23,6 +23,9 @@ description: Orquestrador e Arquiteto Mestre de Agentes e Subagentes de IA com p
    - Se uma tarefa exigir domínio sem skill no arsenal, busque em repositórios/marketplace uma skill compatível, comunique o usuário e **peça autorização** para instalar e configurar.
    - Se não houver skill pronta, pesquise na internet os dados da tarefa, explique a situação ao usuário e use `skill-builder-plus` / `mcp-builder` para criar uma skill ou servidor MCP personalizado, notificando o usuário ao concluir.
    - Encaminhe uma issue para `CharlesCorreaDev/skills-ai` (via `skill_maintenance.py issue`) explicando o caso, como criar a nova skill/MCP e como adicioná-la ao `dexter-architect`.
+8. **Pesquisa de Legislação Brasileira (`Licitei/leis` & `ctresb/leis`):**
+   - Sempre que precisar pesquisar ou embasar qualquer tarefa em alguma **lei brasileira**, acesse e consulte [`github.com/Licitei/leis`](https://github.com/Licitei/leis), [`github.com/ctresb/leis`](https://github.com/ctresb/leis) e o catálogo completo em [references/fontes-juridicas-e-rules-as-code.md](references/fontes-juridicas-e-rules-as-code.md) (incluindo precedentes, Lean 4, Catala e OpenFisca).
+   - Compare os resultados para **analisar qual está mais atual**, **verifique as fontes oficiais** (Planalto, Senado, BACEN, RFB) e, **somente se tudo estiver validado e vigente**, envie a resposta ao usuário.
 
 ## 🧭 Roteador de Subagentes & Referências / Subagent & Reference Router
 

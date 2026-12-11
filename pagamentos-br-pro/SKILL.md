@@ -43,12 +43,14 @@ description: Especialista em ecossistema bancário e meios de pagamento do Brasi
 
 ### Referências Bancárias & Normativas (`references/`)
 - [Auditoria de Repositórios e Fontes Vigentes vs. Descartadas](references/auditoria-repositorios-e-fontes.md)
+- [Legislação Brasileira: CDC, Garantias, E-commerce, Câmbio, Importados e Cripto (`ctresb/leis`)](references/legislacao-consumidor-ecommerce-e-cambio.md)
 - [CNAB 240 (Cobrança e Pagamentos — FEBRABAN v11.0 / v10.11)](references/cnab-240-cobranca-e-pagamentos.md)
 - [CNAB 400 e Matriz de Bancos Brasileiros](references/cnab-400-cobranca-e-bancos.md)
 - [Boletos, Código de Barras (ITF-25), Linha Digitável & CNPJ Alfanumérico](references/boletos-codigo-barras-linha-digitavel.md)
 - [Pix BACEN (API v2.10/v2.11), BR Code (EMV/CRC16) & API DICT](references/pix-bacen-brcode-e-dict.md)
 - [Extratos FEBRABAN e Dicionário Declarativo de Ocorrências/Rejeições](references/conciliacao-extratos-e-dicionario-ocorrencias.md)
 - [Exemplos Poliglotas — CNAB, Boletos, CNPJ Alfa & Pix](references/exemplos-poliglotas.md)
+- [Fatura Híbrida: Boleto (ITF-25) + QR Code Pix no Mesmo Documento (9 Linguagens)](references/fatura-boleto-pix-poliglota.md)
 
 ### Intermediadores, Adquirentes, Gateways, Checkout & Split (`references/`)
 - [Intermediadores, Credenciais, Checkout Transparente & WhiteLabel](references/intermediadores-credenciais-e-modelos.md)

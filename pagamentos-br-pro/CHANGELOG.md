@@ -2,6 +2,10 @@
 
 ## [0.2.1-beta] - 2026-12-10
 
+### Added / Adicionado
+- **Fatura Híbrida Boleto + Pix (`references/fatura-boleto-pix-poliglota.md`):** guia de geração de fatura única com Código de Barras ITF-25 (44) + Linha Digitável (47) + QR Code Pix (Bolepix) em **PHP, Python, Node.js, JavaScript, Go, Rust, C#, VB.NET e Delphi**.
+- **Embasamento Legal (`references/legislacao-consumidor-ecommerce-e-cambio.md`):** cobertura de CDC (Lei nº 8.078/1990 — direito de arrependimento de 7 dias, garantia legal de 30/90 dias, transparência de juros), Lei do E-commerce (Decreto nº 7.962/2013), Arranjos de Pagamento/MED/LGPD (Lei nº 12.865/2013, Res. BCB 1/2020, Lei nº 13.709/2018), Novo Marco Legal do Câmbio/Importados (Lei nº 14.286/2021, PTAX, IOF e Remessa Conforme) e Pagamentos com Bitcoin/Criptoativos (Lei nº 14.478/2022, Decreto nº 11.563/2023 e IN RFB 1.888/2019), com referência ao repositório aberto [`ctresb/leis`](https://github.com/ctresb/leis).
+
 ### Fixed
 - Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
 
