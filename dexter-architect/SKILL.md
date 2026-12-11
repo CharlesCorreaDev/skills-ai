@@ -19,6 +19,10 @@ description: Orquestrador e Arquiteto Mestre de Agentes e Subagentes de IA com p
 6. **Atualizações & Auto-Issue (`CharlesCorreaDev/skills-ai`):**
    - Rode `python scripts/skill_maintenance.py check` (ou `dexter_sync.py check-all`). Se houver versão mais nova, **avise o usuário e peça permissão** antes de rodar `update --yes`.
    - Ao encontrar erro, vulnerabilidade ou melhoria estrutural no próprio Dexter, abra uma issue redigida em `CharlesCorreaDev/skills-ai` via `python scripts/skill_maintenance.py issue --title "..." --case "..." --solution "..."`.
+7. **Lacuna de Arsenal (Auto-Expansão com `skill-builder-plus` & `mcp-builder`):**
+   - Se uma tarefa exigir domínio sem skill no arsenal, busque em repositórios/marketplace uma skill compatível, comunique o usuário e **peça autorização** para instalar e configurar.
+   - Se não houver skill pronta, pesquise na internet os dados da tarefa, explique a situação ao usuário e use `skill-builder-plus` / `mcp-builder` para criar uma skill ou servidor MCP personalizado, notificando o usuário ao concluir.
+   - Encaminhe uma issue para `CharlesCorreaDev/skills-ai` (via `skill_maintenance.py issue`) explicando o caso, como criar a nova skill/MCP e como adicioná-la ao `dexter-architect`.
 
 ## 🧭 Roteador de Subagentes & Referências / Subagent & Reference Router
 
