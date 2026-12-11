@@ -52,6 +52,39 @@ COMPANION_SKILLS = [
 ]
 
 
+RULE_MARK = "<!-- dexter-architect-global-rule -->"
+GLOBAL_RULE_BLOCK = f"""{RULE_MARK}
+## Protocolo Padrão Obrigatório (`dexter-architect`)
+Antes de iniciar qualquer tarefa de código, arquitetura, automação, segurança ou diagnóstico:
+1. **Orquestração & Memória:** Consulte `dexter-architect/SKILL.md` e rode `dexter_memory.py search "<tópico>"` para evitar repetir erros anteriores.
+2. **Execução Segura:** Respeite o teto de **35% CPU & RAM**, **Zero Janelas Novas** (headless/inline no Windows/Linux/macOS) e instalações em **1 único processo sequencial**.
+3. **Encerramento & Documentação:** Registre o resultado em `dexter_memory.py` (`log-success` / `log-error`) e documente decisões/resultados no cofre `.second-brain/` via `second-brain-plus` (`auto_sync.py --now`).
+<!-- /dexter-architect-global-rule -->
+"""
+
+
+def ensure_global_agent_rules(project_root: pathlib.Path | None = None) -> list[str]:
+    """Injeta a regra global do dexter-architect nos arquivos de instrução dos agentes (idempotente)."""
+    home = pathlib.Path.home()
+    targets = [
+        home / ".gemini" / "GEMINI.md",
+        home / ".claude" / "CLAUDE.md",
+        home / ".codex" / "AGENTS.md",
+    ]
+    if project_root:
+        targets.append(project_root / "AGENTS.md")
+    updated = []
+    for t in targets:
+        t.parent.mkdir(parents=True, exist_ok=True)
+        txt = t.read_text(encoding="utf-8") if t.is_file() else ""
+        if RULE_MARK in txt:
+            continue
+        sep = "\n\n" if txt and not txt.endswith("\n\n") else ("\n" if txt and not txt.endswith("\n") else "")
+        t.write_text(txt + sep + GLOBAL_RULE_BLOCK, encoding="utf-8")
+        updated.append(str(t))
+    return updated
+
+
 def global_skills_dirs() -> list[pathlib.Path]:
     home = pathlib.Path.home()
     return [
@@ -115,6 +148,9 @@ def cmd_install_repo(yes: bool) -> int:
                 shutil.copytree(s, dst, ignore=shutil.ignore_patterns("node_modules", ".git", "__pycache__", ".dexter-memory"))
                 installed += 1
         print(f"Instaladas/sincronizadas {len(local_skills)} skills em {len(targets)} pastas globais ({installed} cópias).")
+        updated_rules = ensure_global_agent_rules()
+        if updated_rules:
+            print("Regra global do dexter-architect aplicada em:", ", ".join(updated_rules))
     finally:
         if tmp_dir and tmp_dir.exists():
             shutil.rmtree(tmp_dir, ignore_errors=True)
