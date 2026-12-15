@@ -1,6 +1,6 @@
 ---
 name: reverse-engineering-pro
-description: Suíte de Engenharia Reversa Profissional (REP), Archify e Análise Arquitetural de Repositórios Git/GitLab/GitHub para agentes de IA
+description: Suíte de Engenharia Reversa Profissional (REP), Archify e Análise Arquitetural de Repositórios Git/GitLab/GitHub para agentes de IA. Use when reverse-engineering repositories, mapping architecture, or auditing legacy codebases.
 ---
 
 # Reverse Engineering Pro 🛠️⚡
