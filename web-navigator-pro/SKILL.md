@@ -1,14 +1,6 @@
 ---
 name: web-navigator-pro
-description: >-
-  Orquestrador resiliente de navegação web, preenchimento de formulários, raspagem de dados
-  (scraping/crawling), sessões autenticadas e automação de browser em cascata de fallback
-  multi-camada (Beta v0.1.0-beta). Inclui instalador automático multiplataforma (Windows,
-  macOS e Linux) para programas/CLIs, skills e MCPs, entrevista prévia obrigatória
-  (aihero.dev/skills-grill-me), leitura leve (fetch-markdown, Jina, Firecrawl, Crawl4AI),
-  CLIs compactas (agent-browser, playwright-cli, dev-browser), servidores MCP (@playwright/mcp,
-  chrome-devtools-mcp, Stagehand, BrowserMCP) e motores Docker/autônomos, com checkpoint
-  Human-in-the-Loop em UI visível diante de CAPTCHA, WAF ou 2FA.
+description: Orquestrador resiliente de navegação web, preenchimento de formulários, raspagem de dados (scraping/crawling), sessões autenticadas e automação de browser em cascata de fallback multi-camada (Beta v0.1.0-beta). Inclui instalador automático multiplataforma (Windows, macOS e Linux) para programas/CLIs, skills e MCPs, entrevista prévia obrigatória (mattpocock/skills --skill=grill-me), leitura leve (fetch-markdown, Jina, Firecrawl, Crawl4AI), CLIs compactas (agent-browser, playwright-cli, dev-browser), servidores MCP (@playwright/mcp, chrome-devtools-mcp, Stagehand, BrowserMCP) e motores Docker/autônomos, com checkpoint Human-in-the-Loop em UI visível diante de CAPTCHA, WAF ou 2FA. Use when navigating, scraping, form-filling, or E2E testing live web pages with Playwright/MCP.
 version: 0.1.0-beta
 author: Charles Corrêa
 license: MIT
@@ -29,11 +21,12 @@ Ao instalar `web-navigator-pro`, execute o instalador correspondente ao seu SO (
 
 ## 🚦 5 Portões Obrigatórios (Gates Invioláveis)
 
-1. **Gate 1 — Entrevista `grill-me` prévia ([`aihero.dev/skills-grill-me`](https://www.aihero.dev/skills-grill-me)):** Antes de navegar, raspar ou preencher formulários em um alvo novo, execute a entrevista rápida de 5 vetores ([`references/protocolo-grill-me.md`](references/protocolo-grill-me.md)).
+1. **Gate 1 — Entrevista `grill-me` prévia ([`mattpocock/skills --skill=grill-me`](https://www.mattpocock/skills --skill=grill-me)):** Antes de navegar, raspar ou preencher formulários em um alvo novo, execute a entrevista rápida de 5 vetores ([`references/protocolo-grill-me.md`](references/protocolo-grill-me.md)).
 2. **Gate 2 — Cascata de Menor Custo:** Comece pela Camada 1 (HTTP/Markdown) antes de escalar para Camada 2 (CLI compacta `@e1`), Camada 3 (MCP/sessão real) ou Camada 4 (Docker/autônomo). Audite com `python scripts/check_engines.py`.
 3. **Gate 3 — Checkpoint Human-in-the-Loop em CAPTCHA / WAF / 2FA (`BLOCKED_HUMAN_REQUIRED`, exit `42`):** NUNCA tente resolver, clicar, aguardar ou fazer bypass automático de reCAPTCHA, hCaptcha, Cloudflare Turnstile, desafios WAF (`403/429/503`) ou 2FA. Ao detectar a barreira, pause a automação imediatamente (`exit 42`) em **checkpoint** sem tentar contornar, deixe o usuário resolver na UI visível (`chrome-devtools-mcp :9222`, `BrowserMCP` ou `playwright-cli` visível) e **retome do mesmo ponto** após confirmação.
 4. **Gate 4 — Confirmação Prévia de Mutações:** Antes de submeter formulários críticos, pagamentos, exclusões ou ações irreversíveis, pause e peça confirmação explícita com resumo dos campos.
 5. **Gate 5 — Fato Observado Apenas:** Todo dado extraído ou estado de UI reportado deve vir diretamente do DOM/Markdown/snapshot capturado.
+6. **QA Playwright (`webapp-testing`):** Para regressão visual, emulação mobile (*device presets*) e mocking de APIs (`page.route`), aplique os padrões de `webapp-testing`.
 
 ## 🪜 Arquitetura em Cascata (4 Camadas)
 
@@ -48,7 +41,7 @@ Ao instalar `web-navigator-pro`, execute o instalador correspondente ao seu SO (
 
 | Subagente Funcional | Responsabilidade |
 | :--- | :--- |
-| **1. Entrevistador Grill-Me** | Conduz `aihero.dev/skills-grill-me` antes da tarefa. |
+| **1. Entrevistador Grill-Me** | Conduz `mattpocock/skills --skill=grill-me` antes da tarefa. |
 | **2. Instalador Multiplataforma** | Provisiona programas, skills e MCPs (`scripts/install.py`) em Windows/macOS/Linux. |
 | **3. Orquestrador de Cascata** | Executa `check_engines.py` e coordena `cascade_runner.py` entre camadas. |
 | **4. Especialista de Leitura Leve** | Opera `fetch-markdown`, `r.jina.ai`, `Firecrawl` e `Crawl4AI`. |
