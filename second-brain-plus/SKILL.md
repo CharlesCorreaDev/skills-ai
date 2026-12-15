@@ -1,6 +1,6 @@
 ---
 name: second-brain-plus
-description: Persistent memory, context management, and second brain orchestration suite for AI agents via Notion API, GitHub CLI (gh), GitLab CLI (glab), and local structured files. Orquestra 7 subagentes cobrindo Contexto/Memoria, Specs/PRs/SSD/Handoff, Ingestao P.A.R.A. 2.0, ADRs Imutaveis, Integracao Notion API, Versionamento Git gh/glab e Ergonomia Cognitiva TDAH. Sincroniza automaticamente conhecimentos do projeto, logs episodicos e decisoes de arquitetura para eliminar amnesia e alucinacoes.
+description: Persistent memory, context management, and second brain orchestration suite for AI agents via Notion API, GitHub CLI (gh), GitLab CLI (glab), and local structured files. Orquestra 7 subagentes cobrindo Contexto/Memoria, Specs/PRs/SSD/Handoff, Ingestao P.A.R.A. 2.0, ADRs Imutaveis, Integracao Notion API, Versionamento Git gh/glab e Ergonomia Cognitiva TDAH. Sincroniza automaticamente conhecimentos do projeto, logs episodicos e decisoes de arquitetura para eliminar amnesia e alucinacoes. Use when persisting ADRs, specs, PRs, handoffs, or Obsidian/Notion knowledge in .second-brain/.
 ---
 
 # Second Brain Plus 🧠⚡💾
@@ -12,7 +12,7 @@ description: Persistent memory, context management, and second brain orchestrati
 
 Para erradicar a amnésia e registrar 100% das decisões, especificações, PRs e handoffs do projeto em memória persistente:
 
-`mermaid
+```mermaid
 flowchart TD
     User([Usuário / Desenvolvedor / User]) --> Showrunner[1. Orquestrador de Contexto & Memória]
     Showrunner --> SpecHandoff[2. Specs, PRs, SSD & Handoff]
@@ -22,7 +22,7 @@ flowchart TD
     SpecHandoff & AdrArchitect --> GitSync[6. Versionamento Git gh/glab]
     NotionBridge & GitSync --> NeuroSync[7. Auditor de Saúde & Ergonomia TDAH]
     NeuroSync --> OutputFinal([Memória Sincronizada, Consistente & Blindada])
-`
+```
 
 ---
 
@@ -50,11 +50,12 @@ flowchart TD
 3. **5 Camadas de Memória:** Respeite a hierarquia: Memória de Trabalho (RAM/Caveman), Episódica (claude-mem), Semântica (graphify), Procedural (Skills) e Decisória (ADRs/Specs).
 4. **SemVer 2.0.0 (PT-BR) & Padrão Bilíngue:** Releases e documentações estritamente em EN e PT-BR.
 5. **Grill-then-Persist:** Alinhe decisões complexas com o usuário antes de gravá-las como ADR/Spec definitiva.
+6. **Obsidian Flavored Markdown (`obsidian-markdown`):** Ao escrever notas em `.second-brain/`, suporte `[[wikilinks|Alias]]` (escapando `\|` em tabelas), `![[embeds]]`, `^block-id` e callouts `> [!type]` respeitando `.obsidian/app.json`.
 
 ---
 
 ## 🔗 Protocolo de Skills Companheiras (SDD, Handoff, TDD & Rigor)
-`ash
+```bash
 # Stack Supremo de Economia de Tokens & Otimizacao
 npx skills@latest add headroomlabs-ai/headroom
 npx skills@latest add rtk-ai/rtk
@@ -67,7 +68,8 @@ npx skills@latest add addyosmani/agent-skills --skill=spec-driven-development
 npx skills@latest add mattpocock/skills --skill=grill-me
 npx skills@latest add mattpocock/skills --skill=handoff
 npx skills@latest add mattpocock/skills --skill=tdd
-npx skills@latest add aihero-dev/skills-code-review
+npx skills@latest add mattpocock/skills --skill=code-review
+npx skills@latest add awesome-skills/code-review-skill
 npx skills@latest add multica-ai/andrej-karpathy-skills
 npx skills@latest add cloudflare/security-audit-skill
 npx skills@latest add NVIDIA/auto-ontology
