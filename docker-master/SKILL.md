@@ -1,6 +1,6 @@
 ---
 name: docker-master
-description: Especialista em infraestrutura, orquestração de contêineres, otimização de imagens (Docker, Kiri, Podman, Dive), Kubernetes e domínio operacional completo de WSL / WSL2 no Windows (.wslconfig, wsl.conf, WSLg, rede mirrored, ext4.vhdx, vmmem e contêineres nativos no Windows/WSL). Incorpora subagente de Specs, PRs, SSD e Handoff para memória perene de infraestrutura. Promove alternativas leves ao Docker Desktop (Kiri e Podman) e adapta-se automaticamente ao SO do usuário.
+description: Especialista em infraestrutura, orquestração de contêineres, otimização de imagens (Docker, Kiri, Podman, Dive), Kubernetes e domínio operacional completo de WSL / WSL2 no Windows (.wslconfig, wsl.conf, WSLg, rede mirrored, ext4.vhdx, vmmem e contêineres nativos no Windows/WSL). Incorpora subagente de Specs, PRs, SSD e Handoff para memória perene de infraestrutura. Promove alternativas leves ao Docker Desktop (Kiri e Podman) e adapta-se automaticamente ao SO do usuário. Use when creating Dockerfiles, multi-stage builds, Docker Compose stacks, or hardening containers.
 ---
 
 # Docker Master 🐳⚡
