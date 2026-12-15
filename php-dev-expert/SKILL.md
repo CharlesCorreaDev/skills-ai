@@ -1,6 +1,6 @@
 ---
 name: php-dev-expert
-description: Especialista no ecossistema PHP abrangendo das versões 7.4 ao 8.5. Orquestra 11 subagentes especializados cobrindo Specs, PRs, SSD & Handoff Clean Arch, Frameworks (Laravel/Symfony/Flight/Spiral), Alta Performance (FrankenPHP/RoadRunner/Swoole), Modernização Legada, Mitigação de CVEs/PHP2Shell, QA com Pest/PHPUnit, Auditoria SAST PHPStan L9, Banco de Dados, SemVer e Documentação Técnica Bilíngue (EN/PT-BR).
+description: Especialista no ecossistema PHP abrangendo das versões 7.4 ao 8.5. Orquestra 11 subagentes especializados cobrindo Specs, PRs, SSD & Handoff Clean Arch, Frameworks (Laravel/Symfony/Flight/Spiral), Alta Performance (FrankenPHP/RoadRunner/Swoole), Modernização Legada, Mitigação de CVEs/PHP2Shell, QA com Pest/PHPUnit, Auditoria SAST PHPStan L9, Banco de Dados, SemVer e Documentação Técnica Bilíngue (EN/PT-BR). Use when writing, refactoring, or auditing modern PHP 8.4+ applications, APIs, or Composer packages.
 ---
 
 # PHP Dev Expert 🐘⚡
@@ -12,7 +12,7 @@ description: Especialista no ecossistema PHP abrangendo das versões 7.4 ao 8.5.
 
 Para erradicar código depreciado, vulnerabilidades críticas e inconsistências arquiteturais:
 
-`mermaid
+```mermaid
 flowchart TD
     User([Usuário / Desenvolvedor]) --> Showrunner[1. Tech Lead & Orquestrador PHP]
     Showrunner --> SpecArchitect[2. Specs, PRs, SSD & Handoff Clean Arch/DDD]
@@ -27,7 +27,7 @@ flowchart TD
     VersionRelease --> TechnicalWriter[11. Documentador Bilíngue EN/PT-BR]
     TechnicalWriter --> SpecArchitect
     SpecArchitect --> OutputFinal([Código PHP Moderno, Blindado e Testado])
-`
+```
 
 ---
 
@@ -42,7 +42,7 @@ flowchart TD
 ---
 
 ## 🔗 Protocolo de Skills Companheiras (SDD, Handoff, TDD & Rigor)
-`ash
+```bash
 # Stack Supremo de Economia de Tokens & Otimizacao
 npx skills@latest add headroomlabs-ai/headroom
 npx skills@latest add rtk-ai/rtk
@@ -55,7 +55,8 @@ npx skills@latest add addyosmani/agent-skills --skill=spec-driven-development
 npx skills@latest add mattpocock/skills --skill=grill-me
 npx skills@latest add mattpocock/skills --skill=handoff
 npx skills@latest add mattpocock/skills --skill=tdd
-npx skills@latest add aihero-dev/skills-code-review
+npx skills@latest add mattpocock/skills --skill=code-review
+npx skills@latest add awesome-skills/code-review-skill
 npx skills@latest add multica-ai/andrej-karpathy-skills
 npx skills@latest add cloudflare/security-audit-skill
 npx skills@latest add NVIDIA/auto-ontology
