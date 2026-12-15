@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.1.0",
-  "norma_base": "FEBRABAN CNAB 240 v11.0 (2026-09-11) / v10.11 (2023-08-21)",
+  "schema_version": "1.2.0",
+  "norma_base": "FEBRABAN CNAB 240 v11.0 (2026-09-11) / BACEN Pix v2.11 / Open Finance Brasil (Pagamentos v5.0.0, Automaticos v2.2.1, JSR v2.3.0, Webhook v1.3.0, Portabilidade v1.0.0)",
   "eventos_canonicos": {
     "TITULO_REGISTRADO": {
       "impacto_status_titulo": "REGISTRADO",
@@ -255,5 +255,75 @@
     {"provedor": "kiwify", "evento_provedor": "order_paid", "evento_canonico": "PAGAMENTO_CONFIRMADO"},
     {"provedor": "cielo", "evento_provedor": "PaymentStatus:2", "evento_canonico": "PAGAMENTO_CONFIRMADO"},
     {"provedor": "pagbank", "evento_provedor": "CHARGE:PAID", "evento_canonico": "PAGAMENTO_CONFIRMADO"}
+  ],
+  "eventos_canonicos_open_finance": {
+    "OFB_CONSENTIMENTO_AUTORIZADO": {
+      "impacto_status_recurso": "AUTORIZADO",
+      "gera_movimento_financeiro": false,
+      "descricao": "Consentimento de dados, pagamento, Pix Automatico ou vinculo JSR aprovado pelo cliente."
+    },
+    "OFB_CONSENTIMENTO_CONSUMIDO": {
+      "impacto_status_recurso": "CONSUMIDO",
+      "gera_movimento_financeiro": false,
+      "descricao": "Consentimento de pagamento consumido (vedado emitir refresh_token neste estado; consultas usam client_credentials)."
+    },
+    "OFB_CONSENTIMENTO_ENCERRADO": {
+      "impacto_status_recurso": "ENCERRADO",
+      "gera_movimento_financeiro": false,
+      "descricao": "Consentimento ou vinculo JSR rejeitado ou revogado (se primario na Jornada Otimizada, revoga em cascata o secundario de dados)."
+    },
+    "OFB_PIX_AGENDADO": {
+      "impacto_status_recurso": "AGENDADO",
+      "gera_movimento_financeiro": false,
+      "descricao": "Pagamento Pix unico, recorrente ou Pix Automatico agendado na Detentora (SCHD)."
+    },
+    "OFB_PIX_PENDENTE": {
+      "impacto_status_recurso": "EM_PROCESSAMENTO",
+      "gera_movimento_financeiro": false,
+      "descricao": "Iniciacao Pix recebida ou em validacao na Detentora (RCVD, ACCP, ACPDC, PDNG)."
+    },
+    "OFB_PIX_LIQUIDADO": {
+      "impacto_status_recurso": "LIQUIDADO",
+      "gera_movimento_financeiro": true,
+      "descricao": "Pagamento Pix via ITP/JSR/Pix Automatico liquidado com sucesso (ACSC)."
+    },
+    "OFB_PIX_FALHOU_OU_CANCELADO": {
+      "impacto_status_recurso": "NAO_LIQUIDADO",
+      "gera_movimento_financeiro": false,
+      "descricao": "Pagamento Pix rejeitado (RJCT) ou cancelado (CANC). No Pix Automatico OFB, saldo insuficiente nao cancela o consentimento recorrente."
+    },
+    "OFB_PORTABILIDADE_AGUARDANDO_TED": {
+      "impacto_status_recurso": "AGUARDANDO_LIQUIDACAO",
+      "gera_movimento_financeiro": false,
+      "descricao": "Janela de retencao superada sem contraproposta aceita (ACCEPTED_SETTLEMENT_IN_PROGRESS); Proponente deve consultar /account-data e liquidar via TED."
+    },
+    "OFB_PORTABILIDADE_CONCLUIDA": {
+      "impacto_status_recurso": "PORTABILIDADE_EFETIVADA",
+      "gera_movimento_financeiro": true,
+      "descricao": "Liquidacao do contrato notificada via POST /portabilities/{id}/payment (SLA de ate 2 dias uteis)."
+    },
+    "OFB_PORTABILIDADE_ENCERRADA": {
+      "impacto_status_recurso": "ENCERRADO",
+      "gera_movimento_financeiro": false,
+      "descricao": "Pedido de portabilidade cancelado pelo cliente/falta de liquidacao (CANCELLED) ou recusado (REJECTED)."
+    }
+  },
+  "mapa_status_open_finance": [
+    {"dominio": "consents", "status_ofb": "AUTHORISED", "evento_canonico": "OFB_CONSENTIMENTO_AUTORIZADO"},
+    {"dominio": "consents", "status_ofb": "CONSUMED", "evento_canonico": "OFB_CONSENTIMENTO_CONSUMIDO"},
+    {"dominio": "consents", "status_ofb": "REJECTED", "evento_canonico": "OFB_CONSENTIMENTO_ENCERRADO"},
+    {"dominio": "enrollments_jsr", "status_ofb": "REVOKED", "evento_canonico": "OFB_CONSENTIMENTO_ENCERRADO"},
+    {"dominio": "pix_payments", "status_ofb": "RCVD", "evento_canonico": "OFB_PIX_PENDENTE"},
+    {"dominio": "pix_payments", "status_ofb": "ACCP", "evento_canonico": "OFB_PIX_PENDENTE"},
+    {"dominio": "pix_payments", "status_ofb": "ACPDC", "evento_canonico": "OFB_PIX_PENDENTE"},
+    {"dominio": "pix_payments", "status_ofb": "PDNG", "evento_canonico": "OFB_PIX_PENDENTE"},
+    {"dominio": "pix_payments", "status_ofb": "SCHD", "evento_canonico": "OFB_PIX_AGENDADO"},
+    {"dominio": "pix_payments", "status_ofb": "ACSC", "evento_canonico": "OFB_PIX_LIQUIDADO"},
+    {"dominio": "pix_payments", "status_ofb": "RJCT", "evento_canonico": "OFB_PIX_FALHOU_OU_CANCELADO"},
+    {"dominio": "pix_payments", "status_ofb": "CANC", "evento_canonico": "OFB_PIX_FALHOU_OU_CANCELADO"},
+    {"dominio": "credit_portability", "status_ofb": "ACCEPTED_SETTLEMENT_IN_PROGRESS", "evento_canonico": "OFB_PORTABILIDADE_AGUARDANDO_TED"},
+    {"dominio": "credit_portability", "status_ofb": "COMPLETED", "evento_canonico": "OFB_PORTABILIDADE_CONCLUIDA"},
+    {"dominio": "credit_portability", "status_ofb": "CANCELLED", "evento_canonico": "OFB_PORTABILIDADE_ENCERRADA"},
+    {"dominio": "credit_portability", "status_ofb": "REJECTED", "evento_canonico": "OFB_PORTABILIDADE_ENCERRADA"}
   ]
 }
