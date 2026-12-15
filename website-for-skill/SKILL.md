@@ -1,6 +1,6 @@
 ---
 name: website-for-skill
-description: End-to-end orchestration pipeline that crawls live websites, API documentation, and technical portals and compiles them into structured, token-efficient AI skills (SKILL.md, chapters/_INDEX.md, cheatsheet, glossary, patterns) with preserved internal links.
+description: End-to-end orchestration pipeline that crawls live websites, API documentation, and technical portals and compiles them into structured, token-efficient AI skills (SKILL.md, chapters/_INDEX.md, cheatsheet, glossary, patterns) with preserved internal links. Use when converting live websites or docs portals into structured Agent Skills.
 ---
 
 # Website for Skill 🌐➡️🧠
@@ -12,7 +12,7 @@ description: End-to-end orchestration pipeline that crawls live websites, API do
 
 Para erradicar ruído web, links quebrados e desorganização de capítulos, a suíte atua de forma orquestrada:
 
-`mermaid
+```mermaid
 flowchart TD
     User([Usuário / Desenvolvedor]) --> Showrunner[1. Orquestrador de Crawling & Compilação]
     Showrunner --> CrawlerEngineer[2. Engenheiro de Rastreamento HTTP/Playwright/Firecrawl]
@@ -21,7 +21,7 @@ flowchart TD
     LinkRewriter --> SkillSynthesizer[5. Compilador de Skill SKILL.md/Cheatsheet/Glossary]
     SkillSynthesizer --> QualityAuditor[6. Auditor de Integridade & Token Efficiency]
     QualityAuditor --> OutputFinal([Skill Estruturada, Enxuta e Pronta para Uso])
-`
+```
 
 ---
 
@@ -35,7 +35,7 @@ flowchart TD
 ---
 
 ## 🔗 Protocolo de Skills Companheiras (SDD, Handoff, TDD & Rigor)
-`ash
+```bash
 # Stack Supremo de Economia de Tokens & Otimizacao
 npx skills@latest add headroomlabs-ai/headroom
 npx skills@latest add rtk-ai/rtk
@@ -48,7 +48,8 @@ npx skills@latest add addyosmani/agent-skills --skill=spec-driven-development
 npx skills@latest add mattpocock/skills --skill=grill-me
 npx skills@latest add mattpocock/skills --skill=handoff
 npx skills@latest add mattpocock/skills --skill=tdd
-npx skills@latest add aihero-dev/skills-code-review
+npx skills@latest add mattpocock/skills --skill=code-review
+npx skills@latest add awesome-skills/code-review-skill
 npx skills@latest add multica-ai/andrej-karpathy-skills
 npx skills@latest add cloudflare/security-audit-skill
 npx skills@latest add NVIDIA/auto-ontology
