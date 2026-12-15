@@ -1,13 +1,6 @@
 ---
 name: sql-expert
-description: >-
-  Especialista e arquiteto universal de SQL agnóstico de banco de dados (ANSI SQL, modelagem,
-  tuning/escalabilidade, segurança, LGPD/GDPR, prevenção de vazamentos, backups/PITR, events,
-  migrations, triggers e replicação). Cobre Firebird 1.5-2.5 (legado) e 3.0-5.0, PostgreSQL 15-19, MySQL, MariaDB,
-  SQL Server 15-17/Azure SQL, Oracle 19c+, SQLite, DB2, Altibase, Teradata, ClickHouse, BigQuery,
-  Spark, Doris, Drill, Calcite, Cassandra (CQL), MongoDB/Redis, AWS Free Tier Databases, BI
-  (Superset, Metabase, Power BI, Looker, Grafana, dbt), Flow PHP/DuckDB/Polars e MCPs DB. Use para
-  projetar, auditar, proteger, otimizar ou migrar SQL.
+description: Especialista e arquiteto universal de SQL agnóstico de banco de dados (ANSI SQL, modelagem, tuning/escalabilidade, segurança, LGPD/GDPR, prevenção de vazamentos, backups/PITR, events, migrations, triggers e replicação). Cobre Firebird 1.5-2.5 (legado) e 3.0-5.0, PostgreSQL 15-19, MySQL, MariaDB, SQL Server 15-17/Azure SQL, Oracle 19c+, SQLite, DB2, Altibase, Teradata, ClickHouse, BigQuery, Spark, Doris, Drill, Calcite, Cassandra (CQL), MongoDB/Redis, AWS Free Tier Databases, BI (Superset, Metabase, Power BI, Looker, Grafana, dbt), Flow PHP/DuckDB/Polars e MCPs DB. Use para projetar, auditar, proteger, otimizar ou migrar SQL.
 ---
 
 # 🗄️ SQL Expert (`v0.0.10-beta.1`)
