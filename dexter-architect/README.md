@@ -1,6 +1,6 @@
 # Dexter Architect 🩸🧠⚙️
 
-> *by Charles Corrêa* · **v0.1.0-beta** · [English Version](README.en.md)
+> *by Charles Corrêa* · **v0.2.0-beta** · [English Version](README.en.md)
 
 ## O que é / What is it
 Orquestrador e Arquiteto Mestre de Agentes e Subagentes de IA com personalidade metódica estilo **Dexter Morgan** (calmo, objetivo, inteligente, cirúrgico e sem rastros). Integra todas as skills de `https://github.com/CharlesCorreaDev/skills-ai/` e mais de 120 repositórios de referência em engenharia, segurança, design, IaC, memória e economia de tokens.
@@ -9,8 +9,8 @@ Orquestrador e Arquiteto Mestre de Agentes e Subagentes de IA com personalidade 
 - `SKILL.md` — Código de conduta de Dexter, método em 3 tempos (*O Quê / Como / Resolução*), roteador de subagentes e teto de 35% CPU/RAM.
 - `agents/` — 7 subagentes especializados (`01-arquiteto-sdd` a `07-memoria-e-higiene`).
 - `mcp-server/` — Servidor MCP TypeScript (`stdio`) com Code Mode (`dexter_search_tools`/`describe`/`execute`), memória episódica e cálculo dinâmico de orçamento de hardware.
-- `scripts/` — `dexter_memory.py` (sucessos + erros/causa-raiz), `dexter_sync.py` (instalador global `CharlesCorreaDev/skills-ai` + skills companheiras) e `skill_maintenance.py` (auto-update + auto-issue).
-- `references/` — Guias bilíngues PT-BR/EN de persona, catálogo completo de skills e protocolo de memória/issue.
+- `scripts/` — `dexter_memory.py` (sucessos + erros/causa-raiz), `dexter_sync.py` (instalador global obrigatório de `CharlesCorreaDev/skills-ai` + 35 skills companheiras + 6 repositórios de referência em 1 único processo sequencial headless) e `skill_maintenance.py` (auto-update + auto-issue).
+- `references/` — Guias bilíngues PT-BR/EN de persona, catálogo completo de skills (incluindo `n8n-io/skills` para automação e workflows n8n) e protocolo de memória/issue.
 
 ## Uso rápido / Quick Start
 ```bash
