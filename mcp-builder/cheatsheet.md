@@ -1,104 +1,101 @@
-# MCP Builder - Cheatsheet & Tabela Rápida 🛠️⚡
+# MCP Builder - Cheatsheet & Tabela Rápida (`2026-07-28` + Retrocompatibilidade `2025-11-25`) 🛠️⚡
 
-## Estrutura de Mensagens JSON-RPC 2.0 (MCP Specification)
+## 1. Era Moderna Stateless (`2026-07-28` — Latest)
 
-### 1. Handshake de Inicialização (`initialize`)
+### 1.1 Descoberta (`server/discover` — substitui `initialize`)
 ```json
-// Requisição do Cliente
+// Requisição do Cliente (probe inicial ou descoberta explícita)
 {
   "jsonrpc": "2.0",
   "id": 1,
-  "method": "initialize",
+  "method": "server/discover",
   "params": {
-    "protocolVersion": "2024-11-05",
-    "capabilities": { "tools": {} },
-    "clientInfo": { "name": "antigravity", "version": "1.0.0" }
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {},
+      "io.modelcontextprotocol/clientInfo": { "name": "antigravity", "version": "2.0.0" }
+    }
   }
 }
 
-// Resposta do Servidor
+// Resposta do Servidor (CacheableResult obrigatório: ttlMs + cacheScope + resultType)
 {
   "jsonrpc": "2.0",
   "id": 1,
   "result": {
-    "protocolVersion": "2024-11-05",
-    "capabilities": { "tools": {} },
-    "serverInfo": { "name": "meu-servidor-mcp", "version": "1.0.0" }
+    "resultType": "complete",
+    "ttlMs": 300000,
+    "cacheScope": "public",
+    "protocolVersions": ["2026-07-28", "2025-11-25"],
+    "serverInfo": { "name": "meu-servidor-mcp", "version": "1.0.0" },
+    "capabilities": {
+      "tools": {},
+      "resources": {},
+      "extensions": {
+        "io.modelcontextprotocol/skills": { "directoryRead": true }
+      }
+    }
   }
 }
 ```
 
-### 2. Confirmação (`notifications/initialized`)
+### 1.2 Chamada Stateless de Tool (`tools/call` — JSON Schema 2020-12 & `structuredContent`)
 ```json
+// Em Streamable HTTP POST /mcp, enviar também headers: Mcp-Method: tools/call e Mcp-Name: somar_centavos
 {
   "jsonrpc": "2.0",
-  "method": "notifications/initialized"
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "somar_centavos",
+    "arguments": { "a": 1050, "b": 450 },
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {}
+    }
+  }
 }
-```
 
-### 3. Listagem de Ferramentas (`tools/list`)
-```json
-// Resposta do Servidor
+// Resposta (resultType obrigatório em 2026-07-28; structuredContent aceita qualquer JSON válido)
 {
   "jsonrpc": "2.0",
   "id": 2,
   "result": {
-    "tools": [
-      {
-        "name": "nome_da_ferramenta",
-        "description": "Explicação clara para a IA de quando e como acionar.",
-        "inputSchema": {
-          "type": "object",
-          "properties": {
-            "parametro1": { "type": "string", "description": "Descrição do parâmetro" }
-          },
-          "required": ["parametro1"]
-        }
-      }
-    ]
-  }
-}
-```
-
-### 4. Execução de Ferramenta (`tools/call`)
-```json
-// Requisição do Cliente
-{
-  "jsonrpc": "2.0",
-  "id": 3,
-  "method": "tools/call",
-  "params": {
-    "name": "nome_da_ferramenta",
-    "arguments": { "parametro1": "valor" }
-  }
-}
-
-// Resposta do Servidor
-{
-  "jsonrpc": "2.0",
-  "id": 3,
-  "result": {
-    "content": [
-      {
-        "type": "text",
-        "text": "Resultado textual ou JSON stringificado"
-      }
-    ]
+    "resultType": "complete",
+    "content": [{ "type": "text", "text": "1500" }],
+    "structuredContent": { "total_centavos": 1500 }
   }
 }
 ```
 
 ---
 
-## Tabela de Stacks & Runtimes Suportados
+## 2. Era Handshake (`2025-11-25` / `2024-11-05` — Fallback Legado)
 
-| Runtime | Requisito Mínimo | Protocolo Padrão | Framework Opcional |
-| :--- | :--- | :--- | :--- |
-| **PHP** | **PHP 8.4+** | `stdio` nativo (`php://stdin`, `php://stdout`) | FlightPHP v3 / PDO |
-| **Python** | **Python 3.12+** | `stdio` nativo (`sys.stdin`, `sys.stdout`) | FastMCP / Starlette |
-| **Node.js** | **Node.js 22+** | `stdio` nativo (`readline`, `process.stdout`) | ESM nativo puro |
-| **TypeScript** | **TypeScript 5+** | `stdio` nativo (interfaces estritas) | tsx / ts-node / bun |
-| **Go** | **Go 1.22+** | `stdio` nativo (`bufio.Scanner`, `encoding/json`) | Stdlib pura (sem dependências) |
-| **Rust** | **Rust Edition 2021+** | `stdio` nativo (`io::stdin`, `io::stdout`) | `serde_json` |
-| **JavaScript** | **Deno / Bun / Node** | `stdio` | Vanilla JS |
+```json
+// 1) initialize -> 2) notifications/initialized -> 3) tools/list & tools/call
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "initialize",
+  "params": {
+    "protocolVersion": "2025-11-25",
+    "capabilities": {},
+    "clientInfo": { "name": "antigravity", "version": "1.0.0" }
+  }
+}
+```
 
+---
+
+## 3. Comandos Rápidos: SDKs Oficiais, Inspector v2 & MCPB (`.mcpb`)
+
+| Tarefa | Comando Oficial |
+|---|---|
+| **PHP SDK Oficial** | `composer require mcp/sdk symfony/finder` |
+| **TypeScript SDK v2** | `npm install @modelcontextprotocol/server zod` *(HTTP: `@modelcontextprotocol/hono` ou `node`)* |
+| **Python SDK v2** | `uv add "mcp[cli]"` · Dev UI: `uv run mcp dev server.py` · HTTP: `uv run mcp run server.py --transport streamable-http` |
+| **Go SDK v1.7+** | `go get github.com/modelcontextprotocol/go-sdk/mcp@latest` |
+| **Rust SDK 3.x (`rmcp`)** | `cargo add rmcp --features server tokio serde schemars` |
+| **Inspector v2 (Web / CLI / TUI / `mcpdo`)** | `npx @modelcontextprotocol/inspector` · `--cli` · `--tui` · `npx -p @modelcontextprotocol/inspector mcpdo --help` |
+| **MCP Bundles (`.mcpb`, ex-DXT)** | `npm install -g @anthropic-ai/mcpb && mcpb init && mcpb pack` |

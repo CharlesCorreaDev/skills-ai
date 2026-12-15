@@ -1,5 +1,18 @@
 # Changelog - MCP Builder 🛠️⚡
 
+## [0.8.0-beta] - 2026-12-15
+
+### Added / Adicionado
+- **Especificação Oficial MCP `2026-07-28` & Compatibilidade Dual-Era (`references/especificacao-oficial-mcp-2026.md`):**
+  - Arquitetura *stateless* sem handshake `initialize` e sem `Mcp-Session-Id`, RPC `server/discover` com probe de fallback automático para `2025-11-25`, metadados por requisição em `params._meta` (incluindo OpenTelemetry `traceparent`/`tracestate`/`baggage` e `logLevel` por chamada), **Multi Round-Trip Requests (MRTR — `resultType: "input_required"`)**, `subscriptions/listen`, `CacheableResult` (`ttlMs` + `cacheScope`), JSON Schema 2020-12 em `inputSchema`/`outputSchema`, `structuredContent` para qualquer valor JSON, headers `Mcp-Method`/`Mcp-Name` no Streamable HTTP, OAuth 2.1 (`iss` RFC 9207 + **Client ID Metadata Documents** + isolamento por `issuer`), extensão `io.modelcontextprotocol/tasks` (`tasks/get`, `tasks/update`), política de códigos `-32020..-32022` e registro de depreciações (`HTTP+SSE`, *Roots*, *Sampling*, *Logging* `SEP-2577` e DCR RFC 7591).
+- **5 SDKs Oficiais `modelcontextprotocol/*` & Reference Servers (`references/sdks-oficiais-poliglotas-mcp.md`):**
+  - Guias e exemplos executáveis para **`php-sdk`** (`mcp/sdk` — PHP Foundation + Symfony, `#[McpTool]`, `#[McpResource]`), **`typescript-sdk` v2** (`@modelcontextprotocol/server` & `@modelcontextprotocol/client` + middlewares `node`/`express`/`fastify`/`hono` e Standard Schema Zod v4), **`python-sdk` v2** (`mcp[cli]`, `MCPServer`, `Client`, `structured_content`), **`go-sdk` v1.7.0+** (`mcp`, `auth`, `oauthex`, `extensions/skills`), **`rust-sdk` 3.x** (`rmcp` + `rmcp-macros`, `ClientLifecycleMode::Auto`) e os 7 servidores de referência ativos em `modelcontextprotocol/servers` + `registry.modelcontextprotocol.io`.
+- **MCP Inspector v2, MCP Bundles (`.mcpb`) & Skills Over MCP (`references/inspector-mcpb-e-ext-skills.md`):**
+  - Cobertura das 4 interfaces do `@modelcontextprotocol/inspector` v2 (Web, `--cli`, `--tui` e `mcpdo`) e blindagem contra `~/.mcp-inspector/secrets.json` em máquinas headless;
+  - Empacotamento desktop 1-clique com **MCPB (`@anthropic-ai/mcpb`, substituto oficial do DXT `.dxt`)** e schema `manifest.json` `v0.3` (`node`, `uv`, `python`, `binary`);
+  - Extensão oficial **Skills Over MCP (`io.modelcontextprotocol/skills` — `SEP-2640` / `modelcontextprotocol/ext-skills`)** com esquema `skill://`, métodos `skills/list`, `skills/get`, `resources/directory/read`, verificação de digests e consentimento fresco para skills aninhadas.
+- Atualização de `SKILL.md`, `README.md` (com seção padronizada `## Instalação / Installation` multi-OS), `cheatsheet.md`, `patterns.md` e `glossary.md`.
+
 ## [0.7.1-beta] - 2026-12-10
 
 ### Fixed
