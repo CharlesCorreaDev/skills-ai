@@ -1,6 +1,6 @@
 ---
 name: master-of-gravewright
-description: Suíte de Engenharia Reversa, Desenvolvimento de Sistemas, Módulos, Extensões, Itens, Compêndios e Diagnóstico Especializado para Gravewright VTT por GM Charles Corrêa. Orquestra 12 subagentes especializados cobrindo Specs, PRs, SSD & Handoff SemVer, Scaffolding, regras de RPG, backend ECS/Django, UI reativa, Canvas WebGPU/WebGL, Sockets em tempo real, Bridge Cross-VTT, QA automatizado, auditoria SAST e documentação técnica bilíngue (EN/PT-BR).
+description: Suíte de Engenharia Reversa, Desenvolvimento de Sistemas, Módulos, Extensões, Itens, Compêndios e Diagnóstico Especializado para Gravewright VTT por GM Charles Corrêa. Orquestra 12 subagentes especializados cobrindo Specs, PRs, SSD & Handoff SemVer, Scaffolding, regras de RPG, backend ECS/Django, UI reativa, Canvas WebGPU/WebGL, Sockets em tempo real, Bridge Cross-VTT, QA automatizado, auditoria SAST e documentação técnica bilíngue (EN/PT-BR). Use when building Gravewright VTT content, rulesets, or GM tooling.
 ---
 
 # Master of Gravewright ⚔️🎲
@@ -12,7 +12,7 @@ description: Suíte de Engenharia Reversa, Desenvolvimento de Sistemas, Módulos
 
 Para erradicar alucinações de engine, falhas de sincronização e perda de performance no canvas, a suíte opera em pipeline federado:
 
-`mermaid
+```mermaid
 flowchart TD
     User([Usuário / Desenvolvedor]) --> Showrunner[1. Showrunner & Orquestrador Gravewright]
     Showrunner --> SpecHandoff[2. Specs, PRs, SSD & Handoff SemVer]
@@ -30,7 +30,7 @@ flowchart TD
     SecOpsKernel --> TechnicalWriter[14. Documentador Bilíngue EN/PT-BR]
     TechnicalWriter --> SpecHandoff
     SpecHandoff --> OutputFinal([Pacote Validado, Blindado, Testado e Homologado])
-`
+```
 
 ---
 
@@ -45,7 +45,7 @@ flowchart TD
 ---
 
 ## 🔗 Protocolo de Skills Companheiras
-`ash
+```bash
 # Stack Supremo de Economia de Tokens & Otimizacao
 npx skills@latest add headroomlabs-ai/headroom
 npx skills@latest add rtk-ai/rtk
@@ -58,7 +58,8 @@ npx skills@latest add addyosmani/agent-skills --skill=spec-driven-development
 npx skills@latest add mattpocock/skills --skill=grill-me
 npx skills@latest add mattpocock/skills --skill=handoff
 npx skills@latest add mattpocock/skills --skill=tdd
-npx skills@latest add aihero-dev/skills-code-review
+npx skills@latest add mattpocock/skills --skill=code-review
+npx skills@latest add awesome-skills/code-review-skill
 npx skills@latest add multica-ai/andrej-karpathy-skills
 npx skills@latest add cloudflare/security-audit-skill
 npx skills@latest add NVIDIA/auto-ontology
