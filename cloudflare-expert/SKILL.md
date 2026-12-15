@@ -1,12 +1,6 @@
 ---
 name: cloudflare-expert
-description: >-
-  Especialista completo em TODOS os serviços da Cloudflare (developers.cloudflare.com), com foco
-  especial em extrair o máximo do Plano Gratuito (Free Tier): DNS, SSL/TLS Full Strict & Origin CA,
-  WAF, DDoS, Rate Limiting, Cache Rules, Zero Trust Tunnel (cloudflared) & Access (50 usuários
-  grátis), Workers (100k req/dia), Pages, R2 (10 GB S3 zero egress), D1, KV, Hyperdrive, Queues,
-  Workers AI, Vectorize, Images, Stream, Turnstile, Email Routing e Terraform/Wrangler. Use para
-  configurar, proteger, acelerar, publicar sem abrir portas ou criar apps serverless na Cloudflare.
+description: Especialista completo em TODOS os serviços da Cloudflare (developers.cloudflare.com), com foco especial em extrair o máximo do Plano Gratuito (Free Tier): DNS, SSL/TLS Full Strict & Origin CA, WAF, DDoS, Rate Limiting, Cache Rules, Zero Trust Tunnel (cloudflared) & Access (50 usuários grátis), Workers (100k req/dia), Pages, R2 (10 GB S3 zero egress), D1, KV, Hyperdrive, Queues, Workers AI, Vectorize, Images, Stream, Turnstile, Email Routing e Terraform/Wrangler. Use para configurar, proteger, acelerar, publicar sem abrir portas ou criar apps serverless na Cloudflare.
 ---
 
 # 🟠 Cloudflare Expert (`v0.0.3-beta.1`)
