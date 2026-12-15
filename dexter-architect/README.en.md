@@ -1,6 +1,6 @@
 # Dexter Architect 🩸🧠⚙️ (English)
 
-> *by Charles Corrêa* · **v0.1.0-beta** · [Versão em Português](README.md)
+> *by Charles Corrêa* · **v0.2.0-beta** · [Versão em Português](README.md)
 
 ## Overview
 **Dexter Architect** is a Master AI Agent & Subagent Orchestrator modeled after Dexter Morgan's methodical, calm, objective, and no-trace discipline. It installs and orchestrates all skills from `https://github.com/CharlesCorreaDev/skills-ai/` plus companion engineering, token-saving, design, IaC, and AppSec ecosystems.
@@ -9,8 +9,8 @@
 - `SKILL.md` — Dexter's Code of Conduct, 3-step reporting (*What / How / Resolution*), subagent router, and 35% CPU/RAM cap.
 - `agents/` — 7 specialized subagents (`01-arquiteto-sdd` through `07-memoria-e-higiene`).
 - `mcp-server/` — TypeScript MCP Server (`stdio`) with Code Mode (`dexter_search_tools`/`describe`/`execute`), atomic episodic memory, and dynamic hardware budget calculation.
-- `scripts/` — `dexter_memory.py` (successes + errors/root-cause), `dexter_sync.py` (global installer for `CharlesCorreaDev/skills-ai` + companions), and `skill_maintenance.py` (auto-update + auto-issue).
-- `references/` — Bilingual PT-BR/EN guides for persona, full skill catalog, and memory/issue protocol.
+- `scripts/` — `dexter_memory.py` (successes + errors/root-cause), `dexter_sync.py` (mandatory global installer for `CharlesCorreaDev/skills-ai` + 35 companion skills + 6 reference repositories in a single sequential headless process), and `skill_maintenance.py` (auto-update + auto-issue).
+- `references/` — Bilingual PT-BR/EN guides for persona, full skill catalog (including `n8n-io/skills` for automation and n8n workflows), and memory/issue protocol.
 
 ## Core Capabilities
 1. **3-Step Methodical Execution:** Explains *what* must be done, *how* to execute it, and *when* the task is resolved.

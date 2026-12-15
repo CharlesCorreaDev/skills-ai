@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0-beta] - 2026-12-15
+
+### Added / Adicionado
+- **Pacote Obrigatório Expandido na Instalação (`scripts/dexter_sync.py` & `references/catalogo-skills-e-subagentes.md`):**
+  - `install-repo --yes` agora encadeia obrigatoriamente (em 1 único processo sequencial headless sob teto de 35% CPU/RAM) a instalação das **35 skills companheiras** (`find-skills`, `hallmark`, `antialgorithm`, `superpowers`, `skill-creator` em `anthropics/skills` e `claude-plugins-official`, `webapp-testing`, `frontend-design`, `canva-skills`, `canvas-design`, `canva-design-feedback`, `web-artifacts-builder` em `open-design` e `claude-code-templates`, `content-strategy`, `obsidian-markdown`, `discordbot`, `skill-telegram`, `telegram-skills`, `dev-workflow-skill`, `TerminalSkills/skills`, `Power-Agent/PowerSkills`, além da suíte de tokens/SDD/TDD/SecOps) + **6 referências obrigatórias materializadas** (`Panniantong/agent-reach`, `MCP-Builder-ai/mcpbuilder-ai`, `upstash/context7`, `vinta/awesome-python`, `ohmyzsh/ohmyzsh`, `public-apis/public-apis`), com fallback direto de download de `SKILL.md` para monorepos profundamente aninhados.
+- **Catálogo de Automação & n8n (`references/catalogo-skills-e-subagentes.md`):** inclusão oficial de [`n8n-io/skills`](https://github.com/n8n-io/skills/tree/main/skills) como referência dedicada para tarefas de automação e workflows n8n.
+
 ## [0.1.1-beta] - 2026-12-10
 
 ### Fixed

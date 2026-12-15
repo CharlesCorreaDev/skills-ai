@@ -12,13 +12,13 @@ export interface DexterToolSpec {
 }
 
 const SUBAGENT_ROLES = [
-  { id: "01-arquiteto-sdd", domain: "architecture,spec,sdd,graph,planning", file: "agents/01-arquiteto-sdd.md" },
+  { id: "01-arquiteto-sdd", domain: "architecture,spec,sdd,graph,planning,n8n,workflow,mcp", file: "agents/01-arquiteto-sdd.md" },
   { id: "02-secops-auditor", domain: "security,owasp,audit,secrets,pentest,sast", file: "agents/02-secops-auditor.md" },
-  { id: "03-ux-ui-design", domain: "ux,ui,design,frontend,accessibility,wcag,adhd", file: "agents/03-ux-ui-design.md" },
-  { id: "04-engenharia-tdd-review", domain: "code,tdd,review,refactor,php,python,sql,git", file: "agents/04-engenharia-tdd-review.md" },
-  { id: "05-infra-iac-cloud", domain: "infra,cloud,docker,kubernetes,ssh,terraform,cloudflare", file: "agents/05-infra-iac-cloud.md" },
-  { id: "06-pesquisa-produto-growth", domain: "research,docs,context7,product,seo,marketing", file: "agents/06-pesquisa-produto-growth.md" },
-  { id: "07-memoria-e-higiene", domain: "memory,cleanup,maintenance,issue,handoff", file: "agents/07-memoria-e-higiene.md" },
+  { id: "03-ux-ui-design", domain: "ux,ui,design,frontend,accessibility,wcag,adhd,canva,hallmark,antialgorithm,artifacts", file: "agents/03-ux-ui-design.md" },
+  { id: "04-engenharia-tdd-review", domain: "code,tdd,review,refactor,php,python,sql,git,webapp,terminal,zsh,powerskills", file: "agents/04-engenharia-tdd-review.md" },
+  { id: "05-infra-iac-cloud", domain: "infra,cloud,docker,kubernetes,ssh,terraform,cloudflare,n8n,automation,discord,telegram", file: "agents/05-infra-iac-cloud.md" },
+  { id: "06-pesquisa-produto-growth", domain: "research,docs,context7,product,seo,marketing,content,apis", file: "agents/06-pesquisa-produto-growth.md" },
+  { id: "07-memoria-e-higiene", domain: "memory,cleanup,maintenance,issue,handoff,obsidian", file: "agents/07-memoria-e-higiene.md" },
 ];
 
 const NonEmptyText = z.string().trim().min(1).max(2000);
