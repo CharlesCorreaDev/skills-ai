@@ -1,6 +1,6 @@
 ---
 name: python-dev-expert
-description: Especialista no ecossistema Python moderno (Python 3.12 a 3.16+, Astral uv, Ruff, FastAPI, Django 6+, Flask, PyTorch, LangChain). Orquestra 11 subagentes especializados cobrindo Specs, PRs, SSD & Handoff Assíncronas, Tooling Astral (uv/ruff), Frameworks Web, Dados/IA (pdf-oxide/LangChain), CLI Typer, Tipagem Estrita Mypy, QA com Pytest, Auditoria SAST Bandit, SemVer e Documentação Técnica Bilíngue (EN/PT-BR).
+description: Especialista no ecossistema Python moderno (Python 3.12 a 3.16+, Astral uv, Ruff, FastAPI, Django 6+, Flask, PyTorch, LangChain). Orquestra 11 subagentes especializados cobrindo Specs, PRs, SSD & Handoff Assíncronas, Tooling Astral (uv/ruff), Frameworks Web, Dados/IA (pdf-oxide/LangChain), CLI Typer, Tipagem Estrita Mypy, QA com Pytest, Auditoria SAST Bandit, SemVer e Documentação Técnica Bilíngue (EN/PT-BR). Use when writing, refactoring, or auditing modern Python 3.12+ code with uv, Ruff, FastAPI, Django, or pytest.
 ---
 
 # Python Dev Expert 🐍⚡
@@ -12,7 +12,7 @@ description: Especialista no ecossistema Python moderno (Python 3.12 a 3.16+, As
 
 Para erradicar código lento, dependências conflitantes e tipagem ausente:
 
-`mermaid
+```mermaid
 flowchart TD
     User([Usuário / Desenvolvedor]) --> Showrunner[1. Tech Lead & Orquestrador Python]
     Showrunner --> SpecArchitect[2. Specs, PRs, SSD & Handoff Arquitetura Assíncrona]
@@ -27,7 +27,7 @@ flowchart TD
     ReleaseGatekeeper --> TechnicalWriter[11. Documentador Bilíngue EN/PT-BR]
     TechnicalWriter --> SpecArchitect
     SpecArchitect --> OutputFinal([Código Python Moderno, Rápido e Tipado])
-`
+```
 
 ---
 
@@ -38,11 +38,12 @@ flowchart TD
 3. **PDF Oxide em Ingestão:** Processamento de PDFs e documentos pesados utiliza prioritariamente pdf_oxide.
 4. **SemVer 2.0.0 (PT-BR) & Padrão Bilíngue:** Releases e documentações estritamente em EN e PT-BR.
 5. **Portão de Testes Unitários:** Todo serviço e endpoint deve conter cobertura com pytest.
+6. **Curadoria de Pacotes (`awesome-python-ref`):** Antes de implementar parsers, clientes ou utilitários do zero, consulte `awesome-python-ref` para adotar bibliotecas maduras do ecossistema Python.
 
 ---
 
 ## 🔗 Protocolo de Skills Companheiras (SDD, Handoff, TDD & Rigor)
-`ash
+```bash
 # Stack Supremo de Economia de Tokens & Otimizacao
 npx skills@latest add headroomlabs-ai/headroom
 npx skills@latest add rtk-ai/rtk
@@ -55,7 +56,8 @@ npx skills@latest add addyosmani/agent-skills --skill=spec-driven-development
 npx skills@latest add mattpocock/skills --skill=grill-me
 npx skills@latest add mattpocock/skills --skill=handoff
 npx skills@latest add mattpocock/skills --skill=tdd
-npx skills@latest add aihero-dev/skills-code-review
+npx skills@latest add mattpocock/skills --skill=code-review
+npx skills@latest add awesome-skills/code-review-skill
 npx skills@latest add multica-ai/andrej-karpathy-skills
 npx skills@latest add cloudflare/security-audit-skill
 npx skills@latest add NVIDIA/auto-ontology
