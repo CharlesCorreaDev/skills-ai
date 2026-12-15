@@ -1,13 +1,6 @@
 ---
 name: cloud-webops-architect
-description: >-
-  Orquestrador mestre de Desenvolvimento Web Full-Stack, Administração Multi-Cloud (AWS, GCP,
-  Azure, OCI, DigitalOcean, Akamai/Linode, Magalu Cloud, Hostinger, Cloudflare) e Manutenção/Tuning
-  de Servidores Linux e Redes na Nuvem (v0.0.1-beta.1). Unifica em pipeline ponta a ponta as skills
-  docker-master, kubernetes-master, sql-expert, php-dev-expert, python-dev-expert, bootstrap-ux-ui-plus,
-  git-master, mcp-builder, code-mode-builder, web-navigator-pro, website-for-*, docs-for-*,
-  humanizer-plus, reverse-engineering-pro e skill-builder-plus. Use para arquitetar apps web,
-  provisionar clouds/IaC, tunar servidores/redes, blindar firewalls/TLS e operar deploys em produção.
+description: Orquestrador mestre de Desenvolvimento Web Full-Stack, Administração Multi-Cloud (AWS, GCP, Azure, OCI, DigitalOcean, Akamai/Linode, Magalu Cloud, Hostinger, Cloudflare) e Manutenção/Tuning de Servidores Linux e Redes na Nuvem (v0.0.1-beta.1). Unifica em pipeline ponta a ponta as skills docker-master, kubernetes-master, sql-expert, php-dev-expert, python-dev-expert, bootstrap-ux-ui-plus, git-master, mcp-builder, code-mode-builder, web-navigator-pro, website-for-*, docs-for-*, humanizer-plus, reverse-engineering-pro e skill-builder-plus. Use para arquitetar apps web, provisionar clouds/IaC, tunar servidores/redes, blindar firewalls/TLS e operar deploys em produção.
 ---
 
 # 🌐 Cloud, WebDev & ServerOps Architect (`v0.0.5-beta.1`)
@@ -23,6 +16,7 @@ Suíte orquestradora ponta a ponta que une **engenharia web full-stack**, **admi
 3. **Gate 3 — Zero-Trust em Rede, SSH & Segredos:** Proíba expor bancos (`5432`, `3306`, `3050`, `6379`) ou SSH aberto irrestrito sem hardening; use VPC privada, **Cloudflare Tunnel / Tailscale / WireGuard / Bastion**, chaves Ed25519 e cofres de segredos.
 4. **Gate 4 — Read-Only Diagnostic First:** Antes de reiniciar serviços ou editar `sysctl`/Nginx/firewall, colete diagnóstico com `scripts/infra_audit.py` e `scripts/net_tls_probe.py`.
 5. **Gate 5 — Delegação Especializada:** Não duplique regras profundas de SQL, K8s, Docker ou Git — delegue diretamente para as skills especialistas integradas.
+6. **Gate 6 — Automação n8n & APIs (`n8n-io/skills` + `public-apis-catalog`):** Em workflows n8n, prefira expressões/Edit Fields antes de Code node, isole fluxos reutilizáveis em subworkflows stateless, exija error branch em nós falíveis e valide com `validate_workflow` antes de publicar.
 
 ## 👥 Topologia de 10 Subagentes Funcionais
 
