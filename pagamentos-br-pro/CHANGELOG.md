@@ -1,5 +1,20 @@
 # Changelog - Pagamentos BR Pro 🏦⚡
 
+## [0.3.0-beta] - 2026-12-15
+
+### Added / Adicionado
+- **Suíte Completa de Conhecimento sobre Open Finance Brasil (23 Fontes Oficiais Auditadas — Portal Institucional & Confluence Área do Desenvolvedor):**
+  - **Topologia expandida para 12 Subagentes Funcionais** e **Portão Crítico #8** dedicado ao Open Finance Brasil (FAPI-BR `v2.2.1`, JWS `PS256`, Idempotência por endpoint e códigos de RNF `423`/`429`/`504`/`529`).
+  - **Ecossistema, Governança, Dados, Portabilidade & Monitoramento (`references/open-finance-ecossistema-governanca-e-dados.md`):** Associação Open Finance, Resolução Conjunta nº 1/2020 e nº 4/2022, Res. BCB nº 86 (tempestividade `<= 5 min` saldos/transações e `<= 1h` demais) e nº 400/2024 (Governança Definitiva), IN BCB nº 485/2024 (Custeio), nº 512/513/581 (Pix Automático), nº 588 (Service Desk), nº 615 (Manual de APIs) e nº 706/2026 (Manual de Monitoramento v3.0), onboarding em 4 etapas no Diretório Central, roles `DADOS`/`PAGTO`/`CONTA`/`CCORR`, Dados Abertos `[DA]` (algoritmo das 4 faixas / 10 valores), Dados Cadastrais e Transacionais `[DC]` (Consentimento `v3.3.0`, Recursos `v3.1.0`), **Portabilidade de Crédito `[PC]` `v1.0.0`** (Crédito Pessoal sem Consignação e Consignado Federal, erro `422 EM_ANDAMENTO`, TED e SLA de 2 dias úteis), Monitoramento 0–10, Ciclos de Jornada UX (60 dias) e Modelo de Especificação de Painel.
+  - **Segurança, Padrões REST & Requisitos Não Funcionais (`references/open-finance-seguranca-fapi-rnf-e-padroes.md`):** FAPI-BR `v2.2.1` (`private_key_jwt`, PAR `request_uri >= 120s`, PKCE `S256`, `id_token` criptografado `RSA-OAEP`/`A256GCM`, `acr` LoA2/LoA3, `access_token` `300..900s`, proibição de rotação de `refresh_token`, escopos dinâmicos `consent:`/`recurring-consent:`/`enrollment:`), DCR-BR `v2.1.0` (SSA `PS256` `iat <= 5 min`, `webhook_uris`), Padrão de Certificados ICP-Brasil `v3.0` (`BRCAC` Família AE e `BRSeal` cadeia V5, TLS sem Session Resumption/Renegotiation), assinatura JWS `PS256` (`application/jwt`, `jti` anti-replay 24h → `403`, `iat` ±60s, `400 BAD_SIGNATURE`) e tabelas completas de TPM por QCA (`429`), TPS global >= 300 (`529`), Limites Operacionais mensais (`423` + `pagination-key` 60 min), P95 (`1,5s`/`2s`/`4s`), Disponibilidade (`95%/24h`, `99,5%/3m`), Timeout `15s` (`504`) e Indisponibilidade Programada (`12h`).
+  - **Iniciação de Pagamentos, Pix Automático, JSR (FIDO2), Jornada Otimizada & Webhooks (`references/open-finance-iniciacao-pagamentos-jsr-e-webhooks.md`):** `[SV] Pagamentos v5.0.0` (todos `localInstrument` incluindo NFC `APES`/`APDN`, QR Estático/Dinâmico/Saque/Troco e cancelamento em lote), `[SV] Pagamentos Automáticos v2.2.1` (Pix Automático OFB onde saldo insuficiente não cancela consentimento), `[SV] Vínculo de Dispositivo / JSR v2.3.0` (FIDO2/WebAuthn habilitando Pix por Biometria e Pix por Aproximação), `[JO] Jornada Otimizada v1.0` (`isLinked`/`linkId` e cascata unidirecional) e `Webhook v1.3.0` (mTLS `BRCAC`, `x-webhook-interaction-id`, HTTP `202 Accepted` e retentativas em `1,5s` → `10s` → `60s`).
+  - **Schemas & Exemplos Poliglotas (`schemas/open-finance-consentimentos-e-pagamentos.sql`, `schemas/catalogo-canonico-eventos.json` `v1.2.0`, `references/exemplos-open-finance-poliglota.md`):** DDL completo e implementações em **Python 3.12+, PHP 8.4+, Node.js 22+, Rust 2021+ e Go 1.22+**.
+
+### Fixed
+- Saneamento da definição `UNIQUE KEY uk_gateway_evento (provedor, evento_provedor)` em `schemas/gateway-webhooks-e-split.sql` e inclusão da seção padronizada `## Instalação / Installation` em `README.md`.
+
+---
+
 ## [0.2.1-beta] - 2026-12-10
 
 ### Added / Adicionado
