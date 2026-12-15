@@ -1,6 +1,6 @@
 ---
 name: book-formatter
-description: Book formatting and RPG book diagramming suite for AI agents. Installs any required document-reading toolchain (PDF with or without OCR, TXT, DOCX, DOC, CSV/TSV, XLSX/XLS, HTML, EPUB, images OCR) and orchestrates book diagramming delivering a TXT with the texts, a Markdown and a duly diagrammed PDF preserving the original layout. Orquestra 10 subagentes cobrindo Direção Editorial, Specs, PRs, SSD & Handoff SemVer, Ingestão PDF Oxide, Tipografia e Fontes, Regras RPG, Tradução em Lotes de 5 Páginas, Revisão Semântica, Diagramação Fiel, Auditoria de Páginas e Documentação Bilíngue.
+description: Book formatting and RPG book diagramming suite for AI agents. Installs any required document-reading toolchain (PDF with or without OCR, TXT, DOCX, DOC, CSV/TSV, XLSX/XLS, HTML, EPUB, images OCR) and orchestrates book diagramming delivering a TXT with the texts, a Markdown and a duly diagrammed PDF preserving the original layout. Orquestra 10 subagentes cobrindo Direção Editorial, Specs, PRs, SSD & Handoff SemVer, Ingestão PDF Oxide, Tipografia e Fontes, Regras RPG, Tradução em Lotes de 5 Páginas, Revisão Semântica, Diagramação Fiel, Auditoria de Páginas e Documentação Bilíngue. Use when formatting books, e-books (EPUB/PDF/DOCX), or long manuscripts.
 ---
 
 # Book Formatter / Diagramador de Livros 📕➡️📄
@@ -12,7 +12,7 @@ description: Book formatting and RPG book diagramming suite for AI agents. Insta
 
 Para erradicar omissões e garantir fidelidade tipográfica e visual idêntica ao original:
 
-`mermaid
+```mermaid
 flowchart TD
     User([Usuário / Autor / GM]) --> Showrunner[1. Showrunner & Diretor Editorial]
     Showrunner --> SpecHandoff[2. Specs, PRs, SSD, Escopo & Handoff]
@@ -26,7 +26,7 @@ flowchart TD
     QualityAuditor --> TechnicalWriter[10. Documentador Bilíngue EN/PT-BR]
     TechnicalWriter --> SpecHandoff
     SpecHandoff --> OutputFinal([Pacote Entregue: TXT, MD e PDF Fiel])
-`
+```
 
 ---
 
@@ -47,7 +47,7 @@ flowchart TD
 ---
 
 ## 🔗 Protocolo de Skills Companheiras (SDD, Handoff, TDD & Rigor)
-`ash
+```bash
 # Stack Supremo de Economia de Tokens & Otimizacao
 npx skills@latest add headroomlabs-ai/headroom
 npx skills@latest add rtk-ai/rtk
@@ -60,7 +60,8 @@ npx skills@latest add addyosmani/agent-skills --skill=spec-driven-development
 npx skills@latest add mattpocock/skills --skill=grill-me
 npx skills@latest add mattpocock/skills --skill=handoff
 npx skills@latest add mattpocock/skills --skill=tdd
-npx skills@latest add aihero-dev/skills-code-review
+npx skills@latest add mattpocock/skills --skill=code-review
+npx skills@latest add awesome-skills/code-review-skill
 npx skills@latest add multica-ai/andrej-karpathy-skills
 npx skills@latest add cloudflare/security-audit-skill
 npx skills@latest add NVIDIA/auto-ontology
