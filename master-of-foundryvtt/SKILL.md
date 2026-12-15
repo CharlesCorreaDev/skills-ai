@@ -1,6 +1,6 @@
 ---
 name: master-of-foundryvtt
-description: Master development, administration, and automation suite for Foundry Virtual Tabletop (v8 to v14.370 Stable) by GM Charles Corrêa. Orquestra 14 subagentes especializados cobrindo especificações técnicas (Specs/PRs/Handoff), scaffolding moderno via Foundry Next Factory (FNF), engenharia de regras de RPG (60+ sistemas), backend com TypeDataModel, frontend reativo com ApplicationV2, Canvas/PixiJS, integração de APIs de módulos (Midi-QOL, Sequencer, Item Piles), QA com Vitest/Jest, auditoria de código com SAST, verificação de releases e documentação técnica bilíngue (EN/PT-BR). Ingests KB, Release Notes, Policies, API docs across all versions e servidor MCP nativo oficial.
+description: Master development, administration, and automation suite for Foundry Virtual Tabletop (v8 to v14.370 Stable) by GM Charles Corrêa. Orquestra 14 subagentes especializados cobrindo especificações técnicas (Specs/PRs/Handoff), scaffolding moderno via Foundry Next Factory (FNF), engenharia de regras de RPG (60+ sistemas), backend com TypeDataModel, frontend reativo com ApplicationV2, Canvas/PixiJS, integração de APIs de módulos (Midi-QOL, Sequencer, Item Piles), QA com Vitest/Jest, auditoria de código com SAST, verificação de releases e documentação técnica bilíngue (EN/PT-BR). Ingests KB, Release Notes, Policies, API docs across all versions e servidor MCP nativo oficial. Use when building Foundry VTT modules, macros, systems, or VTT automation.
 ---
 
 # Master of Foundry VTT 🎲⚡
@@ -12,7 +12,7 @@ description: Master development, administration, and automation suite for Foundr
 
 Para erradicar alucinações de API entre versões do Foundry e garantir código limpo e testado, a suíte opera em pipeline modular:
 
-`mermaid
+```mermaid
 flowchart TD
     User([Usuário / Desenvolvedor]) --> Showrunner[1. Showrunner & Orquestrador Mestre]
     Showrunner --> SpecHandoff[2. Specs, PRs, SSD & Handoff SemVer]
@@ -28,7 +28,7 @@ flowchart TD
     VersionGatekeeper --> TechnicalWriter[12. Documentador Bilíngue EN/PT-BR]
     TechnicalWriter --> SpecHandoff
     SpecHandoff --> OutputFinal([Pacote Pronto, Testado e Homologado])
-`
+```
 
 ---
 
@@ -43,7 +43,7 @@ flowchart TD
 ---
 
 ## 🔗 Protocolo de Skills Companheiras (SDD, Handoff, TDD & Rigor)
-`ash
+```bash
 # Stack Supremo de Economia de Tokens & Otimizacao
 npx skills@latest add headroomlabs-ai/headroom
 npx skills@latest add rtk-ai/rtk
@@ -56,7 +56,8 @@ npx skills@latest add addyosmani/agent-skills --skill=spec-driven-development
 npx skills@latest add mattpocock/skills --skill=grill-me
 npx skills@latest add mattpocock/skills --skill=handoff
 npx skills@latest add mattpocock/skills --skill=tdd
-npx skills@latest add aihero-dev/skills-code-review
+npx skills@latest add mattpocock/skills --skill=code-review
+npx skills@latest add awesome-skills/code-review-skill
 npx skills@latest add multica-ai/andrej-karpathy-skills
 npx skills@latest add cloudflare/security-audit-skill
 npx skills@latest add NVIDIA/auto-ontology
