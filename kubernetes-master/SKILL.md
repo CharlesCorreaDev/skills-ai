@@ -1,12 +1,6 @@
 ---
 name: kubernetes-master
-description: >-
-  Especialista em Kubernetes Multi-Cloud, Local, Segurança, Rede eBPF/Gateway API, StatefulSets,
-  FinOps e Servidores MCP de Kubernetes (v0.0.1-beta.1). Cobre Kubernetes core, GKE (Autopilot,
-  Dataplane V2, Fleet Management, Config Sync, Policy Controller), Azure AKS, AWS EKS/EKS Distro,
-  Oracle OKE, Red Hat OpenShift Kubernetes Engine (4.20), DigitalOcean DOKS, Akamai LKE, Magalu
-  Cloud MKS, Hostinger/K3s/Kind, auditoria de manifestos YAML e MCPs Read-Only/Code Mode. Use para
-  arquitetar clusters (Day-0/Day-1), auditar segurança/custos, configurar redes/storage ou operar K8s.
+description: Especialista em Kubernetes Multi-Cloud, Local, Segurança, Rede eBPF/Gateway API, StatefulSets, FinOps e Servidores MCP de Kubernetes (v0.0.1-beta.1). Cobre Kubernetes core, GKE (Autopilot, Dataplane V2, Fleet Management, Config Sync, Policy Controller), Azure AKS, AWS EKS/EKS Distro, Oracle OKE, Red Hat OpenShift Kubernetes Engine (4.20), DigitalOcean DOKS, Akamai LKE, Magalu Cloud MKS, Hostinger/K3s/Kind, auditoria de manifestos YAML e MCPs Read-Only/Code Mode. Use para arquitetar clusters (Day-0/Day-1), auditar segurança/custos, configurar redes/storage ou operar K8s.
 ---
 
 # ☸️ Kubernetes Master (`v0.0.1-beta.1`)
