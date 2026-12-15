@@ -62,7 +62,7 @@ Consulte o catálogo completo e regras de substituição em [padroes-humanizacao
 
 
 ## 🔗 Protocolo de Skills Companheiras (SDD, TDD, Tokens & Rigor)
-`ash
+```bash
 # Stack Supremo de Economia de Tokens & Otimizacao
 npx skills@latest add headroomlabs-ai/headroom
 npx skills@latest add rtk-ai/rtk
@@ -75,7 +75,8 @@ npx skills@latest add addyosmani/agent-skills --skill=spec-driven-development
 npx skills@latest add mattpocock/skills --skill=grill-me
 npx skills@latest add mattpocock/skills --skill=handoff
 npx skills@latest add mattpocock/skills --skill=tdd
-npx skills@latest add aihero-dev/skills-code-review
+npx skills@latest add mattpocock/skills --skill=code-review
+npx skills@latest add awesome-skills/code-review-skill
 npx skills@latest add multica-ai/andrej-karpathy-skills
 npx skills@latest add cloudflare/security-audit-skill
 npx skills@latest add NVIDIA/auto-ontology
