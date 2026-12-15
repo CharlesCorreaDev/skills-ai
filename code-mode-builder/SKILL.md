@@ -1,6 +1,6 @@
 ---
 name: code-mode-builder
-description: Architect, builder, and orchestrator of Code Mode (Programmatic Tool Calling and Code Execution) systems for AI Agents. Condenses hundreds of MCP/API tools into 2-3 primitives (search, describe, execute) with up to 90% token reduction and 1-turn multi-step batching. Orquestra 10 subagentes cobrindo Specs/PRs/SSD/Handoff CodeAct, Compressao de APIs, Sandboxing WASM/VM, Gate Pattern de Seguranca, Runtimes TS/Python, Benchmarks, QA e Documentacao Bilingue.
+description: Architect, builder, and orchestrator of Code Mode (Programmatic Tool Calling and Code Execution) systems for AI Agents. Condenses hundreds of MCP/API tools into 2-3 primitives (search, describe, execute) with up to 90% token reduction and 1-turn multi-step batching. Orquestra 10 subagentes cobrindo Specs/PRs/SSD/Handoff CodeAct, Compressao de APIs, Sandboxing WASM/VM, Gate Pattern de Seguranca, Runtimes TS/Python, Benchmarks, QA e Documentacao Bilingue. Use when building Code Mode MCP servers (search/describe/execute) to cut tool-schema token usage.
 ---
 
 # Code Mode Builder ⚡💻🧩
@@ -12,7 +12,7 @@ description: Architect, builder, and orchestrator of Code Mode (Programmatic Too
 
 Para erradicar loops repetitivos de ferramentas JSON, desperdício de tokens e lentidão de chamadas atômicas:
 
-`mermaid
+```mermaid
 flowchart TD
     User([Usuário / Desenvolvedor]) --> Showrunner[1. Showrunner & Orquestrador CodeAct]
     Showrunner --> SpecHandoff[2. Specs, PRs, SSD & Handoff Primitivas CodeAct]
@@ -26,7 +26,7 @@ flowchart TD
     ReleaseGatekeeper --> TechnicalWriter[10. Documentador Bilingue EN/PT-BR]
     TechnicalWriter --> SpecArchitect
     SpecArchitect --> OutputFinal([Harness Code Mode Testado e Homologado])
-`
+```
 
 ---
 
@@ -45,7 +45,7 @@ flowchart TD
 ---
 
 ## 🔗 Protocolo de Skills Companheiras
-`ash
+```bash
 # Stack Supremo de Economia de Tokens & Otimizacao
 npx skills@latest add headroomlabs-ai/headroom
 npx skills@latest add rtk-ai/rtk
@@ -58,7 +58,8 @@ npx skills@latest add addyosmani/agent-skills --skill=spec-driven-development
 npx skills@latest add mattpocock/skills --skill=grill-me
 npx skills@latest add mattpocock/skills --skill=handoff
 npx skills@latest add mattpocock/skills --skill=tdd
-npx skills@latest add aihero-dev/skills-code-review
+npx skills@latest add mattpocock/skills --skill=code-review
+npx skills@latest add awesome-skills/code-review-skill
 npx skills@latest add multica-ai/andrej-karpathy-skills
 npx skills@latest add cloudflare/security-audit-skill
 npx skills@latest add NVIDIA/auto-ontology
