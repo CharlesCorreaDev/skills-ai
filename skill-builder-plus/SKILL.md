@@ -28,6 +28,7 @@ Entrevistador → Pesquisador → Arquiteto → Redator → Validador
 1. **Nunca escreva a skill antes de concluir as fases 1–3.** Sem brief e sem conhecimento, não há skill.
 2. **Pergunte uma coisa por vez**, sempre com resposta recomendada (use a ferramenta de perguntas do agente; sem ela, pergunte em texto).
 3. **Peça fontes ao usuário**: documentos (PDF/DOCX/MD…) e sites. Se ele não tiver, pesquise na web e mostre as fontes escolhidas para aprovação.
+4. **TDD de Skills & Trigger Tuning (`writing-skills` / `skill-creator`):** antes de redigir instruções complexas, defina cenários de pressão (*baseline* sem a skill) e evals verificáveis; na `description:`, inclua sempre gatilhos concretos (`Use when...` / `Use para...`) sem resumir o passo a passo do fluxo (evita que o agente pule a leitura do `SKILL.md`).
 4. **Não copie conteúdo de terceiros** literalmente; sintetize e cite a fonte. Não mencione as skills usadas como inspiração.
 5. **Toda skill gerada** contém obrigatoriamente: `SKILL.md`, `README.md`, `VERSION`, `CHANGELOG.md`; mais `scripts/`, `references/`, `templates/` somente se necessários.
 6. **Progressive disclosure:** `SKILL.md` < 500 linhas; detalhes em `references/` com índice.

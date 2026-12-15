@@ -39,6 +39,12 @@ def main():
             extra = set(fm) - {"name", "description"}
             if extra:
                 warns.append(f"campos extras no frontmatter: {sorted(extra)}")
+        if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", text):
+            errors.append("SKILL.md contém bytes de controle inválidos (ex: \\x08)")
+        if "\n`mermaid" in text or "\r\n`mermaid" in text:
+            errors.append("SKILL.md contém bloco '`mermaid' malformado (use ```mermaid)")
+        if "aihero-dev/skills-code-review" in text:
+            warns.append("referência morta: aihero-dev/skills-code-review (use mattpocock/skills --skill=code-review)")
         n = len(text.splitlines())
         if n > 500:
             warns.append(f"SKILL.md com {n} linhas (>500): mova detalhes para references/")
@@ -60,13 +66,19 @@ def main():
     v = d / "VERSION"
     if v.is_file() and not re.fullmatch(r"\d+\.\d+\.\d+([-+][\w.]+)?", v.read_text().strip()):
         errors.append("VERSION não é SemVer")
+    skip_dirs = {"node_modules", ".git", "__pycache__", ".venv", "venv"}
     for p in d.rglob("*"):
+        if any(part in skip_dirs for part in p.relative_to(d).parts):
+            continue
         if p.is_file() and p.suffix in {".md", ".py", ".json", ".env", ".txt"} and p.stat().st_size < 2_000_000:
             t = p.read_text(encoding="utf-8", errors="ignore")
             if re.search(r"(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,})", t):
                 errors.append(f"possível segredo em {p.relative_to(d)}")
     for p in d.rglob("*.md"):
-        if "references" not in p.parts and re.search(r"\bTODO\b", p.read_text(encoding="utf-8", errors="ignore")):
+        rel_parts = p.relative_to(d).parts
+        if any(part in skip_dirs or part == "references" for part in rel_parts):
+            continue
+        if re.search(r"\bTODO\b", p.read_text(encoding="utf-8", errors="ignore")):
             errors.append(f"TODO pendente em {p.relative_to(d)}")
     for e in errors:
         print("ERRO:", e)
