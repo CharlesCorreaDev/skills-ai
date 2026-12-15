@@ -1,6 +1,6 @@
 ---
 name: bootstrap-ux-ui-plus
-description: Master UX/UI design, usability engineering, responsive interface architecture, cognitive ergonomics, and neurodiversity (ADHD & Autism Spectrum) using Bootstrap (v5.3 & v6.0) across HTML, PHP, Node.js, React, Python, Django, Java, and modern web frameworks. Orquestra 11 subagentes cobrindo Specs/PRs/SSD/Handoff, Leis de UX, Neurodiversidade (TDAH/TEA), Psicologia das Cores, CSS Scoped, Responsividade Mobile-First, Acessibilidade WCAG 2.2 AA, Multi-Framework, Design Anti-Slop e Design System Bilíngue.
+description: Master UX/UI design, usability engineering, responsive interface architecture, cognitive ergonomics, and neurodiversity (ADHD & Autism Spectrum) using Bootstrap (v5.3 & v6.0) across HTML, PHP, Node.js, React, Python, Django, Java, and modern web frameworks. Orquestra 11 subagentes cobrindo Specs/PRs/SSD/Handoff, Leis de UX, Neurodiversidade (TDAH/TEA), Psicologia das Cores, CSS Scoped, Responsividade Mobile-First, Acessibilidade WCAG 2.2 AA, Multi-Framework, Design Anti-Slop e Design System Bilíngue. Use when designing responsive UIs, Bootstrap 5.3/6.0 components, WCAG 2.2 AA accessibility, or neurodivergent-friendly (ADHD/TEA) interfaces.
 ---
 
 # Bootstrap UX/UI Plus 🎨⚡
@@ -8,11 +8,11 @@ description: Master UX/UI design, usability engineering, responsive interface ar
 
 ---
 
-## 🏛️ Topologia dos 10 Subagentes Especializados
+## 🏛️ Topologia dos 11 Subagentes Especializados
 
 Para erradicar interfaces genéricas, falhas de acessibilidade e sobrecarga cognitiva:
 
-`mermaid
+```mermaid
 flowchart TD
     User([Usuário / Desenvolvedor]) --> Showrunner[1. Diretor de Arte & Orquestrador UX/UI]
     Showrunner --> SpecUxHandoff[2. Specs, PRs, SSD & Handoff UX Design System]
@@ -27,7 +27,7 @@ flowchart TD
     DesignSigner --> TechnicalWriter[10. Documentador Design System EN/PT-BR]
     TechnicalWriter --> UxArchitect
     UxArchitect --> OutputFinal([Interface Impecável, Acessível e Responsiva])
-`
+```
 
 ---
 
@@ -37,12 +37,12 @@ flowchart TD
 2. **Ergonomia para Neurodiversidade:** Design com baixo ruído visual, âncoras cognitivas e passos claros (TDAH e TEA).
 3. **Isolamento de CSS (Scoped):** Utilize prefixos ou namespaces de classes para evitar vazamento de estilos no DOM hospedeiro.
 4. **SemVer 2.0.0 (PT-BR) & Padrão Bilíngue:** Releases e documentações estritamente em EN e PT-BR.
-5. **Portão de Design Anti-Slop:** Elimine layouts genéricos de IA; aplique espaçamento intencional e hierarquia precisa.
+5. **Portão de Design Anti-Slop (`hallmark` + `antialgorithm`):** Elimine layouts genéricos de IA; aplique `overflow-x: clip` (nunca `100vw`), proíba `transition: all` e animações de `width`/`height`/`top`/`left`, exija `:focus-visible` e `prefers-reduced-motion: reduce`, nunca invente métricas/depoimentos e evite a primeira escolha média/clichê.
 
 ---
 
 ## 🔗 Protocolo de Skills Companheiras
-`ash
+```bash
 # Stack Supremo de Economia de Tokens & Otimizacao
 npx skills@latest add headroomlabs-ai/headroom
 npx skills@latest add rtk-ai/rtk
@@ -55,7 +55,8 @@ npx skills@latest add addyosmani/agent-skills --skill=spec-driven-development
 npx skills@latest add mattpocock/skills --skill=grill-me
 npx skills@latest add mattpocock/skills --skill=handoff
 npx skills@latest add mattpocock/skills --skill=tdd
-npx skills@latest add aihero-dev/skills-code-review
+npx skills@latest add mattpocock/skills --skill=code-review
+npx skills@latest add awesome-skills/code-review-skill
 npx skills@latest add multica-ai/andrej-karpathy-skills
 npx skills@latest add cloudflare/security-audit-skill
 npx skills@latest add NVIDIA/auto-ontology
