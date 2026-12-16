@@ -67,6 +67,7 @@ MANDATORY_SKILL_SOURCES = [
     {"repo": "multica-ai/andrej-karpathy-skills", "subpaths": None},
     {"repo": "cloudflare/security-audit-skill", "subpaths": None},
     {"repo": "NVIDIA/auto-ontology", "subpaths": None},
+    {"repo": "elder-plinius/G0DM0D3", "subpaths": None},
     {"repo": "obra/superpowers", "subpaths": None},
     {"repo": "pbakaus/impeccable", "subpaths": None},
     # Descoberta, Criacao de Skills, Workflow, QA Web, Terminal & Engenharia
@@ -125,6 +126,7 @@ COMPANION_SKILLS = [
     "multica-ai/andrej-karpathy-skills",
     "cloudflare/security-audit-skill",
     "NVIDIA/auto-ontology",
+    "elder-plinius/G0DM0D3",
     "obra/superpowers",
     "pbakaus/impeccable",
     "vercel-labs/skills --skill=find-skills",
