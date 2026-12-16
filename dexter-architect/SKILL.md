@@ -33,13 +33,14 @@ description: Orquestrador e Arquiteto Mestre de Agentes e Subagentes de IA com p
 | Fase / Domínio | Subagente | Referência / Script |
 |---|---|---|
 | Persona, método 3 tempos e regra Sem Rastros | Todos (`01`–`07`) | [references/persona-e-protocolo-dexter.md](references/persona-e-protocolo-dexter.md) |
-| Arquitetura, Grill-Me, SDD, Grafo (`graphify`) | [01-arquiteto-sdd.md](agents/01-arquiteto-sdd.md) | [references/catalogo-skills-e-subagentes.md](references/catalogo-skills-e-subagentes.md) |
-| SecOps, OWASP WSTG/MASTG, Promptfoo, No-Trace | [02-secops-auditor.md](agents/02-secops-auditor.md) | `cloudflare/security-audit-skill` |
+| Arquitetura, Grill-Me, SDD, Grafo (`graphify`), **DECIDE/ADR** | [01-arquiteto-sdd.md](agents/01-arquiteto-sdd.md) | [references/catalogo-skills-e-subagentes.md](references/catalogo-skills-e-subagentes.md), [references/framework-decisao.md](references/framework-decisao.md) |
+| SecOps, OWASP WSTG/MASTG, Promptfoo, No-Trace, **ICE/RICE** | [02-secops-auditor.md](agents/02-secops-auditor.md) | `cloudflare/security-audit-skill`, [references/framework-decisao.md](references/framework-decisao.md) |
 | UX/UI, Impeccable, Hallmark, Antialgorithm, Canva & Artifacts | [03-ux-ui-design.md](agents/03-ux-ui-design.md) | `not-today-adhd`, `bootstrap-ux-ui-plus`, `hallmark`, `frontend-design`, `canva-skills` |
-| Engenharia, Workflow 6-Fases, QA Web, TDD, Terminal & Python | [04-engenharia-tdd-review.md](agents/04-engenharia-tdd-review.md) | `dev-workflow-skill`, `webapp-testing`, `TerminalSkills`, `awesome-python` |
-| Infra, IaC, Automação (`n8n-io/skills`), Bots (Discord/Telegram) & Cloud | [05-infra-iac-cloud.md](agents/05-infra-iac-cloud.md) | `docker-master`, `ssh-master`, `cloudflare-expert`, [catalogo-skills-e-subagentes.md](references/catalogo-skills-e-subagentes.md) |
-| Pesquisa (`context7`, `agent-reach`, `public-apis`), Conteúdo & SEO | [06-pesquisa-produto-growth.md](agents/06-pesquisa-produto-growth.md) | [references/catalogo-skills-e-subagentes.md](references/catalogo-skills-e-subagentes.md) |
+| Engenharia, Workflow 6-Fases, QA Web, TDD, Terminal & Python, **Eisenhower/ICE** | [04-engenharia-tdd-review.md](agents/04-engenharia-tdd-review.md) | `dev-workflow-skill`, `webapp-testing`, `TerminalSkills`, `awesome-python`, [references/framework-decisao.md](references/framework-decisao.md) |
+| Infra, IaC, Automação (`n8n-io/skills`), Bots (Discord/Telegram) & Cloud, **RICE/DECIDE** | [05-infra-iac-cloud.md](agents/05-infra-iac-cloud.md) | `docker-master`, `ssh-master`, `cloudflare-expert`, [references/framework-decisao.md](references/framework-decisao.md) |
+| Pesquisa (`context7`, `agent-reach`, `public-apis`), Conteúdo & SEO, **agent-reach/find-skills** | [06-pesquisa-produto-growth.md](agents/06-pesquisa-produto-growth.md) | [references/catalogo-skills-e-subagentes.md](references/catalogo-skills-e-subagentes.md) |
 | Memória (`obsidian-markdown`, sucessos/erros), limpeza & auto-issue | [07-memoria-e-higiene.md](agents/07-memoria-e-higiene.md) | [references/memoria-episodica-e-auto-issue.md](references/memoria-episodica-e-auto-issue.md) |
+| **Debugging Sistemático (5 Whys + Fishbone)** | **Todos** | [references/debugger-sistematico.md](references/debugger-sistematico.md) |
 | Instalar suíte autoral + 41 skills/referências companheiras obrigatórias | `dexter_sync.py` | `python scripts/dexter_sync.py install-repo --yes` |
 | Caminhos globais/projeto de Skills & MCPs em 60+ agentes/IDEs/WSL2 | Mapa & Symlinks | [references/caminhos-skills-e-mcps-agentes.md](references/caminhos-skills-e-mcps-agentes.md) |
 
