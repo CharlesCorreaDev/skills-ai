@@ -195,6 +195,9 @@ npx skills@latest add NVIDIA/auto-ontology
 
 ## 📚 Referências de Engenharia
 - [Metodologias SDD, Handoff, Grill-Me & TDD](references/sdd-handoff-grillme-tdd.md): Especificação rigorosa, alinhamento, TDD e handoff.
+- [SEO & Otimização de Busca](references/seo-otimizacao-busca.md): Core Web Vitals, on-page/off-page, E-E-A-T, schema.org, ferramentas.
+- [Marketing, Crescimento & Aquisição](references/marketing-crescimento-aquisicao.md): Growth framework, canais de aquisição, retenção/expansão, branding, growth loops.
+- [Qualidade, Testes, Documentação & Versionamento](references/qualidade-testes-documentacao-versionamento.md): Pirâmide de testes, docs as code, ADR, SemVer, Conventional Commits, quality gates.
 
 ## 🌐 Integração com Web Navigator Pro
 

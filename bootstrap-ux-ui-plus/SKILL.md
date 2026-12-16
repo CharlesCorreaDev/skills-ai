@@ -74,6 +74,8 @@ npx skills@latest add NVIDIA/auto-ontology
 - [Psicologia das Cores](psychology/): Aplicação de paletas segundo Eva Heller e conforto sensorial.
 - [Acessibilidade WCAG](accessibility/): Checklists práticos de conformidade AA.
 - [Padrões de Interface & Dashboards](patterns/): Componentes corporativos criados por Charles Corrêa.
+- [Design & Branding — Sistema Visual](references/design-branding-sistema-visual.md): Design system, tokens, acessibilidade (WCAG 2.2 AA), UI patterns, handoff, responsivo.
+- [Qualidade, Testes, Documentação & Versionamento](references/qualidade-testes-documentacao-versionamento.md): Pirâmide de testes, docs as code, ADR, SemVer, Conventional Commits, quality gates.
 
 ## ⚙️ Limite de Recursos (Máx. 35% CPU & RAM)
 

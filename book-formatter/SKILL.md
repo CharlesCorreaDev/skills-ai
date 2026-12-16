@@ -80,6 +80,10 @@ npx skills@latest add NVIDIA/auto-ontology
 - [Design Systems](design-systems/): Paletas, fontes, ornamentos e tipografia para WoD, Fantasia e Sci-Fi.
 - [Neurodiversidade](neurodiversity/): Diretrizes para acessibilidade visual, dislexia e contraste confortável.
 - [Glossários de RPG](glossarys/): Dicionários de termos técnicos para World of Darkness e sistemas D20.
+- [SEO & Otimização de Busca](references/seo-otimizacao-busca.md): Core Web Vitals, on-page/off-page, E-E-A-T, schema.org, ferramentas.
+- [Marketing, Crescimento & Aquisição](references/marketing-crescimento-aquisicao.md): Growth framework, canais de aquisição, retenção/expansão, branding, growth loops.
+- [Design & Branding — Sistema Visual](references/design-branding-sistema-visual.md): Design system, tokens, acessibilidade (WCAG 2.2 AA), UI patterns, handoff, responsivo.
+- [Qualidade, Testes, Documentação & Versionamento](references/qualidade-testes-documentacao-versionamento.md): Pirâmide de testes, docs as code, ADR, SemVer, Conventional Commits, quality gates.
 
 ## ⚙️ Limite de Recursos (Máx. 35% CPU & RAM)
 

@@ -111,6 +111,8 @@ npx skills@latest add NVIDIA/auto-ontology
 `
 
 - [Metodologias SDD, Handoff, Grill-Me & TDD](references/sdd-handoff-grillme-tdd.md)
+- [SEO & Otimização de Busca](references/seo-otimizacao-busca.md): Core Web Vitals, on-page/off-page, E-E-A-T, schema.org, ferramentas.
+- [Marketing, Crescimento & Aquisição](references/marketing-crescimento-aquisicao.md): Growth framework, canais de aquisição, retenção/expansão, branding, growth loops.
 
 ## 🌐 Integração com Web Navigator Pro
 
