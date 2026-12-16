@@ -75,6 +75,7 @@ npx skills@latest add NVIDIA/auto-ontology
 - [Padrão de Documentação Bilíngue](references/padrao-documentacao-bilingue.md): Diretrizes para documentação e arquivos de i18n.
 - [Guia Técnico de Desenvolvimento](references/guia-tecnico-desenvolvimento-foundry.md): Guia profundo de setup, CLI e compêndios.
 - [Diretrizes Completas (EN)](references/mandatory-directives-en.md) | [Diretrizes Completas (PT-BR)](references/diretrizes-obrigatorias-ptbr.md): Os 24 mandatos normativos.
+- [SOPs & Playbooks Operacionais](references/sops-e-playbooks-operacionais.md): Padronização de processos, incident response, release management, deploy templates para Foundry VTT e Gravewright VTT.
 
 ### ⚡ Consulta Rápida & Padrões
 - [Cheatsheet do Desenvolvedor](cheatsheet.md): Hooks essenciais, CRUD de documentos e canvas.

@@ -1,5 +1,16 @@
 # Changelog - Master of Foundry VTT 🎲⚡
 
+## [0.28.0-beta] - 2026-12-16
+
+### Added
+- **SOPs & Playbooks Operacionais** (`references/sops-e-playbooks-operacionais.md`): Padronização unificada de processos operacionais para Foundry VTT e Gravewright VTT.
+  - SOPs de criação, release e deploy de módulos/sistemas (FNF, Docker, Cloud)
+  - SOPs específicos Gravewright: deploy ECS/Django, frontend WebGPU, bridge Cross-VTT
+  - Playbooks: Incident Response (P0/P1), Release Management
+  - Métricas operacionais (KPIs): Deploy Success Rate, MTTR, Change Failure Rate
+  - Templates padronizados: SOP, Playbook, ADR
+  - Integração com `debugger-sistematico.md` (5 Whys) e `framework-decisao.md` (ICE/RICE/Eisenhower)
+
 ## [0.27.1-beta] - 2026-12-10
 
 ### Fixed

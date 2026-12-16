@@ -1,5 +1,15 @@
 # Changelog - Master of Gravewright ⚔️🎲
 
+## [0.10.0-beta] - 2026-12-16
+
+### Added
+- **SOPs & Playbooks Operacionais** (`references/sops-e-playbooks-operacionais.md`): Padronização unificada de processos operacionais para Foundry VTT e Gravewright VTT.
+  - SOPs de deploy: ECS/Django backend, Frontend WebGPU, Bridge Cross-VTT
+  - Playbooks: Incident Response (P0/P1 com 5 Whys), Release Management
+  - Métricas operacionais (KPIs): Deploy Success Rate, MTTR, Change Failure Rate
+  - Templates padronizados: SOP, Playbook, ADR
+  - Integração com `debugger-sistematico.md` (5 Whys + Fishbone) e `framework-decisao.md` (ICE/RICE/Eisenhower/DECIDE)
+
 ## [0.9.1-beta] - 2026-12-10
 
 ### Fixed

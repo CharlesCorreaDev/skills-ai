@@ -84,6 +84,7 @@ npx skills@latest add NVIDIA/auto-ontology
 - [Contratos de API & Schemas](contracts/): Especificações de eventos e serialização de dados.
 - [Templates de Desenvolvimento](templates/): Scaffolding moderno de módulos e extensões.
 - [Documentação Técnica da Engine](docs/): Guias aprofundados sobre a engine Gravewright.
+- [SOPs & Playbooks Operacionais](references/sops-e-playbooks-operacionais.md): Padronização de processos, incident response, release management, deploy templates para Foundry VTT e Gravewright VTT.
 
 ## ⚙️ Limite de Recursos (Máx. 35% CPU & RAM)
 
