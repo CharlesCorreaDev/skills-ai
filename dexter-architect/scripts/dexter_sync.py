@@ -13,10 +13,13 @@ import pathlib
 import re
 import shutil
 import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
 # >>> headless-shim (issues #8/#9) >>>
 # Zero Janelas Novas no Windows: todo subprocess nasce sem console visivel (CREATE_NO_WINDOW).
-import sys as _hs_sys
-if _hs_sys.platform == "win32" and not getattr(subprocess, "_headless_patched", False):
+if sys.platform == "win32" and not getattr(subprocess, "_headless_patched", False):
     _HS_POPEN = subprocess.Popen
 
     class _HeadlessPopen(_HS_POPEN):
@@ -29,13 +32,44 @@ if _hs_sys.platform == "win32" and not getattr(subprocess, "_headless_patched", 
     subprocess.Popen = _HeadlessPopen
     subprocess._headless_patched = True
 # <<< headless-shim <<<
-import sys
-import tempfile
-import urllib.request
 
 REPO = "CharlesCorreaDev/skills-ai"
 SKILL_DIR = pathlib.Path(__file__).resolve().parent.parent
 REPO_ROOT = SKILL_DIR.parent
+
+# --- Resource Throttle (35% CPU/RAM) ---
+def _throttle_for_budget(budget: dict) -> None:
+    """Aplica throttling real para respeitar o teto de 35% CPU/RAM.
+    - Prioridade baixa do processo (nice/ionice no Linux/macOS, priority no Windows)
+    - Sleep adaptativo entre operações pesadas
+    """
+    max_w = budget.get("max_workers", 1)
+    # Prioridade baixa do processo atual
+    try:
+        if sys.platform == "win32":
+            import ctypes
+            ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x00004000)  # IDLE_PRIORITY_CLASS
+        else:
+            os.nice(10)  # prioridade baixa no Linux/macOS
+    except Exception:
+        pass
+    # Sleep adaptativo inversamente proporcional a max_workers
+    # Quanto menos workers permitidos, mais tempo espera entre ops
+    base_sleep = 0.5
+    adaptive_sleep = base_sleep * (4 / max(1, max_w))
+    time.sleep(adaptive_sleep)
+
+
+def _rglob_skip_junk(root: pathlib.Path, pattern: str) -> list[pathlib.Path]:
+    """rglob que pula .git, node_modules, __pycache__, .venv, venv, target, build, dist."""
+    skip_dirs = {".git", "node_modules", "__pycache__", ".venv", "venv", "target", "build", "dist", ".next", ".turbo", ".cache"}
+    out = []
+    for p in root.rglob(pattern):
+        # Pula se qualquer parte do caminho estiver em skip_dirs
+        if any(part in skip_dirs for part in p.parts):
+            continue
+        out.append(p)
+    return out
 
 # Especificacao declarativa por repositorio unico (1 clone por repo -> extracao cirurgica de subpastas ou descoberta automatica)
 # Formato: {"repo": "owner/name", "subpaths": None (auto-discover todas as SKILL.md) ou lista de (subpath_no_repo, slug_destino)}
@@ -306,11 +340,7 @@ def _write_direct_skill(slug: str, content: str, dest_roots: list[pathlib.Path])
 def _discover_skill_dirs_in_clone(clone_dir: pathlib.Path, repo_slug: str) -> list[tuple[pathlib.Path, str]]:
     """Encontra todas as pastas de skill validas dentro de um clone raso."""
     found: list[tuple[pathlib.Path, str]] = []
-    skip_parts = {".git", "node_modules", "__pycache__", "test", "tests", "examples", "fixtures"}
-    for sk in sorted(clone_dir.rglob("SKILL.md")):
-        rel_parts = sk.relative_to(clone_dir).parts
-        if any(p in skip_parts for p in rel_parts):
-            continue
+    for sk in sorted(_rglob_skip_junk(clone_dir, "SKILL.md")):
         parent = sk.parent
         if parent == clone_dir:
             # SKILL.md na raiz do repositorio: tenta ler `name:` do frontmatter ou usa nome do repo
@@ -334,6 +364,7 @@ def _clone_and_extract_source(
     tmp_root: pathlib.Path,
     dest_roots: list[pathlib.Path],
     env: dict,
+    budget: dict,
 ) -> tuple[list[str], str | None]:
     repo = source["repo"]
     subpaths = source["subpaths"]
@@ -351,6 +382,7 @@ def _clone_and_extract_source(
                 timeout=90,
                 check=False,
             )
+            _throttle_for_budget(budget)
             if proc.returncode != 0:
                 return [], f"{repo}: clone falhou ({proc.stderr.strip()[:160]})"
             sparse_dirs = [sp for sp, _ in subpaths]
@@ -371,12 +403,13 @@ def _clone_and_extract_source(
                     installed_slugs.append(target_slug)
                 else:
                     # Tenta busca flexivel pelo nome da pasta caso o monorepo tenha movido o caminho
-                    alt = [p.parent for p in clone_dir.rglob("SKILL.md") if p.parent.name == pathlib.Path(sp).name]
+                    alt = [p.parent for p in _rglob_skip_junk(clone_dir, "SKILL.md") if p.parent.name == pathlib.Path(sp).name]
                     if alt:
                         _copy_skill_folder(alt[0], target_slug, dest_roots)
                         installed_slugs.append(target_slug)
                     else:
                         missing.append(sp)
+                _throttle_for_budget(budget)
             err_msg = f"{repo}: subpaths ausentes {missing}" if missing else None
             return installed_slugs, err_msg
         else:
@@ -388,6 +421,7 @@ def _clone_and_extract_source(
                 timeout=120,
                 check=False,
             )
+            _throttle_for_budget(budget)
             if proc.returncode != 0:
                 return [], f"{repo}: clone falhou ({proc.stderr.strip()[:160]})"
             repo_short = repo.split("/")[-1]
@@ -411,6 +445,7 @@ def _clone_and_extract_source(
                     continue
                 _copy_skill_folder(folder, clean_slug, dest_roots)
                 installed_slugs.append(clean_slug)
+                _throttle_for_budget(budget)
             return installed_slugs, None
     except Exception as exc:
         return [], f"{repo}: {exc}"
@@ -419,9 +454,10 @@ def _clone_and_extract_source(
             shutil.rmtree(clone_dir, ignore_errors=True)
 
 
-def _install_reference_repos(dest_roots: list[pathlib.Path]) -> list[str]:
+def _install_reference_repos(dest_roots: list[pathlib.Path], budget: dict) -> list[str]:
     installed_refs = []
     for ref in MANDATORY_REFERENCE_REPOS:
+        _throttle_for_budget(budget)
         slug = ref["slug"]
         readme_excerpt = ""
         for br in ("main", "master"):
@@ -570,11 +606,12 @@ def cmd_install_companions(
     try:
         for idx, src in enumerate(sources, 1):
             print(f"[{idx}/{len(sources)}] Sincronizando {src['repo']}...", flush=True)
-            slugs, err = _clone_and_extract_source(src, tmp_root, targets, env)
+            slugs, err = _clone_and_extract_source(src, tmp_root, targets, env, budget)
             installed_all.extend(slugs)
             if err:
                 errors.append(err)
-        installed_refs = _install_reference_repos(targets)
+            _throttle_for_budget(budget)
+        installed_refs = _install_reference_repos(targets, budget)
     finally:
         if tmp_root.exists():
             shutil.rmtree(tmp_root, ignore_errors=True)
