@@ -51,3 +51,4 @@ description: Gerador, blindador de segurança e configurador universal de servid
 - [Publicação Open-Source (`registry.modelcontextprotocol.io`, `.mcpb`, `skills.sh`, npm, PyPI, Packagist)](references/publicacao-opensource-mcp-e-skills.md)
 - [Arquitetura dos 10 Subagentes](references/arquitetura-subagentes-mcp-builder.md) · [Metodologias SDD, Handoff, Grill-Me & TDD](references/sdd-handoff-grillme-tdd.md)
 - [Pesquisa na Internet sem Taxas (`agent-reach`)](references/agent-reach-web-research.md)
+- [Financeiro & Gestão Financeira](references/financeiro-gestao-financeira.md): Contabilidade, controladoria, tesouraria, fiscal, FP&A, automação financeira.

@@ -58,6 +58,7 @@ Os scripts exigem Python 3.8+. Se `python`/`python3`/`py` não existir ou estive
 - [references/compatibilidade-agentes.md](references/compatibilidade-agentes.md) — pastas e formatos por agente.
 - [references/publicacao-opensource-skills-sh.md](references/publicacao-opensource-skills-sh.md) — publicação open-source (`npx skills`, `skills.sh`, `skills-lock.json` e checklist).
 - `references/compendio-global-agent-skills.md`, `guia-design-prompts.md`, `heuristicas-avancadas-produtividade.md`, `sdd-handoff-grillme-tdd.md`, `arquitetura-subagentes-skill-builder.md` — referências avançadas (herdadas de `skill-builder`).
+- [references/financeiro-gestao-financeira.md](references/financeiro-gestao-financeira.md): Contabilidade, controladoria, tesouraria, fiscal, FP&A, automação financeira.
 - `scripts/scaffold_skill.py` gera os modelos de SKILL, README, VERSION e CHANGELOG.
 
 ---
