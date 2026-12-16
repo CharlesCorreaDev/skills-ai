@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.7.0-beta] - 2026-12-16
+
+### Added
+- **Integração obrigatória com `find-skills`** (`vercel-labs/skills`) no Pesquisador (Fase 2): busca automática de skills existentes por palavra-chave/categoria antes de pesquisar na web.
+- Novo artefato `knowledge/skills-relacionadas.md` salvo no workspace com skills encontradas (nome, repo, descrição, gatilhos, qualidade).
+- Atualização em `references/pesquisa-e-fontes.md`: `find-skills` agora é a **primeira fonte obrigatória** no pipeline de pesquisa.
+- Atualização em `agents/02-pesquisador.md`: passo obrigatório de busca de skills relacionadas antes de web search.
+- Atualização no `SKILL.md`: `find-skills` adicionado à lista de skills combinadas; regra de ouro 3 atualizada.
+
 ## [1.6.1-beta] - 2026-12-10
 
 ### Fixed

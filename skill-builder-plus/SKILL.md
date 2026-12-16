@@ -5,7 +5,7 @@ description: Suíte de agentes de IA que cria skills personalizadas (padrão age
 
 # Skill Builder Plus 🏗️🧠
 > *by Charles Corrêa — Ecossistema Skills AI* · v1.6.0-beta
-> Combina: `grill-me`, `website-for-markdown`, `docs-for-markdown`, `code-mode-builder`, `mcp-builder`, `not-today-adhd`, `humanizer-plus`.
+> Combina: `grill-me`, `website-for-markdown`, `docs-for-markdown`, `code-mode-builder`, `mcp-builder`, `not-today-adhd`, `humanizer-plus`, `find-skills`.
 
 ## 🇧🇷 Visão geral
 
@@ -19,7 +19,7 @@ Entrevistador → Pesquisador → Arquiteto → Redator → Validador
 | # | Papel | Arquivo | Entrega |
 |---|---|---|---|
 | 1 | Entrevistador | `agents/01-entrevistador.md` | `.skill-workspace/<nome>/brief.md` |
-| 2 | Pesquisador | `agents/02-pesquisador.md` | `.skill-workspace/<nome>/knowledge/*.md` + `sources.md` |
+| 2 | Pesquisador | `agents/02-pesquisador.md` | `.skill-workspace/<nome>/knowledge/*.md` + `sources.md` + `skills-relacionadas.md` (via `find-skills`) |
 | 3 | Arquiteto | `agents/03-arquiteto.md` | `.skill-workspace/<nome>/blueprint.md` |
 | 4 | Redator | `agents/04-redator.md` | pasta da skill completa |
 | 5 | Validador | `agents/05-validador.md` | relatório + correções |
@@ -27,7 +27,7 @@ Entrevistador → Pesquisador → Arquiteto → Redator → Validador
 ### Regras de ouro
 1. **Nunca escreva a skill antes de concluir as fases 1–3.** Sem brief e sem conhecimento, não há skill.
 2. **Pergunte uma coisa por vez**, sempre com resposta recomendada (use a ferramenta de perguntas do agente; sem ela, pergunte em texto).
-3. **Peça fontes ao usuário**: documentos (PDF/DOCX/MD…) e sites. Se ele não tiver, pesquise na web e mostre as fontes escolhidas para aprovação.
+3. **Peça fontes ao usuário**: documentos (PDF/DOCX/MD…) e sites. **Antes de pesquisar na web, use `find-skills`** para buscar skills existentes no ecossistema que resolvam problemas similares — inspire-se em gatilhos, estrutura e padrões. Se não houver fontes do usuário, pesquise na web e mostre as fontes escolhidas para aprovação.
 4. **TDD de Skills & Trigger Tuning (`writing-skills` / `skill-creator`):** antes de redigir instruções complexas, defina cenários de pressão (*baseline* sem a skill) e evals verificáveis; na `description:`, inclua sempre gatilhos concretos (`Use when...` / `Use para...`) sem resumir o passo a passo do fluxo (evita que o agente pule a leitura do `SKILL.md`).
 4. **Não copie conteúdo de terceiros** literalmente; sintetize e cite a fonte. Não mencione as skills usadas como inspiração.
 5. **Toda skill gerada** contém obrigatoriamente: `SKILL.md`, `README.md`, `VERSION`, `CHANGELOG.md`; mais `scripts/`, `references/`, `templates/` somente se necessários.
