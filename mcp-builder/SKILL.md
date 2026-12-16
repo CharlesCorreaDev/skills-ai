@@ -4,7 +4,9 @@ description: Gerador, blindador de segurança e configurador universal de servid
 ---
 
 # MCP Builder 🔌🛠️
-> *by Charles Corrêa — Ecossistema Skills AI* • **Suíte Federada de 10 Subagentes para Model Context Protocol (`v0.8.0-beta`)**
+> *by Charles Corrêa — Ecossistema Skills AI* • **Suíte Federada de 10 Subagentes para Model Context Protocol (`v0.9.0-beta`)**
+> 
+> **Skills Companheiras Obrigatórias:** `find-skills` (busca de skills), `agent-reach` (pesquisa na internet sem taxas de API — Web, GitHub, YouTube, Reddit, X/Twitter, Bilibili).
 
 [Documentação & Instalação](README.md) · [Changelog](CHANGELOG.md) · [VERSION](VERSION)
 
@@ -48,3 +50,4 @@ description: Gerador, blindador de segurança e configurador universal de servid
 - [Caminhos MCP Multi-Agente (60+ Clientes e Regra Windows `cmd /c npx` vs `uvx`)](references/caminhos-mcp-multi-agente.md)
 - [Publicação Open-Source (`registry.modelcontextprotocol.io`, `.mcpb`, `skills.sh`, npm, PyPI, Packagist)](references/publicacao-opensource-mcp-e-skills.md)
 - [Arquitetura dos 10 Subagentes](references/arquitetura-subagentes-mcp-builder.md) · [Metodologias SDD, Handoff, Grill-Me & TDD](references/sdd-handoff-grillme-tdd.md)
+- [Pesquisa na Internet sem Taxas (`agent-reach`)](references/agent-reach-web-research.md)

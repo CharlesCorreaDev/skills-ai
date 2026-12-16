@@ -1,5 +1,13 @@
 # Changelog - MCP Builder 🛠️⚡
 
+## [0.9.0-beta] - 2026-12-16
+
+### Added
+- **Integração obrigatória com `agent-reach`** (`Panniantong/agent-reach`) como skill companheira: pesquisa na internet sem taxas de API (Web, GitHub, YouTube, Reddit, X/Twitter, Bilibili) quando o agente não tem conhecimento sobre a tarefa de construção/desenvolvimento de skills ou MCP.
+- Nova referência [`references/agent-reach-web-research.md`](references/agent-reach-web-research.md): guia de uso, pipeline obrigatório e ferramentas MCP.
+- Atualização no `SKILL.md`: `agent-reach` e `find-skills` adicionados como skills companheiras obrigatórias; versão `v0.9.0-beta`.
+- Pipeline de pesquisa obrigatório: 1) `find-skills` para skills existentes, 2) `agent-reach` para pesquisa na internet quando não há conhecimento.
+
 ## [0.8.0-beta] - 2026-12-15
 
 ### Added / Adicionado
