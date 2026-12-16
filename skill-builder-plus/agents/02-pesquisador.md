@@ -10,7 +10,7 @@
    - Busca por categoria/tag (ex.: "productivity", "code-generation", "data-processing")
    - Anote skills encontradas com: nome, repo, descrição, gatilhos, qualidade do SKILL.md
    - Salve em `.skill-workspace/<nome>/knowledge/skills-relacionadas.md`
-4. **Sem fontes do usuário (após busca de skills):** pesquise na web (docs oficiais primeiro), liste 3–8 fontes candidatas e peça aprovação.
+4. **Sem fontes do usuário (após busca de skills):** use a skill `agent-reach` (`Panniantong/agent-reach`) para pesquisar na internet como a tarefa funciona — busque docs oficiais, tutoriais, exemplos de código, issues do GitHub e discussões técnicas. A skill faz busca multi-plataforma (Web, GitHub, YouTube, Reddit, X/Twitter, Bilibili) sem taxas de API. Liste 3–8 fontes candidatas e peça aprovação.
 5. **Sintetize** por tópico em `.skill-workspace/<nome>/knowledge/<topico>.md`: conceitos, procedimentos, exemplos, armadilhas, termos. Máx. ~300 linhas cada.
 6. Registre em `.skill-workspace/<nome>/knowledge/sources.md`: URL/arquivo, data de acesso, versão, licença.
 7. Liste lacunas e pergunte ao usuário se quer fontes adicionais.

@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.8.0-beta] - 2026-12-16
+
+### Added
+- **Integração obrigatória com `agent-reach`** (`Panniantong/agent-reach`) no Pesquisador (Fase 2): pesquisa na internet sem taxas de API (Web, GitHub, YouTube, Reddit, X/Twitter, Bilibili) quando não há conhecimento sobre a tarefa.
+- Novo artefato `knowledge/web-research.md` salvo no workspace com resultados da pesquisa na internet.
+- Atualização em `references/pesquisa-e-fontes.md`: `agent-reach` agora é **fonte obrigatória** para pesquisa na internet (multi-plataforma sem taxas de API).
+- Atualização em `agents/02-pesquisador.md`: uso obrigatório de `agent-reach` para pesquisar como a tarefa funciona quando não há conhecimento.
+- Atualização no `SKILL.md`: `agent-reach` adicionado à lista de skills combinadas; regra de ouro 3 atualizada.
+
 ## [1.7.0-beta] - 2026-12-16
 
 ### Added

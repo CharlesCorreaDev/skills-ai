@@ -5,7 +5,7 @@ description: Suíte de agentes de IA que cria skills personalizadas (padrão age
 
 # Skill Builder Plus 🏗️🧠
 > *by Charles Corrêa — Ecossistema Skills AI* · v1.6.0-beta
-> Combina: `grill-me`, `website-for-markdown`, `docs-for-markdown`, `code-mode-builder`, `mcp-builder`, `not-today-adhd`, `humanizer-plus`, `find-skills`.
+> Combina: `grill-me`, `website-for-markdown`, `docs-for-markdown`, `code-mode-builder`, `mcp-builder`, `not-today-adhd`, `humanizer-plus`, `find-skills`, `agent-reach`.
 
 ## 🇧🇷 Visão geral
 
