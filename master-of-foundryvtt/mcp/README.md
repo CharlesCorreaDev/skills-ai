@@ -18,14 +18,87 @@ O **Model Context Protocol (MCP)** é o padrão aberto que permite a agentes de 
 
 ---
 
+## 🚨 Estado atual: use `foundry-mcp-server/` para mundos reais
+
+> **Aviso de honestidade técnica.** O `foundry_mcp_server.js` (também chamado de `master-of-foundryvtt-mcp`) é um
+> **gerador de payload offline**: ele monta o JSON do documento e, no máximo, grava um arquivo em `mcp_generated/`
+> quando existe uma pasta local `worlds/<id>`. Ele **não abre conexão HTTP/WebSocket com nenhum Foundry VTT**.
+> Em instalação em nuvem/VPS/Docker (o caso mais comum hoje), nenhuma tool altera o mundo.
+> Issue de origem: [`CharlesCorreaDev/skills-ai#11`](https://github.com/CharlesCorreaDev/skills-ai/issues/11).
+
+Para operar um mundo real, use o cliente vendorizado em [`foundry-mcp-server/`](foundry-mcp-server/README.md).
+Ele fala o protocolo nativo do cliente Foundry (HTTP `/join` + Socket.IO/Engine.IO v4), autentica como um
+usuário real, herda as permissões dele e cobre v13 e v14.
+
+| Recurso | `master-of-foundryvtt-mcp` (stub) | `foundry-mcp-server/` (vendorizado) |
+| :--- | :--- | :--- |
+| Conexão com o Foundry | Nenhuma | HTTP `/join` + WebSocket Socket.IO |
+| Funciona em nuvem/VPS/Docker | Não | Sim (não exige a pasta `Data`) |
+| Escrita real no mundo | Só arquivo local | `modifyDocument` via socket |
+| Foundry v13 / v14 | — | Sim (v14 usa cookie; v13 usa query) |
+| Upload de assets | Não | `POST /upload` multipart com sessão |
+| Testes | — | `npm test` (547 casos) |
+
+Instalação e validação:
+
+```bash
+cd mcp/foundry-mcp-server
+npm install
+npm run build
+npm test
+
+# Windows (PowerShell)
+$env:FOUNDRY_CREDENTIALS="$env:USERPROFILE\.config\foundry-mcp\foundry_credentials.json"
+node verify.mjs
+```
+
+Credenciais (`foundry_credentials.json`, fora do repositório):
+
+```json
+[
+  {
+    "_id": "meu-mundo",
+    "hostname": "vtt.exemplo.com",
+    "username": "Agent",
+    "password": "senha-do-usuario",
+    "allow_insecure_tls": false
+  }
+]
+```
+
+Registro no cliente MCP (exemplo OpenCode):
+
+```json
+{
+  "mcp": {
+    "foundry-vtt": {
+      "type": "local",
+      "command": ["node", "<caminho-da-skill>/mcp/foundry-mcp-server/build/server.js"],
+      "environment": {
+        "FOUNDRY_CREDENTIALS": "<caminho>/foundry_credentials.json"
+      },
+      "enabled": true
+    }
+  }
+}
+```
+
+O detalhamento do handshake, do bug de rotação de sessão do v14 e do patch está em
+[`foundry-mcp-server/REVERSE-ENGINEERING.md`](foundry-mcp-server/REVERSE-ENGINEERING.md).
+
+---
+
 ## 🛠️ Servidor MCP Oficial Unificado: `master-of-foundryvtt-mcp`
 
-O **`master-of-foundryvtt-mcp`** é o servidor MCP nativo e unificado da suite. Ele incorpora todas as capacidades necessárias em um único runtime independente (Node.js nativo), **dispensando a necessidade de instalar múltiplos servidores MCP externos** (`ninjos-foundry-mcp`, `foundryvtt-mcp`, `foundry-vtt-mcp`):
+O **`master-of-foundryvtt-mcp`** é o servidor MCP de geração offline da suite. Ele monta documentos completos
+(atores, itens, cenas, journals, tabelas, compêndios) e serve como fonte de payload validado e de checagens
+de política (ownership, ícones, SO/nuvem), **sem depender de conexão ativa**. Para aplicar esses payloads em
+um mundo real, use o cliente vendorizado descrito acima.
 
 | Servidor MCP | Arquitetura | Status & Capacidades Integradas |
 | :--- | :--- | :--- |
-| **`master-of-foundryvtt-mcp`** *(Nativo & Oficial)* | Node.js stdio (JSON-RPC 2.0) | **Servidor Único Oficial.** Gerenciamento completo de atores, itens, cenas, tabelas, macros, compêndios, journals/handouts, playlists, baralhos de cartas, verificação de ícones HTTP 200, ownership estrito para GM, inspeção de SO e Nuvem/Docker, e engenharia reversa estática e remota via Git. |
-| *Módulos Externos Terceiros (`ninjos`, `laurigates`, `adambdooley`)* | Módulos e Bridges Heterogêneos | **Descontinuados/Opcionais:** Não são mais necessários. O MCP nativo da skill cobre todas as operações sem dependências externas ou quebras de conexão. |
+| **`master-of-foundryvtt-mcp`** | Node.js stdio (JSON-RPC 2.0) | **Gerador offline.** Monta documentos, injeta `ownership: { default: 0 }`, valida caminhos de ícone e inspeciona ambiente. Não abre conexão com o servidor. |
+| **`foundry-mcp-server/`** *(vendorizado)* | Node.js stdio + HTTP + Socket.IO | **Cliente real.** Lê e escreve no mundo, lista/baixa/sobe arquivos, gerencia compêndios. Testado contra Foundry 14.371 + SWADE 6.0.4. |
 
 ---
 

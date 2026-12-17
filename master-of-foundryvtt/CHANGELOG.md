@@ -2,7 +2,7 @@
 
 ## [0.28.0-beta] - 2026-12-16
 
-### Added
+### Added / Adicionado
 - **SOPs & Playbooks Operacionais** (`references/sops-e-playbooks-operacionais.md`): Padronização unificada de processos operacionais para Foundry VTT e Gravewright VTT.
   - SOPs de criação, release e deploy de módulos/sistemas (FNF, Docker, Cloud)
   - SOPs específicos Gravewright: deploy ECS/Django, frontend WebGPU, bridge Cross-VTT
@@ -10,16 +10,27 @@
   - Métricas operacionais (KPIs): Deploy Success Rate, MTTR, Change Failure Rate
   - Templates padronizados: SOP, Playbook, ADR
   - Integração com `debugger-sistematico.md` (5 Whys) e `framework-decisao.md` (ICE/RICE/Eisenhower)
+- **Cliente MCP real vendorizado em [`mcp/foundry-mcp-server/`](mcp/foundry-mcp-server/README.md):** cliente stdio que fala o protocolo nativo do Foundry (HTTP `/join` + Socket.IO/Engine.IO v4), autentica como usuário real e lê/escreve documentos, compêndios e arquivos do mundo. Funciona em Foundry **v13 e v14**, inclusive em nuvem/VPS/Docker sem pasta `Data` local. Base: [`TheStranjer/foundry-vtt-mcp`](https://github.com/TheStranjer/foundry-vtt-mcp) (MIT).
+- **`mcp/foundry-mcp-server/REVERSE-ENGINEERING.md`:** handshake em 5 passos, frames Engine.IO/Socket.IO, tabela de operações e instruções de validação.
+- **`mcp/foundry-mcp-server/verify.mjs`:** validação ponta a ponta (world, system, atores, journals) contra uma instância real.
+- **Guia de credenciais e registro do MCP** em [`mcp/README.md`](mcp/README.md).
 
-## [0.27.1-beta] - 2026-12-10
-
-### Fixed
-- Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
+### Fixed / Corrigido
+- **Rotação de sessão no `POST /join` do Foundry v14:** o cliente passou a ler o `Set-Cookie` da resposta e abrir o socket do jogo com a sessão nova. Sem isso o servidor devolvia `42["session",{"userId":null}]` e o login falhava com *"Foundry returned a null session"*. Também corrige `upload_file`, que usava o cookie já invalidado.
+- **Contrato de `authenticate()`** alterado de `boolean` para `string | null` (session id rotacionado), com os testes atualizados (547/547 verdes).
+- **`mcp/README.md`** passa a declarar abertamente que o `master-of-foundryvtt-mcp` é um gerador de payload offline e a indicar o cliente vendorizado para mundos reais (issue [#11](https://github.com/CharlesCorreaDev/skills-ai/issues/11)).
 
 All notable changes to the `master-of-foundryvtt` skill will be documented in this file.  
 *Todas as alterações notáveis na skill `master-of-foundryvtt` serão documentadas neste arquivo.*
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [0.27.1-beta] - 2026-12-10
+
+### Fixed
+- Regra **Zero Janelas Novas & Execução Sequencial** (Windows/Linux/macOS) e `headless-shim` (`CREATE_NO_WINDOW`) em scripts Python (#8, #9).
 
 ---
 

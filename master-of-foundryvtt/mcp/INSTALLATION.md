@@ -3,6 +3,13 @@
 > *Autônomo, nativo, com zero dependências externas (requer apenas Python 3.8+)*  
 > *Autor: GM Charles Corrêa*
 
+> [!IMPORTANT]
+> **Leia antes de instalar.** Este servidor (`foundry_mcp_server.js` / `.py`) **não abre conexão com o
+> Foundry VTT**: ele monta documentos e payloads offline (e grava `mcp_generated/*.json` quando existe a pasta
+> local `worlds/<id>`). Para **ler e escrever em um mundo real** — inclusive em nuvem/VPS/Docker, sem pasta
+> `Data` — use o cliente vendorizado em [`foundry-mcp-server/`](foundry-mcp-server/README.md).
+> Contexto e issue: [#11](https://github.com/CharlesCorreaDev/skills-ai/issues/11).
+
 ---
 
 ## 📌 Visão Geral & Diferenciais

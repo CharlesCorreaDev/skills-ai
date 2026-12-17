@@ -156,7 +156,7 @@ COMPANION_SKILLS = [
     "mattpocock/skills --skill=grill-me",
     "mattpocock/skills --skill=handoff",
     "mattpocock/skills --skill=tdd",
-    "aihero-dev/skills-code-review",
+    "mattpocock/skills --skill=code-review",
     "multica-ai/andrej-karpathy-skills",
     "cloudflare/security-audit-skill",
     "NVIDIA/auto-ontology",
